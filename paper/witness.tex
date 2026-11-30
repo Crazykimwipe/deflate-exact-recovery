@@ -76,6 +76,31 @@ We obtained these plaintexts by placing the variable byte on a stride-13 CRC dep
 
 For Dynamic A the three nonempty masks each flip precisely one of payload bits 187, 188 and 189. Each yields a different 514-byte file whose re-encoding restores the respective edited ZIP in full. The fourth writer-compatible possibility at radius one is the received stream itself. For Dynamic B the exactly-one-flip promise instead singles out one writer-compatible plaintext.
 
+\paragraph{A known writer with restartable records.}
+Consider a deterministic writer which separately compresses 514-byte records using fresh raw zlib 1.2.11 level-six encoders and terminates each nonfinal segment with \code{Z\_FULL\_FLUSH}. Concatenate the byte-aligned segments, then append an empty final fixed block. Full flushing permits a decoder to restart without the preceding history~\cite{zlibflush}. For the Dynamic A record and its three alternatives, the four segments are each 84 bytes and nonfinal. Each alternative differs from the reference segment at one of bits 187, 188 and 189. All four records have the same CRC.
+
+For $m$ records this specified writer therefore produces at least $\sum_{i=0}^{\min(k,m)}3^i\binom mi$ distinct compatible plaintexts within radius $k$ of the all-reference payload. Choose $i$ records and one of the three alternatives at each. These operations affect disjoint compressed positions. The proof of Theorem~\ref{thm:list} gives CRC equality of the concatenations. This establishes the same order of growth for a fixed, reproducible writer on a record-oriented input family.
+
+For $m=32$, a single persistent zlib encoder flushed after each record also reproduced every predicted stream. We re-encoded all 4,561 plaintexts, checked the payload bit distances and inflated and compared every result. The 2,690-byte payload contains at least 96 alternatives at exactly one flip and 4,464 at exactly two. Dropping the intermediate flushes compressed the reference to 303 bytes. Of these same 4,560 changed plaintexts, zero re-encoded within radius two of that reference with the same length. This control concerns only the tested alternatives. Growth for Python's default writer with no intermediate flushes remains open here.
+
+\paragraph{Thousands of candidates from a one-shot default writer.}
+The no-flush control motivates a different experiment. Give each of $m$ records its own background byte, chosen without replacement from $2,\ldots,255$. In each 418-byte record insert a variable byte at the same stride-13 checksum-neutral positions used above. Its value alternates between zero and one by record index. Exchange the variable values of one even and one odd record. This preserves the underlying byte histogram and the plaintext CRC. It does not guarantee the same token parse or Huffman tables. Compress the complete plaintext in one call to Python's ordinary ZIP writer, with default level and strategy and no intermediate flushes. Score every exchange by compressed length and bit distance.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrrr}\toprule
+Records & Palette seed & Payload bytes & Exchanges & Distance exactly two\\\midrule
+8 & 0 & 137 & 16 & 16\\
+16 & 4 & 257 & 64 & 64\\
+32 & 2 & 499 & 256 & 208\\
+64 & 2 & 971 & 1,024 & 868\\
+128 & 1 & 1,916 & 4,096 & 3,658\\
+254 & 0 & 3,758 & 16,129 & 14,399\\\bottomrule
+\end{tabular}
+\caption{One-shot CPython 3.10.12/zlib 1.2.11. Each reference uses a single final dynamic block. Seeds were chosen during exploration; every even--odd exchange for each reported palette was tested.}\label{tab:swaps}
+\end{table}
+
+The largest ZIP occupies 3,858 bytes and expands to 106,172 bytes. Each of 14,399 different plaintexts recompresses to a full archive differing from this ZIP at exactly two payload bits. We distribute the archive and every pair of bit positions. An independent verifier takes these masks, inflates using libdeflate, checks full input consumption, output size and CRC, and reproduces each edited ZIP in full using the specified writer. Distinct output digests suffice to establish that the underlying plaintexts differ. The data give a lower bound: only the designated exchanges were tested. They establish finite ambiguity for the default writer without assuming the record independence used for the restartable-writer theorem.
+
 \paragraph{Earlier invalid-stream regression.}
 The archive accompanying the original four-page report has a 74-byte payload starting with a reserved block type. Its two admissible repairs at radius two flip $(2,10)$ and $(2,34)$. Their distinct 105-byte plaintexts have CRC \code{cfec2b9b}. The artifact retains the 174-byte archive and its original verification script; the new small-input oracle independently visits all $175{,}529$ masks.
 

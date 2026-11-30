@@ -1,5 +1,7 @@
 # ZIP の2ビット破損を原文の一意性まで判定する
 
+Python標準のZIPライターで一括圧縮した[3,858バイトのZIP](validation/witnesses/default-swaps.zip)には、ちょうど2ビットの破損で説明できる異なる原文が少なくとも14,399通りある。[反転位置の全リスト](validation/swap-certificate.csv)から各候補をlibdeflateで展開し、元の設定で再圧縮すると対応する修復ZIP全体に一致することを確認した。[検証結果](validation/swap-verification.json)
+
 [論文 PDF](paper/paper.pdf) · [実験コードと全測定行](validation/README.md) · [179バイトの反例 ZIP](validation/witnesses/stock-dynamic-a.zip)
 
 この反例は Python 標準の ZIP ライターで作成でき、普通に展開できて CRC も通る。使用した圧縮器と設定が既知で、破損がちょうど1ビットだったと限定しても、原文が3通りある。ペイロードのビット187、188、189のどれを直すかで、それぞれ異なる514バイトの原文が得られる。3通りとも同じ設定で再圧縮すると対応する修復ZIPに完全一致する。

@@ -1,0 +1,279 @@
+{
+  "zlib": "1.2.11",
+  "results": [
+    {
+      "records": 8,
+      "seed": 0,
+      "plaintext_bytes": 3344,
+      "payload_bytes": 137,
+      "zip_bytes": 237,
+      "first_block_type": 2,
+      "final_first": true,
+      "crc": "9717817a",
+      "pairs_tested": 16,
+      "counts": {
+        "2": 16
+      },
+      "exactly_two_lower_bound": 16,
+      "examples": [
+        {
+          "records": [
+            0,
+            1
+          ],
+          "bits": [
+            239,
+            347
+          ]
+        },
+        {
+          "records": [
+            0,
+            3
+          ],
+          "bits": [
+            239,
+            561
+          ]
+        }
+      ]
+    },
+    {
+      "records": 16,
+      "seed": 4,
+      "plaintext_bytes": 6688,
+      "payload_bytes": 257,
+      "zip_bytes": 357,
+      "first_block_type": 2,
+      "final_first": true,
+      "crc": "286c4324",
+      "pairs_tested": 64,
+      "counts": {
+        "2": 64
+      },
+      "exactly_two_lower_bound": 64,
+      "examples": [
+        {
+          "records": [
+            0,
+            1
+          ],
+          "bits": [
+            309,
+            418
+          ]
+        },
+        {
+          "records": [
+            0,
+            3
+          ],
+          "bits": [
+            309,
+            636
+          ]
+        }
+      ]
+    },
+    {
+      "records": 32,
+      "seed": 2,
+      "plaintext_bytes": 13376,
+      "payload_bytes": 499,
+      "zip_bytes": 599,
+      "first_block_type": 2,
+      "final_first": true,
+      "crc": "d01bd7ab",
+      "pairs_tested": 256,
+      "counts": {
+        "2": 208,
+        "1873": 16,
+        "2025": 15,
+        "2023": 1,
+        "2005": 15,
+        "2003": 1
+      },
+      "exactly_two_lower_bound": 208,
+      "examples": [
+        {
+          "records": [
+            0,
+            1
+          ],
+          "bits": [
+            428,
+            539
+          ]
+        },
+        {
+          "records": [
+            0,
+            3
+          ],
+          "bits": [
+            428,
+            761
+          ]
+        }
+      ]
+    },
+    {
+      "records": 64,
+      "seed": 2,
+      "plaintext_bytes": 26752,
+      "payload_bytes": 971,
+      "zip_bytes": 1071,
+      "first_block_type": 2,
+      "final_first": true,
+      "crc": "0a903763",
+      "pairs_tested": 1024,
+      "counts": {
+        "2": 868,
+        "different-length": 124,
+        "3184": 28,
+        "3182": 3,
+        "522": 1
+      },
+      "exactly_two_lower_bound": 868,
+      "examples": [
+        {
+          "records": [
+            0,
+            1
+          ],
+          "bits": [
+            517,
+            630
+          ]
+        },
+        {
+          "records": [
+            0,
+            3
+          ],
+          "bits": [
+            517,
+            856
+          ]
+        }
+      ]
+    },
+    {
+      "records": 128,
+      "seed": 1,
+      "plaintext_bytes": 53504,
+      "payload_bytes": 1916,
+      "zip_bytes": 2016,
+      "first_block_type": 2,
+      "final_first": true,
+      "crc": "90b6e0cb",
+      "pairs_tested": 4096,
+      "counts": {
+        "2": 3658,
+        "different-length": 432,
+        "310": 1,
+        "902": 1,
+        "3046": 1,
+        "4350": 1,
+        "3172": 1,
+        "1026": 1
+      },
+      "exactly_two_lower_bound": 3658,
+      "examples": [
+        {
+          "records": [
+            0,
+            1
+          ],
+          "bits": [
+            586,
+            701
+          ]
+        },
+        {
+          "records": [
+            0,
+            3
+          ],
+          "bits": [
+            586,
+            931
+          ]
+        }
+      ]
+    },
+    {
+      "records": 254,
+      "seed": 0,
+      "plaintext_bytes": 106172,
+      "payload_bytes": 3758,
+      "zip_bytes": 3858,
+      "first_block_type": 2,
+      "final_first": true,
+      "crc": "b211c8ce",
+      "pairs_tested": 16129,
+      "counts": {
+        "2": 14399,
+        "14795": 5,
+        "different-length": 865,
+        "13823": 13,
+        "12127": 26,
+        "11509": 31,
+        "14793": 116,
+        "13821": 108,
+        "13411": 119,
+        "1030": 1,
+        "800": 1,
+        "9508": 1,
+        "11796": 1,
+        "12125": 95,
+        "11507": 90,
+        "4786": 1,
+        "3814": 1,
+        "2118": 1,
+        "1500": 1,
+        "9510": 1,
+        "8538": 1,
+        "6842": 1,
+        "6224": 1,
+        "10596": 1,
+        "9624": 1,
+        "7928": 1,
+        "7310": 1,
+        "4095": 119,
+        "10346": 1,
+        "8548": 1,
+        "192": 1,
+        "2480": 1,
+        "3977": 119,
+        "10462": 1,
+        "8664": 1,
+        "74": 1,
+        "2362": 1
+      },
+      "exactly_two_lower_bound": 14399,
+      "examples": [
+        {
+          "records": [
+            0,
+            1
+          ],
+          "bits": [
+            319,
+            436
+          ]
+        },
+        {
+          "records": [
+            0,
+            3
+          ],
+          "bits": [
+            319,
+            670
+          ]
+        }
+      ]
+    }
+  ]
+}

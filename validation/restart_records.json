@@ -1,0 +1,25 @@
+{
+  "zlib": "1.2.11",
+  "records": 32,
+  "payload_bytes": 2690,
+  "zip_bytes": 2790,
+  "plaintext_bytes": 16448,
+  "crc": "cd95f457",
+  "segment_bytes": 84,
+  "local_bits": [
+    189,
+    188,
+    187
+  ],
+  "lower_bounds_by_exact_weight": [
+    1,
+    96,
+    4464
+  ],
+  "default_bytes": 303,
+  "no_flush_in_radius_two_by_changed_record_count": [
+    1,
+    0,
+    0
+  ]
+}

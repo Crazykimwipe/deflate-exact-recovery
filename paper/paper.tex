@@ -23,7 +23,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-An ordinary ZIP can pass its stored length and CRC checks and still have several possible originals after one compressed-bit error. A 179-byte dynamic-Huffman ZIP produced by Python's default DEFLATE writer has exactly three possible originals even if the writer is known and exactly one bit changed. A 117-byte constructed ZIP has seven distinct plaintexts within radius one. Legal DEFLATE copies can realize a one-bit collision for any affine $r$-bit plaintext checksum with $3r\le32768$. For the ZIP CRC, at each fixed radius $k$ a sequence of $B$-bit payloads admits $\Theta(B^k)$ distinct plaintexts, attaining the order of the entire Hamming ball. We also give a budgeted exact classifier for up to two flips. A suffix-length index and a correction for CRC interactions through LZ77 copies accelerate the search. A singleton or empty answer requires exhaustion. The optimized and bit-serial searches agreed on plaintext sets in 5,466 tests, and all 20,544 pairwise CRC predictions matched independent decoding. On 81 archives with two seconds each, the classifier completed 46 decisions against 19 by native enumeration.
+A 3,858-byte ZIP produced by Python's default DEFLATE writer passes its CRC check yet admits at least 14,399 distinct originals when the writer is known and exactly two compressed bits changed. Every original re-encodes to its corresponding edited ZIP. A 179-byte archive gives three possibilities at exactly one flip. At fixed radius $k$, a sequence of $B$-bit payloads admits $\Theta(B^k)$ compatible plaintexts, including for a specified restartable writer. If additional metadata can be stored in advance, its placement matters. For a family of 32,769-byte plaintexts, guaranteed one-bit recovery across all legal encodings needs at least 10,891 extra plaintext-derived bits beyond the ZIP CRC. A 19-bit syndrome of the compressed payload suffices at the same lengths. We also give a budgeted exact classifier for up to two flips using a suffix-length index and a correction for interacting LZ77 copies. The optimized and bit-serial searches agreed on plaintext sets in 5,466 tests. On 81 archives with two seconds each, the classifier completed 46 decisions against 19 by native enumeration.
 \end{abstract}
 
 \section{Introduction}
@@ -34,6 +34,8 @@ The distinction matters even when the payload received from storage passes an or
 The algorithm approaches the inverse question. Given the bytes actually received, it searches the radius-two Hamming ball for admissible compressed streams and identifies their distinct expansions. For many candidate edits a token's output length is known before any of its output bytes are known. An index uses this information to exclude impossible repairs. For edits that rejoin the original parse, the algorithm additionally exploits the linearity of CRC differences. A second edit can change which earlier bytes it reads. Ignoring that interaction would discard valid plaintexts.
 
 Our experiments address three questions. Does selective registration in the CRC index leave a gap in the search? Do the predicted CRC differences agree with independent decoding for individual pairs? How often does the classifier finish under a common wall-clock budget? For the first two, small inputs permit testing more stringent properties than agreement on the final classification. For the third, we count unresolved cases and score a tool that returns a candidate according to its own output contract.
+
+The constructive ambiguities also answer a design question. A writer that can save additional trusted metadata may calculate it before or after compression. Section~\ref{sec:placement} proves a lower bound for the former even with nonlinear labels and gives an explicit comparison at equal payload and output lengths. The result applies to universal recovery across legal encodings. Section~\ref{sec:collision} separately investigates what survives when the writer is specified.
 
 \section{Related work}
 Brown recovers data from damaged DEFLATE streams by finding resynchronization points and reconstructing unknown history, with applications to partial text recovery~\cite{brown11,brown13}. Knespel and Brunst use candidate block boundaries and deferred resolution of references for parallel gzip decoding~\cite{rapid}. These works motivate reasoning about syntax before literal history is available. Here an accepted suffix must also belong to a stream reachable within the bit budget, meet the global length constraint, and survive whole-entry checksum verification.
@@ -63,6 +65,7 @@ An undefined expansion fails membership. Two different masks may represent one e
 \caption{Recovery, damage and the length filter. In panel (c) the unedited continuation from $v$ reaches $u$. Only the suffix starting with the second changed token must reach a valid final EOB.}\label{fig:framework}\end{figure}
 \input{algorithms}
 \input{witness}
+\input{side-information}
 \input{evaluation}
 \input{references}
 \end{document}

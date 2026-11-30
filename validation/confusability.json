@@ -1,0 +1,11 @@
+{
+  "exhaustive_six_pairs": 2016,
+  "max_coordinates": 10923,
+  "output_bytes": 32769,
+  "compressed_bytes": 34165,
+  "compressed_syndrome_bits": 19,
+  "endpoint_equal_crc_positions": [
+    10,
+    58
+  ]
+}

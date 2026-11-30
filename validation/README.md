@@ -24,6 +24,10 @@ python3 check.py --deep --fuzz 150
 python3 check_archive.py
 python3 validation/clean_collision.py
 python3 validation/amplification.py
+python3 validation/restart_records.py
+python3 validation/ordinary_swaps.py
+python3 validation/verify_swap_certificate.py
+python3 validation/confusability.py
 python3 validation/mixed.py
 python3 validation/interactions.py
 python3 validation/third_decoder.py
@@ -40,6 +44,9 @@ The Python programs print JSON or a brief test result. The witness generators al
 | [Third inflater](third.json) | Which precise masks and dynamic table counts explain different interpretations? |
 | [Compact witness](collision.json) | Which masks are accepted in each full Hamming ball? |
 | [Growing lists](amplification.json) | How many distinct plaintexts are realized by the designated flips in one block? The [64-cell archive](witnesses/large-list.zip) has at least 2,081 at radius two. |
+| [Known restartable writer](restart_records.json) | Which alternatives re-encode under one fixed writer? The [32-record archive](witnesses/restart-list.zip) has at least 4,561 possible originals at radius two. A no-flush control checks the same alternatives. |
+| [One-shot default writer](ordinary_swaps.json) | A [3,858-byte ordinary ZIP](witnesses/default-swaps.zip) has at least 14,399 distinct writer-compatible originals at exactly two flips. [All witness masks](swap-certificate.csv) and [libdeflate verification](swap-verification.json) allow replay without the generator's record construction. |
+| [Placement of check bits](confusability.json) | Can every pair of distinct triplet strings explain the same observation at exactly one flip? The test covers all 2,016 pairs for six triplets and directed tests at the window limit. |
 
 ## Timings, figures and manuscript
 
@@ -54,5 +61,7 @@ pdflatex -halt-on-error paper.tex
 ~~~
 
 The matrix run writes [per-case timings and memory](matrix.jsonl), [seeds, masks and archive hashes](matrix-manifest.json), and [environment](matrix-env.json). An exact method's external timeout is an unresolved decision. The comparator's candidate, partial, failure and timeout have distinct meanings. Recorded comparator measurements use an isolated run directory for each archive after a rerun to eliminate resume-state carryover. The classifier timings were preserved. Four vector figures and both generated tables use the recorded rows. The test fixtures, rank argument, and correctness checks have no timing dependence.
+
+For the hardware question, `python3 validation/cpu_probe.py` runs three one-second cooperative deadlines for each engine and archive. On the 323,175-byte multiblock PDF the fast path recorded 43,546–43,559 verifier calls per run and returned incomplete in all three. Its unpruned radius-two ball contains 3,342,147,872,701 masks. Prefixes can prune whole subtrees and inflation costs vary. These measurements characterize the first second of CPU work and supply no GPU speed estimate. [Raw diagnostics](cpu_probe.json)
 
 The [original four-page version](https://github.com/Crazykimwipe/deflate-exact-recovery/tree/843fcd2868bc2b59bfb1a60023dff0a91c3e1fa3) retains the earlier 21-case benchmark and separate longer runs.
