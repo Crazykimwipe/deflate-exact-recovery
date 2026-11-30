@@ -1,0 +1,15 @@
+name: Verify recovery
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build from source
+        run: make -B zipcert.so
+      - name: Compare against exhaustive search
+        run: python3 check.py --deep --fuzz 150
+      - name: Verify ZIP handling and witnesses
+        run: python3 check_archive.py

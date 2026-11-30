@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the version used."
+title: "Exact plaintext recovery for two-bit corruption in ZIP DEFLATE entries"
+type: software
+authors:
+  - family-names: Yoshida
+    given-names: Naoki
+repository-code: "https://github.com/Crazykimwipe/deflate-exact-recovery"
+version: "0.1.0"
+keywords:
+  - DEFLATE
+  - data recovery
+  - CRC-32
+  - list decoding

@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\repo}{\url{https://github.com/Crazykimwipe/deflate-exact-recovery}}
+\title{Exact plaintext recovery from two bit flips in a ZIP DEFLATE entry}
+\author{Naoki Yoshida\\\small Independent researcher}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a corrupted DEFLATE payload, trusted entry boundaries, sizes and the original ZIP CRC-32, we ask whether every admissible repair yields the same plaintext. We implement bounded-distance list decoding for up to two unknown bit flips, including received streams that fail to inflate. A suffix-length index rules out pairs of token edits and a CRC computation accounts for interactions between edits through LZ77 copies. On 21 controlled inputs with an eight-second wall-clock budget, the search classified 20 cases and unpruned enumeration classified ten. On a 1,214-byte compressed source file, both completed and returned the same unique plaintext in 0.22 and 90.34 seconds, respectively. A 174-byte archive admits two distinct plaintexts at distance two from the received payload. Two further examples illustrate the limits of the acceleration.
+\end{abstract}
+
+\section{The recovery question}
+Let $r$ be the $B$ received payload bits, in wire order, and let $N,c$ denote the original output length and CRC-32 recorded in the ZIP directory. For $k\le2$ define
+\[
+ P_k=\{x:\ D(r\oplus e)=x,\; |e|_0\le k,\; |x|=N,\;
+                       \operatorname{CRC}(x)=c\}.
+\]
+Here $D$ inflates a raw method-8 stream from empty history. The final block must end in the final payload byte. Unused bits of that byte and ignored stored-block alignment bits may vary. We assume correct metadata, no encryption and no insertions or deletions. The compressor and settings are unknown. A unique element of $P_k$ identifies the original content whenever the true damage lies within the radius. A candidate and a matching CRC alone do not establish that property.
+
+Brown recovered portions of damaged DEFLATE streams by resynchronization and reconstruction~\cite{brown}. Weinberg's ZIP repair program searches edits and can iterate after partial repairs~\cite{weinberg}. Boussard et al.\ enumerate CRC-compatible error patterns when the CRC covers the transmitted data~\cite{boussard}. The ZIP CRC covers the \emph{expanded} bytes. A single compressed edit can affect many of those bytes or prevent a complete expansion. Our comparison concerns complete plaintext classification under this particular error model.
+
+\newpage
+\section{Covering the two-edit search}
+Our reference algorithm enumerates the empty mask, every singleton and every unordered pair, with a fresh inflater per mask. Equal outputs are identified by byte comparison. Two different outputs suffice for ambiguity. A singleton or empty set requires coverage of the entire ball. A deadline reached earlier gives an incomplete result.
+
+The optimized search partitions by the first three block flags. For a nonfinal first block it uses bounded enumeration. A fatal error, output overrun or premature final block reproduced using only a prefix excludes edits exclusively after that prefix. For a final stored block, $N$ determines both length fields. Remaining data-bit contributions to the fixed-length output CRC can be matched by XOR. For a final dynamic block, each branch either retains the parsed header or changes its next edited bit inside the header, recomputing the tables and boundary after each change. A header failure can be repaired only by editing its inspected prefix. The implementation supports declarations of 31 or 32 distance-code lengths, while rejecting actual use of reserved distance symbols~\cite{rfc}.
+
+\paragraph{Length index.}
+Fix the Huffman tables. A normal literal or copy at bit position $p$ determines its next position, emitted length and any copy distance independently of the byte values in history. Its successor is strictly larger. The resulting forest terminates at an end marker, error or end of input. Let $H(p)$ sum the emitted lengths to the terminal node. Independently record whether that terminal is a correctly placed end marker, and the least existing history needed for the suffix copies.
+
+Suppose the first edited token ends at $v$ with $h$ bytes produced. For a later edit at token $u$ on the normal continuation from $v$, let $S$ be the length from the edited token at $u$ to a valid final marker. A necessary condition is
+\[
+                    S-H(u)=N-h-H(v).
+\]
+Indeed $H(v)-H(u)$ counts exactly the bytes between the two edits, even if the unmodified path would eventually fail. A lookup by this difference and a depth-first interval test enumerate the matching ancestors. At any intermediate $p$ the available history is $h+H(v)-H(p)$. A copy reaching farther back precludes a later edit beyond $p$, while an edit at $p$ itself remains eligible.
+
+The first edited bit must occur in the bits inspected by a token along the received prefix, including the first failing token. After that bit is flipped, a second edit in the newly inspected token is enumerated directly, even if that intermediate token is invalid. Edits on its continuation are covered by the index. This partition uses the edited token width, so a changed code length cannot hide a second edit. Unused padding has a representative with the same plaintext and no greater weight.
+
+\newpage
+\section{Two edits interacting through copy history}
+When the received stream expands to the correct length, consider single edits whose parse rejoins at both an original bit boundary and the original output length. Each byte emitted in such a region is a literal or a reference to a byte before the region. Overlapping copies can be expanded into this representation because every copy source is earlier than its output. In the baseline expansion, give each copied byte its direct source as parent. The fixed-length CRC is affine. Propagating each positional bit's CRC contribution backward to parents gives weights that include all unchanged copy descendants.
+
+For disjoint edited regions $A,B$ in this order, write $\Delta_A(s)$ for the byte change at history position $s$ caused by $A$ alone, taking it to be zero for constant literals. Let $o_j,n_j$ be the sources or constants for byte $j$ of $B$ before and after its edit. The correction to the XOR of the single-edit effects inside $B$ is
+\[
+                        I_j=\Delta_A(o_j)\oplus\Delta_A(n_j).
+\]
+To see this, XOR the four expansions (baseline, $A$, $B$, both) at that byte. The two pairs evaluate the same source expression on histories differing by $\Delta_A$. After $B$, all four paths follow the same tokens. To inject $I$ using the descendant weights, subtract by XOR the already inherited $I$ of any parent inside $B$. The resulting weighted sum is exactly the additional CRC difference. A reverse index of sources finds every $B$ that can interact with a changed byte. Other disjoint pairs can be matched using their two individual CRC differences.
+
+A 22-byte fixed-Huffman example gives four 120-byte outputs for edits at positions 70 and 166. The XOR of their four CRCs is \texttt{ca85eb3f}. Dropping the interaction term would discard the unique repair. The file and a check of all four expansions accompany the implementation.
+
+\paragraph{Coverage and cost.}
+The implementation limits local regions to 24 tokens and 512 output bytes. Overlapping edits and edits outside the index return to the length search or unpruned candidate verification. If the baseline token path has the wrong end or length, two edits on distinct tokens each preserving token width and output count cannot correct that defect. All surviving masks are checked by full decoding, length and CRC. These partitions, together with the direct within-token cases and the generic fallback, cover every admissible plaintext upon normal termination. An explicit pair of distinct outputs suffices for early termination. Worst-case search can still require $1+B(B+1)/2$ candidate inflations. Large or multiblock inputs can therefore remain unresolved within a practical budget.
+
+\paragraph{Ambiguity witness.}
+In the distributed 174-byte ZIP, the 74-byte received payload has a reserved first block type. Flipping bit positions $(2,10)$ or $(2,34)$ (zero-based, least significant bit first within each byte) gives different 105-byte contents, both with CRC \texttt{cfec2b9b}. The two repaired archives and the generator allow independent verification with an ordinary ZIP reader.
+
+\newpage
+\section{Evaluation and limitations}
+Each process received the same damaged archive and entry name. The scorer retained the originals and compared all recovered bytes. The 21-case comparison included five real source or data files with two corruption strata (uniform positions, or header plus interior), a sensor CSV and controls. Runs used one CPU process on an Intel i5-12400 under WSL2 with Python 3.10.12 and zlib 1.2.11. The eight-second external wall limit included startup. Each cell is one run. Data, generator seeds, peak process memory, baseline revision and per-case timings are archived with the code.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Eight-second primary comparison & Unique & Ambiguous & Empty & Incomplete\\\midrule
+Indexed search &18&1&1&1\\
+Unpruned C++ enumeration &8&1&1&11\\\bottomrule\end{tabular}
+\end{center}
+Weinberg's default tool returned a full candidate or identified an intact entry in seven cases, a partial result in seven, no recovery in six, and timed out once. Its full outputs included one of the two ambiguous alternatives. On the uniformly corrupted Lean source, unpruned enumeration verified all 47,166,329 masks in 90.34 seconds in an extended run. Indexed search took 0.2165 seconds. On an 8,192-byte compressed TeX file the primary run timed out, and an extended run certified uniqueness in 11.74 seconds.
+
+In a separate producer test, two real files compressed with 7-Zip 22.01 yielded unique originals in 2.15 and 0.28 seconds; Weinberg's tool recovered neither. Another corruption of a 2,134-byte Python payload remained incomplete after 60 seconds. A 323,175-byte multiblock compressed PDF remained incomplete after eight seconds. A separate fixed-seed series used one sensor file and one random bit in each half of its payload: 80 of 100 cases finished within four seconds, and all remaining 20 finished on a fresh twenty-second budget. This series measures variation in damage locations on a single file. It does not estimate a population recovery rate.
+
+A Python mask enumerator and the indexed engine agreed on 202 differential cases. Further checks compared classifications and witnesses with the reachable plaintexts for 2,042 small length--CRC targets. The reference and optimized paths use zlib for ordinary final inflation, so differential testing chiefly checks search coverage. The software, data, two ambiguity witnesses and build instructions are at \repo.
+
+\paragraph{Acknowledgments.} OpenAI Codex assisted in developing the algorithms, arguments, software, experiments and manuscript.
+
+\begin{thebibliography}{9}\small
+\bibitem{rfc} P. Deutsch. DEFLATE Compressed Data Format Specification version 1.3. RFC 1951, 1996. \href{https://doi.org/10.17487/RFC1951}{doi:10.17487/RFC1951}.
+\bibitem{brown} R. D. Brown. Improved recovery and reconstruction of DEFLATEd files. Digital Investigation 10, S21--S29, 2013. \href{https://doi.org/10.1016/j.diin.2013.06.003}{doi:10.1016/j.diin.2013.06.003}.
+\bibitem{weinberg} A. Weinberg. \emph{zip-repair}, revision \texttt{cbe5e70}. \href{https://github.com/arnon-weinberg/zip-repair/tree/cbe5e70944a089947921e79c57a105298cb8c7e6}{Source and documentation}.
+\bibitem{boussard} V. Boussard, S. Coulombe, F.-X. Coudoux and P. Corlay. Table-free multiple bit-error correction using the CRC syndrome. IEEE Access 8, 102357--102372, 2020. \href{https://doi.org/10.1109/ACCESS.2020.2998950}{doi:10.1109/ACCESS.2020.2998950}.
+\end{thebibliography}
+\end{document}

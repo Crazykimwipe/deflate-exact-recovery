@@ -1,0 +1,30 @@
+# Exact plaintext recovery from two bit flips in a ZIP entry
+
+[Read the research manuscript (PDF)](paper/paper.pdf) · [日本語の使い方](README.ja.md) · [Download the tested Windows/Linux kit](downloads/deflate-exact-recovery.zip)
+
+Given one unencrypted method-8 ZIP entry with intact boundaries, sizes and original CRC-32, this tool determines whether **all repairs within two unknown payload bit flips give the same plaintext**. It can start from a stream that fails to inflate. It takes no original, external hash or compressor settings.
+
+~~~sh
+python certify.py packers/cases/7zip-lean.zip --extract recovered.lean
+python certify.py bench/cases/ambiguity.zip
+~~~
+
+On the first input, the indexed search uniquely recovered a 3,572-byte Lean file produced with 7-Zip in 2.15 seconds. The second input is a 174-byte archive with two different, independently replayable plaintexts. The other possible outcomes are an empty candidate set and an incomplete search. A deadline can leave one known witness without settling uniqueness.
+
+## What the experiments establish
+
+Twenty of 21 primary cases were classified within eight seconds on one CPU process, compared with ten by unpruned enumeration. On a uniformly corrupted 1,214-byte payload, both methods established uniqueness, in 0.2165 and 90.3433 seconds. Results vary with error location. A different 2,134-byte payload remained unresolved after 60 seconds, and a 323,175-byte multiblock PDF remained unresolved after eight seconds. [Per-case measurements](bench/comparison.csv) · [Full evaluation](RESULTS.md)
+
+CRC-assisted list decoding and DEFLATE repair both have precedents. The specific research question here is complete classification at a compressed-bit radius using a checksum of the expanded bytes. The method combines a suffix-length index with a CRC correction for interactions through LZ copies. In the [22-byte regression example](examples/copy-interaction.zip), omitting the interaction would discard the unique answer. The literature search and the comparison with the pinned upstream repair tool support this narrower claim. [Coverage argument](PROOF.md) · [Prior-art assessment](background/prior-art/assessment.md) · [Bibliography](background/prior-art/bibliography.md)
+
+## Reproduce the checks
+
+Use 64-bit Python 3.10+ on Windows or Linux x86-64. To rebuild on Linux, install a C++17 compiler and zlib development headers.
+
+~~~sh
+make -B zipcert.so
+python3 check.py --deep --fuzz 150
+python3 check_archive.py
+~~~
+
+The downloadable ZIP preserves the original tested kit. Its checksum is recorded in [downloads](downloads/SHA256SUMS.txt). Compile the [manuscript source](paper/paper.tex) twice with pdfLaTeX. Cite this work using [CITATION.cff](CITATION.cff).

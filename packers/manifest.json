@@ -1,0 +1,70 @@
+[
+  {
+    "id": "7zip-lean",
+    "original": "lean",
+    "archive": "7zip-lean.zip",
+    "entry": "sample.lean",
+    "bits": [
+      5222,
+      5384
+    ],
+    "size": 3572,
+    "compressed": 1185,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "806123312fa34e78c95ba768616f0ae710f9e03f4f993f67d4199c31f456a6f9",
+    "original_sha256": "dc4b592d0dcd347adfd2ae430336fcadc494c4cf3ac03abb931aab16931a5536",
+    "expected": null
+  },
+  {
+    "id": "7zip-square",
+    "original": "square",
+    "archive": "7zip-square.zip",
+    "entry": "square.csv",
+    "bits": [
+      262,
+      1469
+    ],
+    "size": 891,
+    "compressed": 273,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "0cae9af298fd4e7acde47530bfd313cf2e0f19f638698219d8ff4235f60726d1",
+    "original_sha256": "9ccda1477a6d4dbe38750964f74af0b3067baece6047c6e843d3a1be60eb8efd",
+    "expected": null
+  },
+  {
+    "id": "zipfile-python",
+    "original": "python",
+    "archive": "zipfile-python.zip",
+    "entry": "sample.py",
+    "bits": [
+      11009,
+      13750
+    ],
+    "size": 6116,
+    "compressed": 2134,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "12dfa86d3f386fa8ea4d236a9bca0e29b303d51e017164e1660d19d468997904",
+    "original_sha256": "95763623c1d888fe8d2176f77962284572d35f328059fa28c69f6472cb948d0d",
+    "expected": null
+  },
+  {
+    "id": "zipfile-pdf",
+    "original": "pdf",
+    "archive": "zipfile-pdf.zip",
+    "entry": "paper.pdf",
+    "bits": [
+      54980,
+      905721
+    ],
+    "size": 328757,
+    "compressed": 323175,
+    "type": 4,
+    "received": "crc-only",
+    "zip_sha256": "ba8cfcc7b0e46b2eedd0d11d61d46e645dfb87005bb1fef15bbecaead4ac3b23",
+    "original_sha256": "0a0cad71784822c742e6165327fe1c5dc2bb3a22e515897a61499f1372abdc99",
+    "expected": null
+  }
+]

@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "trial-001",
+    "original": "sensor",
+    "archive": "trial-001.zip",
+    "entry": "member",
+    "bits": [
+      579,
+      4067
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "3590ee8ddaaaf6b4d28fe3e43272f3e586373fadeb53d0053e92472363f70e17",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-002",
+    "original": "sensor",
+    "archive": "trial-002.zip",
+    "entry": "member",
+    "bits": [
+      786,
+      3729
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "ebbe62970494f8345a7afb59fa37235c3098b74d78004029bf345e42bcd5eea1",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-003",
+    "original": "sensor",
+    "archive": "trial-003.zip",
+    "entry": "member",
+    "bits": [
+      938,
+      4776
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "784502b02859c867bba2dc3342f84942e5520da97e35b012593a1f4ad67753c6",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-004",
+    "original": "sensor",
+    "archive": "trial-004.zip",
+    "entry": "member",
+    "bits": [
+      3391,
+      6898
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "ffa05c01a717c1ea04a0e4162dbb85682f44ced8f8b89dd79de2cc7f81296ab4",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-005",
+    "original": "sensor",
+    "archive": "trial-005.zip",
+    "entry": "member",
+    "bits": [
+      2553,
+      4698
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "5eb4a2b79b270fd1096a76ac17c7860e9dd87181591f3e24e362f6fed15890e5",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-006",
+    "original": "sensor",
+    "archive": "trial-006.zip",
+    "entry": "member",
+    "bits": [
+      2205,
+      5908
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "da546010794cfa3fdddbd39cef02f0eef87840fab82551d918936f0383fb4b3b",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-007",
+    "original": "sensor",
+    "archive": "trial-007.zip",
+    "entry": "member",
+    "bits": [
+      1623,
+      5961
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "3c9cd920f5eef953327e6a463405df8419bfdb64d77078a49456e05bdf4a3a6f",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-008",
+    "original": "sensor",
+    "archive": "trial-008.zip",
+    "entry": "member",
+    "bits": [
+      2093,
+      5711
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "19404ead6f341b0d50a702e4ee655e0afb784ac44581ed1f842bbab9035bcbb9",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-009",
+    "original": "sensor",
+    "archive": "trial-009.zip",
+    "entry": "member",
+    "bits": [
+      116,
+      4730
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "dcf3e27343241a72b0c60b0b4c7db0669c2803ccea50760a7f775a38b5538206",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-010",
+    "original": "sensor",
+    "archive": "trial-010.zip",
+    "entry": "member",
+    "bits": [
+      1736,
+      5093
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "d45e2cf47c4a319f37fc638bc35aef84598a83bacbd70a6e6343848a88852160",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-011",
+    "original": "sensor",
+    "archive": "trial-011.zip",
+    "entry": "member",
+    "bits": [
+      732,
+      5457
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "38b032161f95ba3e60ed12bbf7f895dcee787692ab4b0c8b4787c68a5691010d",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-012",
+    "original": "sensor",
+    "archive": "trial-012.zip",
+    "entry": "member",
+    "bits": [
+      638,
+      6045
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "814211372763d18ed844456dcf56eb5936c77d897eb33826a3088e54db1a53f6",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-013",
+    "original": "sensor",
+    "archive": "trial-013.zip",
+    "entry": "member",
+    "bits": [
+      2774,
+      4195
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "008cd5ed80ef9f73052fb0310631b8b002509b470fee94fdad8dadc6863158d0",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-014",
+    "original": "sensor",
+    "archive": "trial-014.zip",
+    "entry": "member",
+    "bits": [
+      2090,
+      6148
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "ad885788fc430bc992c2d171d0c168129da97d3dea9ff0603826dd95a31a9ed4",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-015",
+    "original": "sensor",
+    "archive": "trial-015.zip",
+    "entry": "member",
+    "bits": [
+      2678,
+      5147
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "0672b0b4b882c70ed70ca43ec18caed5c7d5c714a3d3073a8a60190a05bea01c",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-016",
+    "original": "sensor",
+    "archive": "trial-016.zip",
+    "entry": "member",
+    "bits": [
+      3338,
+      5660
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "cc3f9ed9be2cbe83b2d7ef3a89598121467964397d8387dd4c4025f36f9fbb7d",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-017",
+    "original": "sensor",
+    "archive": "trial-017.zip",
+    "entry": "member",
+    "bits": [
+      1896,
+      4381
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "64c3edb5be3e5bbe2f3d5ca700483215b23d4616a499a75bf2796407905bc8a9",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-018",
+    "original": "sensor",
+    "archive": "trial-018.zip",
+    "entry": "member",
+    "bits": [
+      473,
+      5621
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "c7f41edf863ef65d769ec6f0b190e12ca33341bf44c25fa4709ca72c7c4b62f4",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-019",
+    "original": "sensor",
+    "archive": "trial-019.zip",
+    "entry": "member",
+    "bits": [
+      2171,
+      4817
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "1a9ffdd647db0a56383b9490e6ea35bf31765f4684524de13cfd04017ef768cf",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-020",
+    "original": "sensor",
+    "archive": "trial-020.zip",
+    "entry": "member",
+    "bits": [
+      1343,
+      5801
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "064923de0c2b5b6875184da7fa489247fc0d003d81124a47011d4c62afe3b24f",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-021",
+    "original": "sensor",
+    "archive": "trial-021.zip",
+    "entry": "member",
+    "bits": [
+      1811,
+      4503
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "a2bb478833a13ecf51b44330a61101093986adf30e2e6523370e58d6c4b03bef",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-022",
+    "original": "sensor",
+    "archive": "trial-022.zip",
+    "entry": "member",
+    "bits": [
+      871,
+      4428
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "ec8e4e5d1c69cece44f77c0a83954ae592ac152544d2ba91e2278fd1556a6839",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-023",
+    "original": "sensor",
+    "archive": "trial-023.zip",
+    "entry": "member",
+    "bits": [
+      418,
+      6011
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "33470f06b9e9304d1394e319b8f985f48f1edc5c68a75b38a026604cdccf3330",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-024",
+    "original": "sensor",
+    "archive": "trial-024.zip",
+    "entry": "member",
+    "bits": [
+      495,
+      3547
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "3d13bc02f2e517ca50389ad94c533cd7bd30339092bdbffdd257ecea2b349438",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-025",
+    "original": "sensor",
+    "archive": "trial-025.zip",
+    "entry": "member",
+    "bits": [
+      1753,
+      6217
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "e1a0c9ad2ce453c76c2d9749ae8977db1923604b65e4ef767773209998b734da",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-026",
+    "original": "sensor",
+    "archive": "trial-026.zip",
+    "entry": "member",
+    "bits": [
+      1317,
+      6159
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "6ffc0f27427866422e52773115e2418fa69cb948817a8f687fe566bc430c64ca",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-027",
+    "original": "sensor",
+    "archive": "trial-027.zip",
+    "entry": "member",
+    "bits": [
+      2343,
+      4834
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "e8bd7ae449eef5100773905d491d5b06024b1093e735a5b539533ca8103a800a",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-028",
+    "original": "sensor",
+    "archive": "trial-028.zip",
+    "entry": "member",
+    "bits": [
+      2442,
+      4425
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "5067102048caa5a96d2f91eb15cb877f3796adfae588bcb750f9b7bedc11b422",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-029",
+    "original": "sensor",
+    "archive": "trial-029.zip",
+    "entry": "member",
+    "bits": [
+      380,
+      3727
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "ac8afb5ddb3000d376e2e5e09160d9e80fe6a89005e4360a49ae081673c45cbe",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-030",
+    "original": "sensor",
+    "archive": "trial-030.zip",
+    "entry": "member",
+    "bits": [
+      1232,
+      5287
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "a25fdcc4dd0541601102ad7bbe10af097be5c34bd2f955d1864fff647708eaae",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-031",
+    "original": "sensor",
+    "archive": "trial-031.zip",
+    "entry": "member",
+    "bits": [
+      2183,
+      3614
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "2f053c65ce3d9b36b4a556eeb8385f0e3281980132c7027c5161e25be6a504a1",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-032",
+    "original": "sensor",
+    "archive": "trial-032.zip",
+    "entry": "member",
+    "bits": [
+      790,
+      4467
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "a9c1e24d450a4a18144a81334cf56243fa684aceed7139aef6f79643f75c9eb2",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-033",
+    "original": "sensor",
+    "archive": "trial-033.zip",
+    "entry": "member",
+    "bits": [
+      3190,
+      6213
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "54b7a51dee58e62c1fca7851374daad728da88ee4254a66b79a7ce8c861de807",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-034",
+    "original": "sensor",
+    "archive": "trial-034.zip",
+    "entry": "member",
+    "bits": [
+      3435,
+      5541
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "f0aa1a9741f614a0301010edb29626b7dc0a2cafd80309aa3505b94131b72c41",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-035",
+    "original": "sensor",
+    "archive": "trial-035.zip",
+    "entry": "member",
+    "bits": [
+      3362,
+      4908
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "25e1b652614635153e5b3c5aa93214ff491b388f59bc6ce19adfa4c4d43eb36c",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-036",
+    "original": "sensor",
+    "archive": "trial-036.zip",
+    "entry": "member",
+    "bits": [
+      331,
+      4960
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "c0dca773461d0266f0cd26543aa8724f20041927e20b89779f6c73a1fd1a3db4",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-037",
+    "original": "sensor",
+    "archive": "trial-037.zip",
+    "entry": "member",
+    "bits": [
+      1072,
+      5604
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "e2d92060906f796409615c77b8ff447781416cd4357b49708189d3b0b793d332",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-038",
+    "original": "sensor",
+    "archive": "trial-038.zip",
+    "entry": "member",
+    "bits": [
+      3036,
+      4910
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "e1b4ac4258310cf7aa82a6a5a46a79680b5876723c53bc2823c1cf2200bf4cc2",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-039",
+    "original": "sensor",
+    "archive": "trial-039.zip",
+    "entry": "member",
+    "bits": [
+      604,
+      6900
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "0f879224c7576c8cb9f54c1fb3749b665ef855781aae5952b8986deeb458ca30",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-040",
+    "original": "sensor",
+    "archive": "trial-040.zip",
+    "entry": "member",
+    "bits": [
+      2040,
+      6785
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "996bc80ea405a926c5d9846ceaa3816d4f0fa636923104e41d143054b38e1198",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-041",
+    "original": "sensor",
+    "archive": "trial-041.zip",
+    "entry": "member",
+    "bits": [
+      822,
+      3893
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "376da84b4b6096870c86416576c4e1e9eacf82304ab0483360e5ae2e73fa4d57",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-042",
+    "original": "sensor",
+    "archive": "trial-042.zip",
+    "entry": "member",
+    "bits": [
+      2221,
+      4495
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "2a73a29193125ece0898f1788f28b19e5c0a6fdd6c142cee448fe10dea4e45fb",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-043",
+    "original": "sensor",
+    "archive": "trial-043.zip",
+    "entry": "member",
+    "bits": [
+      2118,
+      5764
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "9a4d1b42c58dba33708b6ec0c5e9274a586be33f4d4d9810074228bf9f4c232b",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-044",
+    "original": "sensor",
+    "archive": "trial-044.zip",
+    "entry": "member",
+    "bits": [
+      1679,
+      6790
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "2f2b3511ff2288918d8a7fbc293ff1e6c2c95bc82e8dc1ca20c8dd9c2c45eb11",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-045",
+    "original": "sensor",
+    "archive": "trial-045.zip",
+    "entry": "member",
+    "bits": [
+      1910,
+      6346
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "4bbb13cb4c889b0c87f5efa3b3d66e6932ddb473f772f68d018ef5346638f48a",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-046",
+    "original": "sensor",
+    "archive": "trial-046.zip",
+    "entry": "member",
+    "bits": [
+      272,
+      3920
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "c17c8bff4ed98388bc8a068befe2097d5991e28fb567866d9dfdae3a752658fe",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-047",
+    "original": "sensor",
+    "archive": "trial-047.zip",
+    "entry": "member",
+    "bits": [
+      1471,
+      6204
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "92aca571c7a29a96ccdc13e3f8dc1f1eef72947883077f39078daa517e181e16",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-048",
+    "original": "sensor",
+    "archive": "trial-048.zip",
+    "entry": "member",
+    "bits": [
+      2217,
+      5626
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "e54225acc61f80d784f0f2e25c270c979084afe7fc4ea1c8681d9a3132957fc7",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-049",
+    "original": "sensor",
+    "archive": "trial-049.zip",
+    "entry": "member",
+    "bits": [
+      3366,
+      5373
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "fcd156cf3f5f10a619ed86e4d888cb8242da133be2f03dda7434048287a9759b",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-050",
+    "original": "sensor",
+    "archive": "trial-050.zip",
+    "entry": "member",
+    "bits": [
+      2382,
+      4445
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "f5451119710f9f57c48377cd98c9c552f22507ca04aab69f4d21cb29f8c8bbb3",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-051",
+    "original": "sensor",
+    "archive": "trial-051.zip",
+    "entry": "member",
+    "bits": [
+      762,
+      3905
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "f144d67ea191d1272817385dc2bb4f9d194f263151d4596de5a16bf5e753141a",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-052",
+    "original": "sensor",
+    "archive": "trial-052.zip",
+    "entry": "member",
+    "bits": [
+      405,
+      5318
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "e2feff1bf69f822d4001041dd4baa367a9d844997bc83d95b0238c1fd0c18ebf",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-053",
+    "original": "sensor",
+    "archive": "trial-053.zip",
+    "entry": "member",
+    "bits": [
+      1983,
+      5523
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "1f3d3f4d1223e2c777d4322e15a30723648727a0078fad20baa6d3d040e0aeb3",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-054",
+    "original": "sensor",
+    "archive": "trial-054.zip",
+    "entry": "member",
+    "bits": [
+      2212,
+      6866
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "51e5267de95890047906b06c4be441a4159b846948b2b0bdee164f7b21b6b7d4",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-055",
+    "original": "sensor",
+    "archive": "trial-055.zip",
+    "entry": "member",
+    "bits": [
+      1309,
+      4941
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "441697c2d0dd4d0e025d9a48df831e5ceadd3d8806d7e44489ea3f670ce79580",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-056",
+    "original": "sensor",
+    "archive": "trial-056.zip",
+    "entry": "member",
+    "bits": [
+      2928,
+      6656
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "0691e3ccf0d7049e8bd0c197a0b55ef1fd5d977cd55f53885e7817f44d2a861c",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-057",
+    "original": "sensor",
+    "archive": "trial-057.zip",
+    "entry": "member",
+    "bits": [
+      1498,
+      4273
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "686759331433250451376af37da7e413cf80354bbd2296fc5467201139bcc488",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-058",
+    "original": "sensor",
+    "archive": "trial-058.zip",
+    "entry": "member",
+    "bits": [
+      678,
+      6762
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "f1749a82995f995c5fe69fc682749c1c05d085e0851392b3a66d6aea48ab6880",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-059",
+    "original": "sensor",
+    "archive": "trial-059.zip",
+    "entry": "member",
+    "bits": [
+      299,
+      4732
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "0bd702d01c192a579f5ad3a2874335c4ff38420a2e803ea543905e511d8ffd01",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-060",
+    "original": "sensor",
+    "archive": "trial-060.zip",
+    "entry": "member",
+    "bits": [
+      1014,
+      6273
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "d96994b4ac5fa001c2e63b7c57d5773d0e11529e71adab21a5240f04f3d42d66",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-061",
+    "original": "sensor",
+    "archive": "trial-061.zip",
+    "entry": "member",
+    "bits": [
+      3442,
+      5924
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "7287bc29610626e409cb0b47ab9dc8a1ecc6ef3590c540c62d83fbb9f2989311",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-062",
+    "original": "sensor",
+    "archive": "trial-062.zip",
+    "entry": "member",
+    "bits": [
+      647,
+      4672
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "c42ac86be609728726980c0827223b97a0f89e128a344f9fce938fd7f93e2c80",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-063",
+    "original": "sensor",
+    "archive": "trial-063.zip",
+    "entry": "member",
+    "bits": [
+      2441,
+      3776
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "497b26014c4f6b05b15e72266d15c7b4913fc670e45615e5803af49aafa9cd1e",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-064",
+    "original": "sensor",
+    "archive": "trial-064.zip",
+    "entry": "member",
+    "bits": [
+      235,
+      4786
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "16b4a0620dd35544ab8a25fdfd7a75f28f9cb8c933d8b775d185b4f05960894c",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-065",
+    "original": "sensor",
+    "archive": "trial-065.zip",
+    "entry": "member",
+    "bits": [
+      557,
+      5867
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "f8f294fea8f8604b8fcef8c2b8d35392c4077f791e8850e0f5fd379c451086a8",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-066",
+    "original": "sensor",
+    "archive": "trial-066.zip",
+    "entry": "member",
+    "bits": [
+      1118,
+      5944
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "e9e18ed6f7a52725fb137de43a1756e62fc3e84b4193dbf3e55f6cdc141ab3d1",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-067",
+    "original": "sensor",
+    "archive": "trial-067.zip",
+    "entry": "member",
+    "bits": [
+      1076,
+      4170
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "567ea89b33c843dff1c13a62533fd067e8dc84bdcdd6932583b243f939b4e4db",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-068",
+    "original": "sensor",
+    "archive": "trial-068.zip",
+    "entry": "member",
+    "bits": [
+      1388,
+      5914
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "235b6bba2869fa36f478d0cdacb39bb346c3da3b3c02bf9ff046688f316897bc",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-069",
+    "original": "sensor",
+    "archive": "trial-069.zip",
+    "entry": "member",
+    "bits": [
+      2211,
+      5876
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "b2c73ee56d3729a6d1f8cab7d141fde47fa4183b2fe84bb104e888863fb8440e",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-070",
+    "original": "sensor",
+    "archive": "trial-070.zip",
+    "entry": "member",
+    "bits": [
+      561,
+      4251
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "1e2c5861d3e35d3520bcb927949caf1fd31d1ad9ae97d5a256bf0de2d99a71f7",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-071",
+    "original": "sensor",
+    "archive": "trial-071.zip",
+    "entry": "member",
+    "bits": [
+      2794,
+      5742
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "47a677dc2e4d779fa69b2c8ea66c5c9c0799a1225597f58c2079271a281d47b2",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-072",
+    "original": "sensor",
+    "archive": "trial-072.zip",
+    "entry": "member",
+    "bits": [
+      1260,
+      3463
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "f6ab2e3cbab71fbdd8bac79c5e4ee9693944abb61e888fff0198016ce83244a5",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-073",
+    "original": "sensor",
+    "archive": "trial-073.zip",
+    "entry": "member",
+    "bits": [
+      2110,
+      4780
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "fc53e732f5a5418e5647480c3fc62f47994e76174bc1a8b99a4ff5bc1c65825d",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-074",
+    "original": "sensor",
+    "archive": "trial-074.zip",
+    "entry": "member",
+    "bits": [
+      2550,
+      5295
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "80aac1e50d60c7c5ae18be0145238c58282188e44da363bd163de6fd41a83d52",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-075",
+    "original": "sensor",
+    "archive": "trial-075.zip",
+    "entry": "member",
+    "bits": [
+      2080,
+      5238
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "5171348afddcf2a2f2d78416c8023ef5bc0feb160d5b17b116899612dac06a42",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-076",
+    "original": "sensor",
+    "archive": "trial-076.zip",
+    "entry": "member",
+    "bits": [
+      1607,
+      6068
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "33b47855952cf7bfcadd522ac1c8cc0a864b509a7ba3dfe7e86d8211a87289c8",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-077",
+    "original": "sensor",
+    "archive": "trial-077.zip",
+    "entry": "member",
+    "bits": [
+      592,
+      5482
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "6420f6bc3be3221508cffb2436c18100b76ce3ef65c6cdb1f4a1a1adac47cecb",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-078",
+    "original": "sensor",
+    "archive": "trial-078.zip",
+    "entry": "member",
+    "bits": [
+      2485,
+      4173
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "aa35595930f4407f60e5640321e1612ddc62702166601511bd80443223a6a335",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-079",
+    "original": "sensor",
+    "archive": "trial-079.zip",
+    "entry": "member",
+    "bits": [
+      2642,
+      5709
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "29c1b6c42d446f70ca0405ba78258b3ca41128c68b6ee24b9d1d698b418028a0",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-080",
+    "original": "sensor",
+    "archive": "trial-080.zip",
+    "entry": "member",
+    "bits": [
+      3014,
+      3942
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "f94f28efe8753c930d502c2dee75a3410e3fdf66c18a043500cfd85724538329",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-081",
+    "original": "sensor",
+    "archive": "trial-081.zip",
+    "entry": "member",
+    "bits": [
+      1970,
+      3955
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "990841f0e98cc13c0393e8ef3cbc482bfa393adb0c4ccf2ea9a397eb58ab8e21",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-082",
+    "original": "sensor",
+    "archive": "trial-082.zip",
+    "entry": "member",
+    "bits": [
+      3016,
+      4981
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "270889340089baa98f3f51926bcbac7526b5e5ac793d61e033bf081665e24d1a",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-083",
+    "original": "sensor",
+    "archive": "trial-083.zip",
+    "entry": "member",
+    "bits": [
+      2876,
+      3806
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "95b4ae9f4ddcc0f338b22bd168701afeb8032f5bf206d6704ae1380a1e2b5578",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-084",
+    "original": "sensor",
+    "archive": "trial-084.zip",
+    "entry": "member",
+    "bits": [
+      3311,
+      5299
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "0196440281692319fa36c2fadacc922cda70d238864f114b28f06631931da2bf",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-085",
+    "original": "sensor",
+    "archive": "trial-085.zip",
+    "entry": "member",
+    "bits": [
+      2338,
+      6394
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "c8ba9bad9fcbc410f8e34b5a2fa2d0a82291055986e49a8e50f67d7cc3c1744b",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-086",
+    "original": "sensor",
+    "archive": "trial-086.zip",
+    "entry": "member",
+    "bits": [
+      530,
+      5468
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "206160c4ee7877580f5dfa9ce0403ac232ff8054041239d8b8bd1d2cfee5ca74",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-087",
+    "original": "sensor",
+    "archive": "trial-087.zip",
+    "entry": "member",
+    "bits": [
+      3411,
+      4258
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "6a3a0d362b0650c981b9b5d1d99e7334d7415b1faa081d2a74d8f1aaf6afe319",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-088",
+    "original": "sensor",
+    "archive": "trial-088.zip",
+    "entry": "member",
+    "bits": [
+      1305,
+      4464
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "0e669f4fbcaeb197e84f79df2864d6a8a2ca17e62e82fc97304fd5d28f7f8749",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-089",
+    "original": "sensor",
+    "archive": "trial-089.zip",
+    "entry": "member",
+    "bits": [
+      2399,
+      4200
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "ee35e65b6700a6994634238efbbee691aecf220b909d798221f4c86a3e54cdf5",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-090",
+    "original": "sensor",
+    "archive": "trial-090.zip",
+    "entry": "member",
+    "bits": [
+      548,
+      5339
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "15b9cf19c70f4850a661f082a151919f78f6c094dda72534a48bd70a63318d97",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-091",
+    "original": "sensor",
+    "archive": "trial-091.zip",
+    "entry": "member",
+    "bits": [
+      1772,
+      5490
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "2cde6d2e7c2f4d4dca6a98fc49b9971c83d50e7587b2f8e85acac7b347ca0de2",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-092",
+    "original": "sensor",
+    "archive": "trial-092.zip",
+    "entry": "member",
+    "bits": [
+      1986,
+      3959
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "3b78bdf1880ee4dafbce55261735a925811ffeb27d8d9be8a50ce20badfb8aa2",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-093",
+    "original": "sensor",
+    "archive": "trial-093.zip",
+    "entry": "member",
+    "bits": [
+      2584,
+      4928
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "5fafd01ac16e9bc5e5c3c3e715be0b9d90554a234935bc4f48927d5a220eca38",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-094",
+    "original": "sensor",
+    "archive": "trial-094.zip",
+    "entry": "member",
+    "bits": [
+      1699,
+      4029
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "d23b51b5312592e0e8a599efb73956772a5a0d6c896998d0e8fabbca5889c774",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-095",
+    "original": "sensor",
+    "archive": "trial-095.zip",
+    "entry": "member",
+    "bits": [
+      3276,
+      4422
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "772938f8cac3c7516119780417aedcea588d3cd10820ad689a495d3fd948c352",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-096",
+    "original": "sensor",
+    "archive": "trial-096.zip",
+    "entry": "member",
+    "bits": [
+      421,
+      4190
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "2b182facda8fefed112267510339958cb869993acf33d2fb50928d834a54e8a6",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-097",
+    "original": "sensor",
+    "archive": "trial-097.zip",
+    "entry": "member",
+    "bits": [
+      1833,
+      6376
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "b033678aeaa872f8829faf8341bbac32622801d4ae15a920c1b3026484b2658a",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-098",
+    "original": "sensor",
+    "archive": "trial-098.zip",
+    "entry": "member",
+    "bits": [
+      2209,
+      4319
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "length-or-boundary",
+    "zip_sha256": "e37d14e7407438fa05a4193a6a3db438d525dadf13406ce12f23295ad31fb8cd",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-099",
+    "original": "sensor",
+    "archive": "trial-099.zip",
+    "entry": "member",
+    "bits": [
+      3417,
+      6398
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "crc-only",
+    "zip_sha256": "f24e91e74c17ab6fc0ddec5b037ef09f928c893cf7fa8cf1d92898e1dc63f7ee",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  },
+  {
+    "id": "trial-100",
+    "original": "sensor",
+    "archive": "trial-100.zip",
+    "entry": "member",
+    "bits": [
+      1353,
+      4658
+    ],
+    "size": 3240,
+    "compressed": 865,
+    "type": 5,
+    "received": "invalid",
+    "zip_sha256": "33487eced0d09ce31acbc29ba35bb9cc93e873fee808512a21167ba975080add",
+    "original_sha256": "606b134f3f211a76cbfe9c8f37380896a5ab63c1202d534218b240871f3c57d8",
+    "expected": null
+  }
+]

@@ -1,0 +1,1 @@
+{"case": "zipfile-python", "engine": "fast", "budget_s": 60.0, "compressed": 2134, "uncompressed": 6116, "received": "length-or-boundary", "wall_s": 60.0014, "peak_kib": 18088, "exit": -9, "timed_out": 1, "status": "incomplete", "original_match": null, "independent_witnesses": 0, "counters": null}

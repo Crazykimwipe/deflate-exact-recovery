@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=0.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{placeins.sty}{\usepackage{placeins}}{\newcommand{\FloatBarrier}{}}
+\IfFileExists{hyperxmp.sty}{%
+  \usepackage{hyperxmp}%
+  \hypersetup{keeppdfinfo,pdfcontacturl={https://orcid.org/0009-0004-1743-1701}}%
+}{}
+\hypersetup{
+  pdftitle={Non-overlapping codes attaining the sharp constant at every sufficiently large length},
+  pdfauthor={Naoki Yoshida}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ee}{\mathrm e}
+\setlength{\emergencystretch}{2em}
+\title{Non-overlapping codes attaining the sharp constant at every sufficiently large length}
+\author{Naoki Yoshida\\\normalsize Independent researcher}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each fixed alphabet size $q\ge2$ and every sufficiently large block length $n$,
+we construct a non-overlapping code of size
+$(q^n/n)\bigl((q-1)/(q\ee)+O_q((\log n)/n)\bigr)$.
+Together with Blackburn's upper bound, this determines the limit
+$\lim_{n\to\infty} nS_n(q)/q^n=(q-1)/(q\ee)$, where $S_n(q)$ is the maximum size of a length-$n$ non-overlapping code over a $q$-ary alphabet.
+A second construction achieves the same leading term with error $O((\log n)/n)$ and an absolute implied constant, uniformly in $q\ge2$ even when $q$ grows with $n$.
+In both constructions, every codeword begins with one of a set of short non-overlapping markers chosen so that the total marker probability in a random window is close to $1/n$.
+In the binary case, this settles a question of Blackburn, Nasr Esfahani, Kreher, and Stinson on lengths bounded away from powers of two: along $n_j=\lfloor\sqrt2\,2^j\rfloor$, the limiting gain over the optimized Gilbert--Levenshtein code is $5.51\%$.
+We also give a linear-time exact recurrence for the size of the fixed-alphabet code.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+A code $\C\subseteq\A^n$ over an alphabet $\A$ of size $q\ge2$ is \emph{non-overlapping} if no nonempty proper prefix of a codeword is also a suffix of a codeword (possibly the same word). Such codes allow a receiver to recover frame boundaries from an arbitrary starting position in a stream. Let $S_n(q)$ denote the maximum size of a length-$n$ non-overlapping code over $\A$.
+
+The classical Gilbert--Levenshtein construction marks the start of each binary codeword with a run of zeros. Increasing the run length by one halves the marker density, so the normalized size $n|\C|/2^n$ oscillates indefinitely with $n$; Levy and Yaakobi~\cite[Theorem~4.4]{levy} determined this phase dependence explicitly. Because the Gilbert--Levenshtein family reaches the sharp constant only along a subsequence of lengths, Blackburn, Nasr Esfahani, Kreher, and Stinson asked whether it can be beaten at lengths bounded away from powers of two~\cite[Section~VII]{offpower}, and Blackburn recently proved a matching upper bound~\cite[Theorem~1]{blackburn26}.
+
+\begin{theorem}\label{thm:limit}
+For every fixed $q\ge2$ and every $n\ge q^4$, there is an explicit length-$n$ non-overlapping code $\C_n$ satisfying
+\[
+ \frac{n|\C_n|}{q^n}=\frac{q-1}{q\ee}
+   +O_q\!\left(\frac{\log n}{n}\right).
+\]
+Consequently, $\displaystyle\lim_{n\to\infty}\frac{nS_n(q)}{q^n}=\frac{q-1}{q\ee}$.
+\end{theorem}
+
+Chee, Kiah, Purkayastha, and Wang stated the lower bound as a limit inferior for both $S_n(q)$~\cite[Theorem~1.1]{chee13} and their zero-run family~\cite[Theorem~4.2]{chee13}, taking $n=\lceil c\alpha_k^k\rceil$ as the run length $k$ grows~\cite[p.~4672]{chee13}. That choice produces only a subsequence of lengths, and by the phase formula of Levy and Yaakobi the zero-run family has distinct $\liminf$ and $\limsup$. To obtain the sharp constant at every length, we fix the marker length and vary the \emph{number} of markers instead. Sets of synchronizing words were used earlier by Levenshtein~\cite[Section~4]{lev} and Blackburn~\cite[Construction~2]{blackburn15}; choosing the size of the marker set lets us tune its total density to within $O_q(1/n)$ of $1/n$ for all $n$.
+
+Sections~\ref{sec:markers} and~\ref{sec:avoid} give the fixed-alphabet construction and prove Theorem~\ref{thm:limit}. Section~\ref{sec:uniform} modifies the markers so that the error bound holds uniformly over all $q\ge2$. Section~\ref{sec:binary} computes the binary gain along the off-power sequence of~\cite{offpower}, and Section~\ref{sec:exact} gives an exact recurrence for $|\C_n|$.
+
+\section{Fixed-alphabet marker construction}\label{sec:markers}
+Identify $\A$ with $\{0,1,\ldots,q-1\}$. For $n\ge q^4$, set
+\[
+ k=\lfloor\log_q n\rfloor-2,\qquad m=2k+1,\qquad
+ t=\left\lfloor\frac{q^m}{n}\right\rfloor,\qquad p=\frac{t}{q^m}.
+\]
+Let $\Hh$ consist of the $t$ words
+\[
+ 0^k\,1\,u\,1,
+\]
+where $u\in\A^{k-1}$ runs over the first $t$ words of length $k-1$ in lexicographic order. Since $q^{k+2}\le n<q^{k+3}$ and $k\ge2$, we have $1\le t\le q^{k-1}$, so $t$ such payloads $u$ exist. Rounding down in $t$ shifts $p$ by less than $q^{-m}$, which yields
+\[
+ 0\le 1-np<\frac{n}{q^m}<\frac{q^5}{n}.
+\]
+A uniform random word of length $n$ therefore contains roughly one expected marker occurrence.
+
+The marker set $\Hh$ is itself non-overlapping: every nonempty suffix of a marker of length at most $k$ ends in $1$, whereas every nonempty prefix of that length consists solely of $0$s; and any longer proper suffix matching a marker prefix would start with a second copy of $0^k$, which cannot occur because the $(k-1)$-letter payload $u$ is flanked by two $1$s.
+
+Put $L=n-m$, and let $\C_n$ be the set of all words $hw$ with $h\in\Hh$ and $w\in\A^L$ such that $w$ contains no marker from $\Hh$ and no suffix of $w$ is a nonempty proper prefix of any marker in $\Hh$. Since $n\ge q^{k+2}\ge 2^{k+2}$ and $k\ge2$, we have $L=n-2k-1\ge 2k+1=m$, so every nonempty proper prefix of a marker fits inside $w$.
+
+Because $\Hh$ is non-overlapping, no marker can cross the join between $h$ and $w$. If a nonempty proper suffix $s$ of $hw\in\C_n$ equals a prefix of $h'w'\in\C_n$ (allowing $hw=h'w'$), then either $|s|\ge m$, in which case $s$ begins with $h'\in\Hh$ and produces a second marker crossing the join or lying inside $w$, or $|s|<m$, in which case $s$ is a suffix of $w$ and a nonempty proper prefix of $h'$. Both cases contradict the definition of $\C_n$, so $\C_n$ is non-overlapping.
+
+\section{Avoidance estimates}\label{sec:avoid}
+Let $A_s$ be the number of words in $\A^s$ containing no marker from $\Hh$, and set $P_s=A_s/q^s$. The following lemma applies to any non-overlapping set of length-$m$ markers whose total probability in a uniform random length-$m$ window is $p$.
+
+\begin{lemma}\label{lem:avoid}
+For $s\ge m$, let $N=s-m+1$ and $\lambda=Np$. Then
+\[
+ \bigl|P_s-\ee^{-\lambda}\bigr|
+ \le \frac{2m-1}{2N}\lambda^2\ee^\lambda .
+\]
+\end{lemma}
+\begin{proof}
+A length-$s$ word contains $N$ windows of length $m$. Two windows whose starting positions differ by less than $m$ cannot both hold a marker, while disjoint windows are independent. Writing $d_j$ for the number of $j$-element sets of starting positions pairwise at distance at least $m$ (with $d_0=1$), inclusion--exclusion gives
+\[
+ P_s=\sum_{j\ge0}(-1)^j d_j p^j.
+\]
+Compare this with $\ee^{-\lambda}=\sum_{j\ge0}(-1)^j N^j p^j/j!$. Among all $N^j$ ordered $j$-tuples of starting positions (allowing repetitions), any fixed pair of coordinates lies within distance less than $m$ in at most $(2m-1)N^{j-1}$ tuples. Summing over all $\binom{j}{2}$ pairs gives
+\[
+ 0\le N^j-j!\,d_j\le \binom{j}{2}(2m-1)N^{j-1}\qquad (j\ge2).
+\]
+Since the two series match at $j=0,1$, multiplying by $p^j/j!$ and summing over $j\ge2$ yields
+\[
+ \bigl|P_s-\ee^{-\lambda}\bigr|
+ \le \frac{2m-1}{N}\sum_{j\ge2}\binom{j}{2}\frac{\lambda^j}{j!}
+ = \frac{2m-1}{2N}\lambda^2\ee^\lambda.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+For $s\in\{L,L-1\}$ we have $N=n-O(m)$ and $\lambda=1+O_q(m/n)$, so Lemma~\ref{lem:avoid} gives $P_s=\ee^{-1}+O_q(m/n)$. To impose the terminal condition on $w\in\A^L$, first discard all avoiding tails ending in~$0$. Appending $0$ to an avoiding word of length $L-1$ cannot complete a marker (since every marker ends in~$1$), so exactly $A_{L-1}$ of the $A_L$ avoiding tails end in~$0$. Removing them eliminates every forbidden suffix of length at most~$k$. Any remaining forbidden suffix has length $j\in\{k+1,\ldots,m-1\}$ and must begin with $0^k$ at one of $m-1-k=k$ positions in the tail; by a union bound, the fraction of length-$L$ words with such a suffix is at most $kq^{-k}<mq^{-k}$. Since $q^{-k}<q^3/n$, we obtain
+\[
+ \frac{|\C_n|}{tq^L}=P_L-\frac{P_{L-1}}{q}+O(mq^{-k})
+ =\frac{q-1}{q\ee}+O_q\!\left(\frac{m}{n}\right).
+\]
+Multiplying by $nt/q^m=1+O_q(1/n)$ and using $m=O(\log n)$ yields the lower bound. Combining it with Blackburn's upper bound~\cite[Theorem~1]{blackburn26} gives $\lim_{n\to\infty} nS_n(q)/q^n=(q-1)/(q\ee)$.
+\end{proof}
+
+\section{Uniform construction for growing alphabets}\label{sec:uniform}
+When $q$ is large, fixing a single symbol at each guard position reduces the marker density too quickly. We instead reserve a subset of symbols for the guard prefix and a disjoint subset to terminate each guard.
+
+\begin{theorem}\label{thm:uniform}
+For every $n\ge4096$ and every $q\ge2$, there is an explicit non-overlapping code $\C_{n,q}$ satisfying
+\[
+ \frac{n|\C_{n,q}|}{q^n}=\frac{q-1}{q\ee}
+             +O\!\left(\frac{\log n}{n}\right),
+\]
+and the maximum code size satisfies
+\[
+ \frac{nS_n(q)}{q^n}=\frac{q-1}{q\ee}
+       +O\!\left(\frac{\log n}{n}+\frac{1}{\sqrt q\,n^{1/4}}\right),
+\]
+where all implied constants are absolute.
+\end{theorem}
+\begin{proof}
+Fix $n\ge4096$ and $q\ge2$. Let $I\subseteq\A$ consist of the first $a=\lceil16q/n\rceil$ letters, and set $J=\A\setminus I$, $\rho=a/q$, and $Q=1/\rho$. Since $a\ge16q/n$, we have $Q\le n/16$; also $a=1$ when $q\le n/16$ and $a<32q/n\le q/2$ when $q>n/16$, so $a\le q/2$ and $2\le Q\le n/16$ in both cases. Define
+\[
+ k=\lfloor\log_Q(n/16)\rfloor,\qquad h=\rho^k,\qquad
+ d=\left\lceil\frac{4q}{nh}\right\rceil,\qquad
+ m=k+2+2\lceil\log_q n\rceil .
+\]
+By choice of $k$, we have $k\ge1$ and $16/n\le h<16Q/n$, whence $1\le d\le\lceil q/4\rceil\le|J|$ (since $|J|=q-a\ge q/2$ and $q\ge2$). Let $D$ consist of the first $d$ letters of $J$, and call any word in $I^k D$ a \emph{guard}. Because every proper prefix of a guard uses only letters from $I$ while its final letter lies in $J$, guards cannot overlap. A uniform random window of length $k+1$ is a guard with probability $g=hd/q$, which satisfies
+\[
+ \frac{4}{n}\le g<\frac{4}{n}+\frac{h}{q}<\frac{4}{n}+\frac{16Q}{nq}=\frac{4}{n}+\frac{16}{na}\le\frac{20}{n}.
+\]
+
+Let the \emph{marker pool} be the set of words in $\A^m$ that begin with a guard, end with a letter in $J$, and contain no other guard. Since $m\ge k+4$, the initial guard and final letter occupy disjoint coordinates and have joint probability $g(1-\rho)$. Conditioned on these two events, no second guard can overlap the initial one; each remaining window of length $k+1$ is a guard with probability $g$, except the window ending at position $m$, whose conditional probability is at most $g/(1-\rho)\le2g$. By a union bound over the remaining starting positions, the fraction of $\A^m$ in the marker pool is at least $g(1-\rho)(1-2mg)$. Since $k\le\log_2 n-4$ and $\lceil\log_q n\rceil\le\log_2 n+1$, we have $m\le3\log_2 n$. For all $n\ge4096$, this gives $2mg\le 120(\log_2 n)/n\le1/2$, and therefore
+\[
+ g(1-\rho)(1-2mg)\ge \frac{4}{n}\cdot\frac{1}{2}\cdot\frac{1}{2}=\frac{1}{n}.
+\]
+The marker pool thus contains at least $q^m/n$ words.
+
+No two pool words can overlap: a nonempty prefix of length at most $k$ ends in $I$ whereas every pool word ends in $J$, and any longer prefix starts with a guard, so a matching proper suffix would create a second guard. We may therefore let $\Hh$ consist of the first $t=\lfloor q^m/n\rfloor$ pool words in lexicographic order. Since $m\ge2\lceil\log_q n\rceil$, their window probability $p=t/q^m$ satisfies $0\le 1-np<n/q^m\le 1/n$.
+
+Form $\C_{n,q}$ from $\Hh$ as in Section~\ref{sec:markers}, adding the requirement that the final letter of the tail $w\in\A^L$ ($L=n-m$) lie in $J$. (This excludes every $1$-letter prefix of a guard even if not all letters of $I$ appear as the initial symbol of a chosen marker.) The non-overlap argument of Section~\ref{sec:markers} carries over unchanged. For $s\in\{L,L-1\}$ we have $N=n-O(m)$, so Lemma~\ref{lem:avoid} yields $P_s=\ee^{-1}+O(m/n)$ with an absolute implied constant. Appending a letter of $I$ cannot complete a marker (since markers end in $J$), so exactly $aA_{L-1}$ avoiding tails end in~$I$. Among avoiding tails ending in~$J$, any forbidden marker prefix has length greater than $k$ and thus begins with a guard at one of fewer than $m$ terminal positions, contributing probability at most $mg$. Hence
+\[
+ \frac{|\C_{n,q}|}{tq^L}
+   =P_L-\rho P_{L-1}+O(mg)
+   =(1-\rho)\ee^{-1}+O\!\left(\frac{\log n}{n}\right).
+\]
+Since $0\le\rho-1/q=(a-1)/q<16/n$, replacing $\rho$ by $1/q$ and multiplying by $np=1+O(1/n)$ gives the lower bound.
+
+For the upper bound, apply Blackburn's finite inequality~\cite[eq.~(20)]{blackburn26}: for $q\ge2$, $n\ge2$, and any integer $1\le b\le(n-2)/2$,
+\[
+ \frac{S_n(q)}{q^n}\le \left(1-\frac{1}{q}\right)\lambda_{n-b}
+                         +\frac{1}{q(b+1)\sqrt{n-b-1}},
+\]
+where $\lambda_s=(1-1/s)^{s-1}/s$. Setting $b=\lceil n^{3/4}/\sqrt q\rceil$ (which satisfies $1\le b\le n/8+1\le(n-2)/2$ for $n\ge4096$) and using $\lambda_s=1/(\ee s)+O(s^{-2})$, we obtain $n\lambda_{n-b}=\ee^{-1}+O((b+1)/n)$ and $n/(q(b+1)\sqrt{n-b-1})=O(1/(\sqrt q\,n^{1/4}))$. Combining this with the lower bound for $|\C_{n,q}|$ completes the proof.
+\end{proof}
+
+\section{Comparison with Gilbert--Levenshtein codes}\label{sec:binary}
+Let $G_n$ denote the maximum size of a classical binary Gilbert--Levenshtein code of length $n$, formed by fixing a run length $k$ and taking all words $0^k 1w1$ whose interior $w$ avoids $0^k$~\cite[Section~VI]{offpower}. Blackburn, Nasr Esfahani, Kreher, and Stinson~\cite[Section~VII]{offpower} proposed testing the sequence $n=\lfloor 2^{(a+1)/2}\rfloor$, whose odd indices are powers of two and whose even indices give $n_j=\lfloor\sqrt2\,2^j\rfloor$.
+
+For $q=2$, each term in the phase formula of Levy and Yaakobi~\cite[Theorem~4.4]{levy} has the form $\frac{1}{2}x\ee^{-x}$ with $x=n2^{-k-1}$. Writing $k=\lceil\log_2 n\rceil+z$ and $\Delta_n=\log_2 n-\lceil\log_2 n\rceil$, we have $x=2^{\Delta_n-z-1}$, and it suffices to maximize over $z\in\{-2,-1,0\}$. Along $n_j$, $\lceil\log_2 n_j\rceil=j+1$ for all sufficiently large $j$, so the three limiting values of $x$ are $\sqrt2$, $1/\sqrt2$, and $1/(2\sqrt2)$. Because $x\ee^{-x}$ increases on $(0,1)$ and decreases on $(1,\infty)$, the maximum occurs at $1/\sqrt2$ or $\sqrt2$, and $1/\sqrt2$ is larger since $\log 2<1/\sqrt2$. Thus
+\[
+ \lim_{j\to\infty}\frac{n_j G_{n_j}}{2^{n_j}}
+   =\frac{\ee^{-1/\sqrt2}}{2\sqrt2},\qquad
+ \lim_{j\to\infty}\frac{|\C_{n_j}|}{G_{n_j}}
+   =\sqrt2\,\exp\!\left(\frac{1}{\sqrt2}-1\right)=1.055147\ldots .
+\]
+Table~\ref{tab:counts} reports the exact normalized sizes at five values of $n_j$. For the classical column, the number $U_k(s)$ of length-$s$ binary strings avoiding $0^k$ satisfies $U_k(s)=2^s$ for $0\le s<k$ and $U_k(s)=\sum_{i=1}^{k}U_k(s-i)$ for $s\ge k$ (splitting at the first~$1$), so $G_n=\max_{1\le k\le n-2} U_k(n-k-2)$. Every entry was computed in exact integer arithmetic before rounding.
+
+\begin{table}[htbp]\centering
+\caption{Normalized binary code sizes along $n_j=\lfloor\sqrt2\,2^j\rfloor$. The classical column uses the optimal run length $k$ at each $n$.}\label{tab:counts}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Markers $t$ & $n|\C_n|/2^n$ & $nG_n/2^n$\\
+\midrule
+$181$     & $11$     & $0.17889989$ & $0.18055463$\\
+$724$     & $45$     & $0.18272865$ & $0.17627245$\\
+$1{,}448$ & $90$     & $0.18334637$ & $0.17540060$\\
+$5{,}792$ & $362$    & $0.18379238$ & $0.17464414$\\
+$23{,}170$& $1{,}448$& $0.18390312$ & $0.17441955$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Exact enumeration for fixed alphabets}\label{sec:exact}
+For the fixed-alphabet construction of Section~\ref{sec:markers}, the avoidance counts satisfy $A_s=q^s$ for $0\le s<m$ and
+\[
+ A_s=qA_{s-1}-tA_{s-m}\qquad(s\ge m).
+\]
+Appending any letter to an avoiding word of length $s-1$ gives $qA_{s-1}$ words, and each word that fails to avoid $\Hh$ ends in a unique marker; conversely, appending any of the $t$ markers to an avoiding word of length $s-m$ creates no earlier marker across the join, because the markers are non-overlapping. This is a special case of the classical non-overlapping-pattern recurrence~\cite[Section~4]{lev}.
+
+To count avoiding tails that violate the terminal condition without double counting, retain only those nonempty proper marker prefixes that have no shorter nonempty proper marker prefix as a suffix, and let $b_j$ be the number of retained prefixes of length~$j$. Every avoiding tail violating the terminal condition ends in a unique retained prefix, and prepending any avoiding word of length $L-j$ to a retained prefix of length $j$ cannot introduce a marker across the join (which would equate a nonempty proper suffix of one marker with a prefix of another). Hence
+\[
+ \boxed{\displaystyle
+ |\C_n|=t\left(A_L-\sum_{j=1}^{m-1}b_j A_{L-j}\right).}
+\]
+
+For the markers $\Hh$ of Section~\ref{sec:markers}, the prefixes $0$ and $0^k1$ give $b_1=b_{k+1}=1$, while every other prefix of length at most $k+1$ ends in~$0$. For $1\le d\le k-1$, set $v_d=\lceil t/q^{k-1-d}\rceil$. Each $d$-letter payload prefix corresponds to a block of $q^{k-1-d}$ consecutive payloads in lexicographic order, so the first $t$ payloads span blocks $0,\ldots,v_d-1$ in base~$q$. A block index ends in $0$ if and only if it is a multiple of $q$, accounting for $\lceil v_d/q\rceil$ prefixes that already end in the shorter forbidden prefix~$0$. Every other prefix at this depth ends in a nonzero letter and contains no second $0^k$, so it has no shorter forbidden suffix. Therefore
+\[
+ b_{k+1+d}=v_d-\lceil v_d/q\rceil\qquad(1\le d\le k-1),
+\]
+with all other $b_j$ equal to~$0$. Keeping a rolling window of the last $m$ values of $A_s$ evaluates $|\C_n|$ in $O(n)$ integer arithmetic operations and $O(m)$ stored integers (each of bit-length $O(n\log q)$).
+
+\paragraph{Reproducibility.}
+The \href{https://doi.org/10.5281/zenodo.24688725}{archived repository} includes \texttt{markers.py}, \texttt{verify.py}, and \texttt{uniform.py}. Running \texttt{python markers.py 2 1448 --compare} (and similarly for the other lengths in Table~\ref{tab:counts}) reproduces both columns; for $q=2$ and $n=16$, the markers $00101$ and $00111$ give $|\C_{16}|=472$. In Lean~4.19.0, \path{formal/MarkerNonOverlap.lean} verifies that the marker conditions imply the non-overlapping property, while the verification of those conditions and the counting and asymptotic bounds are proved in Sections~\ref{sec:markers}--\ref{sec:exact}.
+
+\section*{Acknowledgments}
+Naoki Yoshida (GitHub handle \texttt{Crazykimwipe}) initiated the project and publishes the preprint. OpenAI Codex developed the constructions and proofs in Sections~\ref{sec:intro}--\ref{sec:exact}, drafted the manuscript, and wrote the verification scripts for Table~\ref{tab:counts} and the finite checks. Claude Sonnet~5.5 reviewed an earlier draft and suggested clarifications to the proof and reproduction instructions, and Gemini assisted with editorial review and copyediting.
+
+\begin{thebibliography}{9}\small
+\bibitem{lev} V.~I. Levenshtein, Combinatorial problems motivated by
+comma-free codes, \emph{J. Combin. Des.} 12 (2004), 184--196.
+\href{https://doi.org/10.1002/jcd.10071}{doi:10.1002/jcd.10071}.
+\bibitem{chee13} Y.~M. Chee, H.~M. Kiah, P. Purkayastha and C. Wang,
+Cross-bifix-free codes within a constant factor of optimality,
+\emph{IEEE Trans. Inform. Theory} 59 (2013), 4668--4674.
+\href{https://doi.org/10.1109/TIT.2013.2252952}{doi:10.1109/TIT.2013.2252952}.
+\bibitem{blackburn15} S.~R. Blackburn, Non-overlapping codes,
+\emph{IEEE Trans. Inform. Theory} 61 (2015), 4890--4894.
+\href{https://arxiv.org/abs/1303.1026}{arXiv:1303.1026}.
+\bibitem{levy} M. Levy and E. Yaakobi, Mutually uncorrelated codes for DNA
+storage, \emph{IEEE Trans. Inform. Theory} 65 (2019), 3671--3691.
+\href{https://doi.org/10.1109/TIT.2018.2873138}{doi:10.1109/TIT.2018.2873138}.
+\bibitem{offpower} S.~R. Blackburn, N. Nasr Esfahani, D.~L. Kreher
+and D.~R. Stinson, Constructions and bounds for codes with restricted
+overlaps, \emph{IEEE Trans. Inform. Theory} 70 (2024), 2479--2490.
+\href{https://doi.org/10.1109/TIT.2023.3304712}{doi:10.1109/TIT.2023.3304712}.
+\bibitem{blackburn26} S.~R. Blackburn, A tight upper bound on non-overlapping
+codes, \href{https://arxiv.org/abs/2611.21913v2}{arXiv:2611.21913v2} (2026).
+\end{thebibliography}
+\end{document}
