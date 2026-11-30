@@ -28,6 +28,7 @@ python3 validation/restart_records.py
 python3 validation/ordinary_swaps.py
 python3 validation/verify_swap_certificate.py
 python3 validation/confusability.py
+python3 validation/corpus_control.py
 python3 validation/mixed.py
 python3 validation/interactions.py
 python3 validation/third_decoder.py
@@ -47,6 +48,7 @@ The Python programs print JSON or a brief test result. The witness generators al
 | [Known restartable writer](restart_records.json) | Which alternatives re-encode under one fixed writer? The [32-record archive](witnesses/restart-list.zip) has at least 4,561 possible originals at radius two. A no-flush control checks the same alternatives. |
 | [One-shot default writer](ordinary_swaps.json) | A [3,858-byte ordinary ZIP](witnesses/default-swaps.zip) has at least 14,399 distinct writer-compatible originals at exactly two flips. [All witness masks](swap-certificate.csv) and [libdeflate verification](swap-verification.json) allow replay without the generator's record construction. |
 | [Placement of check bits](confusability.json) | Can every pair of distinct triplet strings explain the same observation at exactly one flip? The test covers all 2,016 pairs for six triplets and directed tests at the window limit. |
+| [Six-file control](corpus_control.json) | How often did a mask of the clean corpus yield changed plaintext with the same CRC? Zero in 102,480 one-bit masks and 3,137,516 two-bit masks (exhaustive up to 512 compressed bytes and sampled above). |
 
 ## Timings, figures and manuscript
 

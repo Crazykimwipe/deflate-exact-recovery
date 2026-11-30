@@ -1,0 +1,120 @@
+{
+  "seed": 620514,
+  "zlib": "1.2.11",
+  "rows": [
+    {
+      "file": "ranks",
+      "payload_bytes": 122,
+      "all_pairs": true,
+      "one": {
+        "tested": 976,
+        "valid_same_length": 459,
+        "same_plaintext": 1,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      },
+      "two": {
+        "tested": 475800,
+        "valid_same_length": 110997,
+        "same_plaintext": 6,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      }
+    },
+    {
+      "file": "square",
+      "payload_bytes": 283,
+      "all_pairs": true,
+      "one": {
+        "tested": 2264,
+        "valid_same_length": 953,
+        "same_plaintext": 7,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      },
+      "two": {
+        "tested": 2561716,
+        "valid_same_length": 464767,
+        "same_plaintext": 53,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      }
+    },
+    {
+      "file": "lean",
+      "payload_bytes": 1214,
+      "all_pairs": false,
+      "one": {
+        "tested": 9712,
+        "valid_same_length": 4105,
+        "same_plaintext": 7,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      },
+      "two": {
+        "tested": 25000,
+        "valid_same_length": 4553,
+        "same_plaintext": 0,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      }
+    },
+    {
+      "file": "python",
+      "payload_bytes": 2134,
+      "all_pairs": false,
+      "one": {
+        "tested": 17072,
+        "valid_same_length": 7558,
+        "same_plaintext": 3,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      },
+      "two": {
+        "tested": 25000,
+        "valid_same_length": 5075,
+        "same_plaintext": 0,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      }
+    },
+    {
+      "file": "paper",
+      "payload_bytes": 8192,
+      "all_pairs": false,
+      "one": {
+        "tested": 65536,
+        "valid_same_length": 33781,
+        "same_plaintext": 5,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      },
+      "two": {
+        "tested": 25000,
+        "valid_same_length": 6675,
+        "same_plaintext": 0,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      }
+    },
+    {
+      "file": "sensor",
+      "payload_bytes": 865,
+      "all_pairs": false,
+      "one": {
+        "tested": 6920,
+        "valid_same_length": 3283,
+        "same_plaintext": 2,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      },
+      "two": {
+        "tested": 25000,
+        "valid_same_length": 5737,
+        "same_plaintext": 0,
+        "changed_crc_match": 0,
+        "changed_writer_match": 0
+      }
+    }
+  ]
+}

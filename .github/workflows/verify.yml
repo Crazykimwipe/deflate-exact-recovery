@@ -13,3 +13,17 @@ jobs:
         run: python3 check.py --deep --fuzz 150
       - name: Verify ZIP handling and witnesses
         run: python3 check_archive.py
+  published-witnesses:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the independent inflater
+        run: sudo apt-get install -y libdeflate0
+      - name: Replay every default-writer witness
+        run: |
+          /usr/bin/python3 validation/verify_swap_certificate.py > "$RUNNER_TEMP/swap.json"
+          diff -u validation/swap-verification.json "$RUNNER_TEMP/swap.json"
+      - name: Check the equal-length plaintext construction
+        run: |
+          /usr/bin/python3 validation/confusability.py > "$RUNNER_TEMP/clique.json"
+          diff -u validation/confusability.json "$RUNNER_TEMP/clique.json"
