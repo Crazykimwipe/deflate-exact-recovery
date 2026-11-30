@@ -1,0 +1,47 @@
+{
+  "fixed": {
+    "raw": "4b4c4a56484c4a51087402d110b6a393339c4d2b3100",
+    "size": 120,
+    "pairs": 4048,
+    "full": 0,
+    "cross-off": 593,
+    "parent-off": 356,
+    "child-guard-off": 0
+  },
+  "skew": {
+    "raw": "05c10101000008c3a0acccf7cf20c8c9e464723239999c4c4e26279393c9c9e464723239999c4c4e262793933d",
+    "size": 128,
+    "pairs": 0,
+    "full": 0,
+    "cross-off": 0,
+    "parent-off": 0,
+    "child-guard-off": 0
+  },
+  "balanced": {
+    "raw": "05c18701000008022035c7ff1f07a0cee9409dd3813aa703754e07ea9c0ed4391da8733a50e7740f",
+    "size": 64,
+    "pairs": 14746,
+    "full": 0,
+    "cross-off": 0,
+    "parent-off": 0,
+    "child-guard-off": 0
+  },
+  "413": {
+    "raw": "358c810d003008c26e6df9ff8745326c8c22114c5030fcb2302365c7e1f53e3bad58821768fef600",
+    "size": 102,
+    "pairs": 898,
+    "full": 0,
+    "cross-off": 248,
+    "parent-off": 108,
+    "child-guard-off": 19
+  },
+  "921": {
+    "raw": "4d8bb10d00300cc26eb5f9ff872ab452130f0101b04f940ba62e43d5ef4c9c85c91b5ac1bc527b00",
+    "size": 100,
+    "pairs": 852,
+    "full": 0,
+    "cross-off": 253,
+    "parent-off": 72,
+    "child-guard-off": 1
+  }
+}

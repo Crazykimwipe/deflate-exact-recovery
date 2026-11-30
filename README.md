@@ -4,6 +4,8 @@
 
 Given one unencrypted method-8 ZIP entry with intact boundaries, sizes and original CRC-32, this tool determines whether **all repairs within two unknown payload bit flips give the same plaintext**. It can start from a stream that fails to inflate. It takes no original, external hash or compressor settings.
 
+A [179-byte ZIP made by the standard Python writer](validation/witnesses/stock-dynamic-a.zip) passes the ordinary CRC check. Even if exactly one bit changed and the writer is known, three different originals remain. The [expanded study and reproduction instructions](validation/README.md) include all three repairs, a 117-byte seven-plaintext example, an independent bit-serial enumerator, and 567 measured method/archive runs. Under a two-second limit the classifier finished 46 of 81 cases, versus 19 by unpruned search.
+
 ~~~sh
 python certify.py packers/cases/7zip-lean.zip --extract recovered.lean
 python certify.py bench/cases/ambiguity.zip

@@ -1,0 +1,229 @@
+{
+  "zlib": "1.2.11",
+  "cases": {
+    "fixed": {
+      "zip_bytes": 123,
+      "payload_bytes": 23,
+      "output_bytes": 418,
+      "crc": "11c2e4c4",
+      "differing_payload_bit": 17,
+      "differing_archive_bit": 265,
+      "trials_per_side": 185,
+      "sides": [
+        {
+          "side": "a",
+          "distinct": 7,
+          "nonempty_distinct": 7,
+          "stock_distinct": 6,
+          "stock_exactly_one": 5,
+          "accepted_masks": [
+            [],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ],
+            [
+              17
+            ],
+            [
+              18
+            ],
+            [
+              179
+            ],
+            [
+              180
+            ],
+            [
+              181
+            ],
+            [
+              182
+            ],
+            [
+              183
+            ]
+          ],
+          "stock_masks": [
+            [],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ],
+            [
+              17
+            ]
+          ],
+          "native_witnesses": [
+            [],
+            [
+              11
+            ]
+          ]
+        },
+        {
+          "side": "b",
+          "distinct": 7,
+          "nonempty_distinct": 7,
+          "stock_distinct": 7,
+          "stock_exactly_one": 6,
+          "accepted_masks": [
+            [],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ],
+            [
+              17
+            ],
+            [
+              18
+            ],
+            [
+              179
+            ],
+            [
+              180
+            ],
+            [
+              181
+            ],
+            [
+              182
+            ],
+            [
+              183
+            ]
+          ],
+          "stock_masks": [
+            [],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ],
+            [
+              17
+            ],
+            [
+              18
+            ]
+          ],
+          "native_witnesses": [
+            [],
+            [
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    "dynamic": {
+      "zip_bytes": 179,
+      "payload_bytes": 79,
+      "output_bytes": 514,
+      "crc": "af712f27",
+      "differing_payload_bit": 189,
+      "differing_archive_bit": 437,
+      "trials_per_side": 633,
+      "sides": [
+        {
+          "side": "a",
+          "distinct": 4,
+          "nonempty_distinct": 3,
+          "stock_distinct": 4,
+          "stock_exactly_one": 3,
+          "accepted_masks": [
+            [],
+            [
+              187
+            ],
+            [
+              188
+            ],
+            [
+              189
+            ]
+          ],
+          "stock_masks": [
+            [],
+            [
+              187
+            ],
+            [
+              188
+            ],
+            [
+              189
+            ]
+          ],
+          "native_witnesses": [
+            [],
+            [
+              187
+            ]
+          ]
+        },
+        {
+          "side": "b",
+          "distinct": 3,
+          "nonempty_distinct": 2,
+          "stock_distinct": 2,
+          "stock_exactly_one": 1,
+          "accepted_masks": [
+            [],
+            [
+              188
+            ],
+            [
+              189
+            ]
+          ],
+          "stock_masks": [
+            [],
+            [
+              189
+            ]
+          ],
+          "native_witnesses": [
+            [],
+            [
+              188
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

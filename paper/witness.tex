@@ -1,0 +1,83 @@
+\section{A one-bit ambiguity construction}\label{sec:collision}
+The distance of a CRC code on plaintext bits measures a different quantity from the distance between the corresponding compressed streams. To relate them, we use legal backward copies to realize selected columns of an affine checksum with a single compressed bit. No assumptions on the distribution of errors are needed.
+
+\begin{theorem}[One-bit indistinguishability]\label{thm:kernel}
+Fix $r\ge1$ with $3r\le32768$ and $n=3(r+1)$. For every affine map $C:\F^{8n}\longrightarrow\F^r$ there are two valid final fixed-Huffman DEFLATE streams of equal length at Hamming distance one whose $n$-byte plaintexts are distinct and have equal $C$. Each stream uses at most $10+25(r+1)$ bits before final byte padding.
+\end{theorem}
+\begin{proof}
+Write $C(x)=L(x)\xor b$. Partition the output positions into $r+1$ consecutive triplets. For $0\le j\le r$, let $e_j$ set the low bit of the first byte of triplet $j$ and no other bit. The $r+1$ vectors $L(e_j)$ in $\F^r$ have a nonempty dependent subset $S$ with $\bigoplus_{j\in S}L(e_j)=0$. Write $t=\min S$. Emit triples of zero literals for every $j\notin S$. For $j=t$ emit literal $a$, then two zero literals. For $j\in S$ with $j>t$, emit a length-three copy of distance $3(j-t)$. It reads the entire first selected triplet, and its positive distance is at most $3r$.
+
+Use this same parse for $a=0$ and $a=1$. The output difference is precisely $\bigoplus_{j\in S}e_j\ne0$, whose image under $L$ vanishes. The fixed codewords for literals 0 and 1 have width eight and differ only in their last bit. All flags, other tokens, EOB and padding agree, giving distance one. Three small literals cost 24 bits. A length-three match costs seven length bits, five distance-code bits and at most thirteen extra bits. The block header and EOB cost ten more.
+\end{proof}
+
+\begin{corollary}
+There exist ZIP CRC-32 entries for which the compressed size, output size, plaintext checksum and a successful inflation leave the original ambiguous under the at-most-one-flip model. Ambiguity can also occur on a noninflatable received payload under the at-most-two-flip model.
+\end{corollary}
+\begin{proof}
+Use $r=32$ and the affine fixed-length ZIP CRC. Receive either constructed stream: both lie in its radius-one ball with identical metadata. Flipping the high type bit of its fixed-block header changes the type to the reserved value. This creates an invalid received stream at distances one and two from the two originals, respectively.
+\end{proof}
+
+\begin{theorem}[Asymptotic size of a plaintext list]\label{thm:list}
+For each fixed $k\ge1$ there is a sequence of single-block DEFLATE payloads with $B_m=\Theta(m)$ bits, each received with its correct output length and ZIP CRC, for which
+\[
+       |\mathcal P_k|\ \ge\ \sum_{i=0}^{\min(k,m)}\binom mi .
+\]
+Along this sequence the order $\Theta(B_m^k)$ is tight. The asymptotic statement concerns the DEFLATE grammar with an unbounded number of tokens; a particular ZIP container and the implementation impose size limits.
+\end{theorem}
+\begin{proof}
+Take the token body constructed in Theorem~\ref{thm:kernel} for the ZIP CRC and $r=32$. Its two versions have a common length $T$ and one differing literal bit. Concatenate $m$ copies of the body under one fixed-table header and one terminal EOB. Every reference within a copy points inside its own 99-byte output segment. Thus flipping the designated bit in any subset changes exactly those segments, and distinct subsets yield distinct plaintexts.
+
+Two equal-length segments with equal CRC carry \emph{every} incoming CRC state to the same outgoing state. Indeed processing an $n$-byte segment $u$ sends state $s$ to $A^{8n}s\xor L_n(u)$ for a fixed one-bit CRC transition matrix $A$ (including polynomial feedback) and linear $L_n$. Equal CRCs at the same length imply equal $L_n(u)$ because the initialization and final XOR cancel. Hence all choices preserve the checksum of the concatenation. Choosing up to $k$ designated bits proves the lower bound. The padded bit length is $B_m=8\lceil(10+mT)/8\rceil$. The entire Hamming ball contains only $\sum_{i=0}^k\binom{B_m}{i}=O(B_m^k)$ masks for fixed $k$, which bounds its plaintext image from above.
+\end{proof}
+
+This bounds the number of distinct outputs a program might have to \emph{list}. It supplies no matching lower bound for deciding ambiguity, which requires only two witnesses. Our 64-segment fixture has 5,290 payload bytes. The bit-serial decoder and zlib independently verified all 2,081 constructed masks of weight at most two. They produce distinct 6,336-byte plaintexts of CRC \code{2856c6f8}. This count is a lower bound on the complete radius-two list. With 16 segments, all 697 designated choices of weight at most three also agreed. Generating these witnesses does not require a radius-three search algorithm.
+
+\paragraph{A compact ZIP with an exact list size.}
+To reduce the file size, we choose potential dependency positions at equally spaced bytes and solve for one kernel vector by binary elimination. We then encode the resulting binary influence pattern with a shortest-path calculation. A state is an output offset. A literal zero may emit at a zero of the pattern; a variable literal may emit at the first one. A backreference is allowed whenever the corresponding pattern substring is equal to its earlier source, including overlapping copies. Edge costs are fixed-Huffman bit lengths. Dynamic programming on increasing offsets minimizes the bit length for these restrictions and the chosen pattern. We searched strides one through four and up to two trailing zero bytes. The global minimum over all valid DEFLATE streams is unknown.
+
+The selected pattern spans 65 output bytes. A one-byte member name and the ordinary ZIP container give a 117-byte file with 17 payload bytes. Bit 10 distinguishes the following two raw streams:
+\begin{center}\small\ttfamily
+63604000201b4ca288c16888382a098200\\
+63644000201b4ca288c16888382a098200
+\end{center}
+One expands to 65 zero bytes, the other includes nonzero bytes. Their common CRC is \code{1dcdf777}. Table~\ref{tab:lists} enumerates the complete mask balls. There are seven possible originals even when the incoming archive is the second, whose received contents are already nonzero.
+
+Replacing the variable literal by any byte value preserves this CRC. In polynomial form, the error pattern for another bit plane on the same byte positions is a uniform bit shift of the initial plane. The CRC generator has constant term one, so multiplication by $x$ is invertible modulo the generator. A zero remainder is therefore preserved in either shift direction, and linearity handles arbitrary byte values. We checked all 256 outputs and all have a 17-byte payload here: the ninth code bit for literals above 143 fits in the final padding space. This larger family does not lie in a single radius-one ball. Across the 144 centers that use an eight-bit literal, complete radius-one enumeration gave seven plaintexts at 112 centers and eight at the other 32.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lrrrr}\toprule
+Received entry & Radius & Masks tested & Accepted masks & Plaintexts\\\midrule
+\code{clean-a} & 1 & 137 & 25 & 7\\
+\code{clean-b} & 1 & 137 & 8 & 7\\
+\code{invalid} & 2 & 9,317 & 25 & 7\\\bottomrule
+\end{tabular}
+\caption{All masks of the indicated radius for the new witness family. The invalid input is \code{clean-a} with the high type bit flipped. Counting masks as originals would overcount in every row.}\label{tab:lists}
+\end{table}
+
+\paragraph{A known ordinary compressor and exactly one error.}
+The theorem permits arbitrary legal encodings. A stricter promise is that the writer is a known deterministic map $E$ from bytes to payloads. For exactly one flip the remaining set is
+\[
+       \{x:|x|=N,\ \crc(x)=c,\ d_H(E(x),y)=1\}.
+\]
+This extra information still leaves distinct originals. In Table~\ref{tab:stock}, $E$ is CPython 3.10.12's \code{zipfile} writer with method 8, its default compression level and strategy, zlib 1.2.11, and fixed entry metadata. The writer selects the block type. Each entire archive in a displayed pair differs from its partner in a single payload bit; the directory and checksum agree.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Stream & ZIP bytes & Output bytes & Any writer, $\le1$ & Stock, $\le1$ & Stock, $=1$\\\midrule
+Fixed A & 123 & 418 & 7 & 6 & 5\\
+Fixed B & 123 & 418 & 7 & 7 & 6\\
+Dynamic A & 179 & 514 & 4 & 4 & 3\\
+Dynamic B & 179 & 514 & 3 & 2 & 1\\\bottomrule
+\end{tabular}
+\caption{Distinct possible originals under successively stronger promises. In the last column even the number of changed bits is known. Fixed and dynamic refer to the writer's choice on the received archive.}\label{tab:stock}
+\end{table}
+
+We obtained these plaintexts by placing the variable byte on a stride-13 CRC dependency. A short common suffix drawn from eight byte values changes the writer's choice to a dynamic table. For each received file the bit-serial decoder checks its whole radius-one ball (185 or 633 masks). For every surviving plaintext, we invoke the stock writer again and require its emitted payload to equal the candidate \emph{byte for byte}. This last condition is necessary and sufficient for membership in the writer's image because $D(E(x))=x$. Both received archives in the dynamic pair pass the ordinary ZIP reader and have CRC \code{af712f27}. Thus ambiguity here survives normal compression as well as the re-encoding test. We selected the inputs by searching for witnesses; the experiment measures existence, not incidence in ordinary files.
+
+For Dynamic A the three nonempty masks each flip precisely one of payload bits 187, 188 and 189. Each yields a different 514-byte file whose re-encoding restores the respective edited ZIP in full. The fourth writer-compatible possibility at radius one is the received stream itself. For Dynamic B the exactly-one-flip promise instead singles out one writer-compatible plaintext.
+
+\paragraph{Earlier invalid-stream regression.}
+The archive accompanying the original four-page report has a 74-byte payload starting with a reserved block type. Its two admissible repairs at radius two flip $(2,10)$ and $(2,34)$. Their distinct 105-byte plaintexts have CRC \code{cfec2b9b}. The artifact retains the 174-byte archive and its original verification script; the new small-input oracle independently visits all $175{,}529$ masks.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.90\linewidth]{fig/dependencies.pdf}
+\caption{Copy dependence and one-bit ambiguity. In (a), two literals followed by a length-four, distance-two match create edges $0\to2\to4$ and $1\to3\to5$. Panel (b) shows where the four-expansion difference enters. Panel (c) gives the complete list of single-bit positions consistent with the original writer on Dynamic A.}\end{figure}

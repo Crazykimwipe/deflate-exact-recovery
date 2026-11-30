@@ -1,0 +1,91 @@
+\section{A complete partition of the search}
+As a reference, enumerate the zero mask, $B$ singleton masks and $\binom B2$ pairs. Start each inflation from empty history, check the end of input, $N$ and $c$, and compare the surviving plaintext bytes. This is a complete decision procedure on bounded inputs. The optimized procedure avoids testing every mask individually. Its coverage invariant is that every admissible \emph{plaintext} still has a representative, even if edits in ignored padding are omitted.
+
+\subsection{Headers, stored data and the generic fallback}
+Branch on all legal values of the initial final-bit and block-type fields within the remaining radius. Charge exactly the number of changed bits and freeze those fields. If the first block is nonfinal, use ordered enumeration of all remaining edits, through subsequent blocks with their original history. The generic procedure may reduce the interval for its next edit when replaying a prefix alone establishes a fatal parse, an output overrun or a final end too early. Any later-only change leaves that prefix unchanged. Needing further input at the cut supplies no such reason to prune.
+
+In a final stored block, byte alignment and $N$ determine the required LEN and complementary NLEN. Every differing field bit is mandatory; the physical data length must agree. The remainder of the budget can act on data bits. CRC differences at equal length are linear, so every surviving pair of data-bit errors has complementary positional syndromes. Looking up all matches and verifying them covers this branch. A flip in an ignored alignment bit has an equivalent representative of smaller weight.
+
+For a final dynamic block, read the current header and branch on leaving it unchanged or flipping the next ordered bit in its inspected extent. Recompute the extent and tables after a change. If a parse fails, an edit after its decisive prefix cannot repair it. If it succeeds, a later change after its end cannot change those tables. Induction on the remaining edit count therefore covers headers that shorten or lengthen after the first change. A boundary that cannot be used by the specialized search goes to generic enumeration. The fixed-Huffman case supplies its tables without this step.
+
+\subsection{Suffix lengths and necessary history}
+With tables fixed, probing at bit $p$ produces a token extent and either a literal, a match, an EOB or failure. For an emitting token, denote the next bit by $f(p)>p$ and its emitted length by $\ell(p)$. Both are independent of the \emph{values} of earlier output bytes. Make an edge to $f(p)$ and store
+\[
+ H(p)=\ell(p)+H(f(p)),
+\]
+with zero at terminals. An invalid endpoint or misplaced EOB receives its own validity flag. $H$ on a failing path still counts all preceding syntactically emitting edges. For a valid suffix one can compute the least existing history recursively: at a match of distance $d$ take the maximum of $d$, zero and the suffix requirement less $\ell(p)$; at a literal omit $d$. Count and distance govern feasibility until the final byte comparison.
+
+\begin{lemma}[Length and ancestry]\label{lem:length}
+Suppose the first edit leaves $h$ bytes and the next bit is $v$. For a later edit at token position $u$ on the unchanged continuation from $v$, let $S$ be the length contributed by the edited token and its suffix to a correctly placed EOB. A successful pair satisfies
+\[
+                S-H(u)=N-h-H(v).
+\]
+A copy before $u$ with distance greater than $h+H(v)-H(p)$ at its own position $p$ rules out that pair.
+\end{lemma}
+\begin{proof}
+The recurrence telescopes to $H(v)-H(u)$ strictly between the start at $v$ and the start at $u$, whether or not the continuation after $u$ originally terminated correctly. Adding the other two pieces gives $N=h+H(v)-H(u)+S$. At an intermediate copy the same telescoping sum is the number of already available bytes. A later change cannot repair that earlier reference. An edit \emph{at} the offending copy remains eligible.
+\end{proof}
+
+Reverse the edges to form rooted trees, number nodes by a depth-first traversal, and retain the interval occupied by every subtree. The ancestry test is an interval query. First-edit queries, keyed by $N-h-H(v)$ and ordered by interval number, match second-token proposals keyed by $S-H(u)$. A sweep of distance thresholds identifies the first inaccessible copy per query. The tests are necessary conditions. Each surviving mask still has to produce legal bytes, a final end in the right byte, the right length and the target CRC.
+
+\subsection{Edits that alter their own token boundary}
+The first physically relevant flipped bit must be read by a token on the received prefix, possibly the first failing token itself. For each such bit $i$, reprobe the token with $i$ flipped. Enumerate all $j>i$ inside the newly inspected extent directly, even if this one-flip token fails. If $j$ lies after that extent, the first token must already be legal under the available history, so the later edit is on an unchanged continuation. A shorter first token can move $j$ into a different token; a longer first token can bring it inside the direct loop. A valid EOB ending the stream has no relevant later data bits. These observations justify using the changed extent and the prefix through the \emph{first failure} instead of walking only a successfully inflated received stream.
+
+\section{CRC propagation through copy history}
+When the baseline parse has the correct length, endpoint and legal history, a local edit may rejoin it at both a received bit boundary and a plaintext byte offset. Call the half-open region from its first token to this rejoin a registered region if the implementation stores it. Region contents may have different token widths, counts and distances. Within a region each byte can be represented by a literal constant or a source byte strictly before the region. Substituting earlier expressions in output order handles overlapping copies. The representation remains valid on arbitrary incoming history of the same length because token parsing depends on no byte value.
+
+Let $\pi(j)<j$ be the direct copy source of a baseline byte, with no parent for literals. For each position and each bit in its byte, first compute the positional CRC difference at output length $N$. Traverse $j$ backwards, adding its eight weights into the corresponding weights of its parent over $\F$. Write $W_j(d)$ for the resulting linear map on a byte difference $d$. It accounts for every unchanged copy descendant of $j$, including itself. All affine initialization and finalization constants cancel in an equal-length difference~\cite{koopman}.
+
+\begin{lemma}[Injecting changes on a region]\label{lem:inject}
+Prescribe actual byte changes $d_j$ on one contiguous output region $R$, with identical incoming history and unchanged copy instructions afterwards. The CRC change equals
+\[
+ \bigoplus_{j\in R}W_j\bigl(d_j\xor d_{\pi(j)}\bigr),
+ \qquad d_{\pi(j)}=0\text{ if the parent is absent or outside }R .
+\]
+\end{lemma}
+\begin{proof}
+Injecting the difference at a node propagates it to all its descendants along baseline edges. At a node in $R$, the parent already supplies $d_{\pi(j)}$ when the parent is also in $R$. The displayed injection changes this to $d_j$. Induction on byte position proves the prescribed values throughout the region; beyond it the unchanged instructions copy the induced differences exactly. Linearity gives the formula.
+\end{proof}
+
+For disjoint registered regions $A$ then $C$, let $\delta_A(s)$ be the change at an input byte of $C$ due to $A$ alone, zero on literal constants. Let $o_j,n_j$ be the old and new source expressions at each byte $j$ of $C$. Let $\sigma_A,\sigma_C$ denote the CRC differences of the respective single edits.
+
+\begin{lemma}[Two-edit interaction]\label{lem:cross}
+The CRC difference of both edits equals $\sigma_A\xor\sigma_C$ plus the weighted injection of
+\[
+                     I_j=\delta_A(o_j)\xor\delta_A(n_j)
+\]
+on $C$, using Lemma~\ref{lem:inject}.
+\end{lemma}
+\begin{proof}
+XOR the four expansions obtained with neither edit, each edit separately, and both. Before $C$ every contribution occurs twice. At $j$ the two evaluations of the old expression differ by $\delta_A(o_j)$, and the two evaluations of the new expression differ by $\delta_A(n_j)$. After the rejoin all four paths again follow the same baseline instructions. Applying Lemma~\ref{lem:inject} to their four-way difference proves the assertion.
+\end{proof}
+
+For each eligible $A$, propagate its single changes to later baseline descendants. The reverse map from source positions to edited regions contains every $C$ with potentially unequal affected old and new sources. For those pairs compute the cross term explicitly. The rest have $I=0$ and can be searched by an ordinary single-syndrome complement lookup. If the old and new source are identical, their terms cancel even when that source changes. Propagation must also respect the end of $A$: the explicit edited-region values already specify its interior. In the 22-byte fixed example, edits 70 and 166 give four legal 120-byte expansions whose CRC XOR is \code{ca85eb3f}. An uncorrected complement lookup misses the repair.
+
+\subsection{Who handles a pair when registration fails?}
+Let $E$ mean an edit registered at its \emph{actual token start}, and $U$ an unregistered edit. A bit that belongs to a different token start on the edited path does not inherit its old registration. If the first edit is registered, the implementation directly enumerates second-token edits along its changed parse until its rejoin. Later queries can start at the rejoin because both the bit and output coordinates there agree. Table~\ref{tab:coverage} describes the remaining split.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{p{.37\linewidth}p{.53\linewidth}}\toprule
+Position or registration condition & Owner of the search for a second edit\\\midrule
+Inside the changed first token & Direct probe of the two-bit token, including one-flip failure.\\
+Between first changed token and its registered rejoin & Direct enumeration on the changed token path.\\
+Disjoint $E,E$ at the correct starts & CRC complement or interaction calculation, followed by verifier.\\
+Later $E,U$ & Length lookup includes registered first queries because the second proposal is unregistered.\\
+Later $U,E$ & Length lookup still visits the unregistered first-query bucket.\\
+Later $U,U$ & Ordinary length lookup on the updated continuation.\\
+Rejoin exceeds 24 tokens or 512 output bytes, output offset fails to match, or symbol budget reached & Failed registration produces $U$. Earlier registrations retain their own status.\\
+CRC index disabled or initialization unavailable & Length search covers the body. Generic search covers bodies above the forest limit.\\\bottomrule
+\end{tabular}
+\caption{Coverage is per plaintext. Internal index capacity limits change the owner of a pair. An externally interrupted search reports incomplete.}\label{tab:coverage}
+\end{table}
+
+\begin{theorem}[Conditional classification]\label{thm:search}
+With the decoding contract above and exact comparisons, the described search covers at least one representative of every element of $\mathcal P_k$ on exhaustion. Every reported witness belongs to that set. Two byte-distinct witnesses imply ambiguity without exhaustion.
+\end{theorem}
+\begin{proof}
+Partition by the actual first block flags of an admissible repair. The header and stored-block arguments cover each corresponding branch. Generic enumeration covers nonfinal branches even when later blocks need earlier history. For a final Huffman body discard flips in ignored padding if no earlier edit made those bits meaningful. Handle zero and single edits directly. For two remaining edits order them by bit. Direct probing covers the first changed token and any second edit before a registered rejoin. Beyond it, disjoint registered pairs satisfy Lemma~\ref{lem:cross}; all other combinations remain in the length lookup by Table~\ref{tab:coverage} and satisfy Lemma~\ref{lem:length}. If the baseline has a bad end or wrong output count, changing two distinct tokens while preserving both token widths and both emitted counts leaves its terminal and length unchanged. Only this class may be omitted on that branch. A correct length and end with an invalid history does not justify this omission, so the CRC grouping is disabled there. Every survivor is reinflated, checked for end, size and CRC, and compared by its output bytes. The four decisions follow from the resulting set and the completion flag.
+\end{proof}
+
+\paragraph{Cost.}
+A fresh-inflater reference has $1+B+\binom B2$ trials and an $O(B+N)$ bound per size-bounded trial. On a fixed table, token widths are bounded by format constants. The suffix forest and its interval representation require $O(B)$ space and construction time before ordering queries. With $Q$ first and $T$ second proposals, ordering and searching costs $O((B+Q+T)\log(2+B))$ apart from scanned matches, history-set operations and candidate verification. Those matches can still be quadratic. The copy forest has $N$ nodes and eight 32-bit weights per node. Work for CRC pairing depends on the total changed descendants visited, source lookups, interactions evaluated and survivors verified. A long chain of copies can make propagation expensive. The implementation omits the full forest above 128\,KiB compressed and omits CRC-history registration above 512\,KiB expanded. Its two-million-symbol registration cap limits the local expressions. No bound here implies subquadratic end-to-end time on arbitrary streams, and the proof describes the algorithm; it does not mechanically verify the C++ implementation.

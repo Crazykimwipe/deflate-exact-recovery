@@ -1,0 +1,100 @@
+{
+  "full": {
+    "counts": {
+      "timeout": 35,
+      "unique": 42,
+      "ambiguous": 3,
+      "none": 1
+    },
+    "peak_mib": 21.30859375,
+    "median_mib": 18.98046875,
+    "first_observed": 67,
+    "median_first": 0.03497004508972168,
+    "mean_capped_wall": 1.031711111111111
+  },
+  "unpruned": {
+    "counts": {
+      "timeout": 62,
+      "ambiguous": 3,
+      "unique": 15,
+      "none": 1
+    },
+    "peak_mib": 19.79296875,
+    "median_mib": 18.98046875,
+    "first_observed": 41,
+    "median_first": 0.03509926795959473,
+    "mean_capped_wall": 1.6494283950617288
+  },
+  "frontier": {
+    "counts": {
+      "timeout": 58,
+      "ambiguous": 3,
+      "unique": 19,
+      "none": 1
+    },
+    "peak_mib": 19.79296875,
+    "median_mib": 18.98046875,
+    "first_observed": 47,
+    "median_first": 0.03554654121398926,
+    "mean_capped_wall": 1.5234935802469134
+  },
+  "forest": {
+    "counts": {
+      "timeout": 43,
+      "unique": 34,
+      "ambiguous": 3,
+      "none": 1
+    },
+    "peak_mib": 21.83984375,
+    "median_mib": 18.98046875,
+    "first_observed": 65,
+    "median_first": 0.034662485122680664,
+    "mean_capped_wall": 1.1929188888888893
+  },
+  "history-off": {
+    "counts": {
+      "timeout": 35,
+      "unique": 42,
+      "ambiguous": 3,
+      "none": 1
+    },
+    "peak_mib": 21.29296875,
+    "median_mib": 18.98046875,
+    "first_observed": 67,
+    "median_first": 0.03544473648071289,
+    "mean_capped_wall": 1.0843116049382715
+  },
+  "cross-replay": {
+    "counts": {
+      "timeout": 41,
+      "unique": 36,
+      "ambiguous": 3,
+      "none": 1
+    },
+    "peak_mib": 21.6796875,
+    "median_mib": 18.98046875,
+    "first_observed": 65,
+    "median_first": 0.03666543960571289,
+    "mean_capped_wall": 1.1098929629629632
+  },
+  "zip-repair": {
+    "counts": {
+      "timeout": 14,
+      "not-recovered": 6,
+      "candidate": 58,
+      "partial": 3
+    },
+    "peak_mib": 20.30859375,
+    "median_mib": 19.46484375,
+    "first_observed": 58,
+    "median_first": 0.11769380599999835,
+    "mean_capped_wall": 0.5689417283950617
+  },
+  "paired": {
+    "joint": 19,
+    "median": 3.685867105533841,
+    "full_only": 27,
+    "brute_only": 0,
+    "both_unresolved": 35
+  }
+}

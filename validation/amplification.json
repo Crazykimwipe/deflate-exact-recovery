@@ -1,0 +1,42 @@
+{
+  "cell_bits": 661,
+  "variable_bit_in_cell": 7,
+  "rows": [
+    {
+      "cells": 1,
+      "radius": 1,
+      "compressed_bytes": 84,
+      "output_bytes": 99,
+      "distinct_constructed": 2,
+      "bitserial_checks": 2,
+      "crc": "8efd0025"
+    },
+    {
+      "cells": 4,
+      "radius": 2,
+      "compressed_bytes": 332,
+      "output_bytes": 396,
+      "distinct_constructed": 11,
+      "bitserial_checks": 11,
+      "crc": "b5a616cc"
+    },
+    {
+      "cells": 16,
+      "radius": 3,
+      "compressed_bytes": 1324,
+      "output_bytes": 1584,
+      "distinct_constructed": 697,
+      "bitserial_checks": 697,
+      "crc": "788f6352"
+    },
+    {
+      "cells": 64,
+      "radius": 2,
+      "compressed_bytes": 5290,
+      "output_bytes": 6336,
+      "distinct_constructed": 2081,
+      "bitserial_checks": 2081,
+      "crc": "2856c6f8"
+    }
+  ]
+}

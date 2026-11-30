@@ -1,0 +1,1027 @@
+{
+  "version": "libdeflate0:amd64\t1.10-2",
+  "counts": {
+    "fixed-short": 1177,
+    "fixed-copy": 2081,
+    "dynamic": 37129,
+    "stored": 2629,
+    "multiblock": 4657,
+    "extended-hdist": 6329,
+    "invalid": 37,
+    "collision": 175529,
+    "seven-plaintexts": 9317,
+    "seed-00": 2081,
+    "seed-01": 1177,
+    "seed-02": 1597,
+    "seed-03": 2081,
+    "seed-04": 4657,
+    "seed-05": 3241,
+    "seed-06": 3917,
+    "seed-07": 4657,
+    "seed-08": 8257,
+    "seed-09": 821,
+    "seed-10": 1177,
+    "seed-11": 1597,
+    "seed-12": 3917,
+    "seed-13": 2629,
+    "seed-14": 3241,
+    "seed-15": 3917,
+    "seed-16": 7261,
+    "seed-17": 3917,
+    "seed-18": 821,
+    "seed-19": 1177,
+    "seed-20": 3241,
+    "seed-21": 2081,
+    "seed-22": 2629,
+    "seed-23": 3241
+  },
+  "disagreements": [
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8
+      ],
+      "raw": "05de81080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 288,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9
+      ],
+      "raw": "05dd81080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 287,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        10
+      ],
+      "raw": "05db81080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 285,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        11
+      ],
+      "raw": "05d781080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 281,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        12
+      ],
+      "raw": "05cf81080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 273,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        102
+      ],
+      "raw": "05df81080000000020b6fda55e45",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 290
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        103
+      ],
+      "raw": "05df81080000000020b6fda59e45",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 291
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        105
+      ],
+      "raw": "05df81080000000020b6fda51e47",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 297
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        107
+      ],
+      "raw": "05df81080000000020b6fda51e4d",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 321
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        108
+      ],
+      "raw": "05df81080000000020b6fda51e55",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 353
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        9
+      ],
+      "raw": "05dc81080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 286,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        10
+      ],
+      "raw": "05da81080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 284,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        11
+      ],
+      "raw": "05d681080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 280,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        12
+      ],
+      "raw": "05ce81080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 272,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        100
+      ],
+      "raw": "05de81080000000020b6fda50e45",
+      "py": null,
+      "lib": "41",
+      "declared": 288,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        102
+      ],
+      "raw": "05de81080000000020b6fda55e45",
+      "py": null,
+      "lib": "41",
+      "declared": 288,
+      "emitted": 290
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        103
+      ],
+      "raw": "05de81080000000020b6fda59e45",
+      "py": null,
+      "lib": "41",
+      "declared": 288,
+      "emitted": 291
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        105
+      ],
+      "raw": "05de81080000000020b6fda51e47",
+      "py": null,
+      "lib": "41",
+      "declared": 288,
+      "emitted": 297
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        107
+      ],
+      "raw": "05de81080000000020b6fda51e4d",
+      "py": null,
+      "lib": "41",
+      "declared": 288,
+      "emitted": 321
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        108
+      ],
+      "raw": "05de81080000000020b6fda51e55",
+      "py": null,
+      "lib": "41",
+      "declared": 288,
+      "emitted": 353
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        8,
+        111
+      ],
+      "raw": "05de81080000000020b6fda51ec5",
+      "py": null,
+      "lib": "41",
+      "declared": 288,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9,
+        10
+      ],
+      "raw": "05d981080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 283,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9,
+        11
+      ],
+      "raw": "05d581080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 279,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9,
+        12
+      ],
+      "raw": "05cd81080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 271,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9,
+        100
+      ],
+      "raw": "05dd81080000000020b6fda50e45",
+      "py": null,
+      "lib": "41",
+      "declared": 287,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9,
+        102
+      ],
+      "raw": "05dd81080000000020b6fda55e45",
+      "py": null,
+      "lib": "41",
+      "declared": 287,
+      "emitted": 290
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9,
+        103
+      ],
+      "raw": "05dd81080000000020b6fda59e45",
+      "py": null,
+      "lib": "41",
+      "declared": 287,
+      "emitted": 291
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9,
+        105
+      ],
+      "raw": "05dd81080000000020b6fda51e47",
+      "py": null,
+      "lib": "41",
+      "declared": 287,
+      "emitted": 297
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9,
+        107
+      ],
+      "raw": "05dd81080000000020b6fda51e4d",
+      "py": null,
+      "lib": "41",
+      "declared": 287,
+      "emitted": 321
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9,
+        108
+      ],
+      "raw": "05dd81080000000020b6fda51e55",
+      "py": null,
+      "lib": "41",
+      "declared": 287,
+      "emitted": 353
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        9,
+        111
+      ],
+      "raw": "05dd81080000000020b6fda51ec5",
+      "py": null,
+      "lib": "41",
+      "declared": 287,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        10,
+        11
+      ],
+      "raw": "05d381080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 277,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        10,
+        12
+      ],
+      "raw": "05cb81080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 269,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        10,
+        100
+      ],
+      "raw": "05db81080000000020b6fda50e45",
+      "py": null,
+      "lib": "41",
+      "declared": 285,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        10,
+        102
+      ],
+      "raw": "05db81080000000020b6fda55e45",
+      "py": null,
+      "lib": "41",
+      "declared": 285,
+      "emitted": 290
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        10,
+        103
+      ],
+      "raw": "05db81080000000020b6fda59e45",
+      "py": null,
+      "lib": "41",
+      "declared": 285,
+      "emitted": 291
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        10,
+        105
+      ],
+      "raw": "05db81080000000020b6fda51e47",
+      "py": null,
+      "lib": "41",
+      "declared": 285,
+      "emitted": 297
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        10,
+        107
+      ],
+      "raw": "05db81080000000020b6fda51e4d",
+      "py": null,
+      "lib": "41",
+      "declared": 285,
+      "emitted": 321
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        10,
+        108
+      ],
+      "raw": "05db81080000000020b6fda51e55",
+      "py": null,
+      "lib": "41",
+      "declared": 285,
+      "emitted": 353
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        10,
+        111
+      ],
+      "raw": "05db81080000000020b6fda51ec5",
+      "py": null,
+      "lib": "41",
+      "declared": 285,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        11,
+        12
+      ],
+      "raw": "05c781080000000020b6fda51e45",
+      "py": null,
+      "lib": "41",
+      "declared": 265,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        11,
+        100
+      ],
+      "raw": "05d781080000000020b6fda50e45",
+      "py": null,
+      "lib": "41",
+      "declared": 281,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        11,
+        102
+      ],
+      "raw": "05d781080000000020b6fda55e45",
+      "py": null,
+      "lib": "41",
+      "declared": 281,
+      "emitted": 290
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        11,
+        103
+      ],
+      "raw": "05d781080000000020b6fda59e45",
+      "py": null,
+      "lib": "41",
+      "declared": 281,
+      "emitted": 291
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        11,
+        104
+      ],
+      "raw": "05d781080000000020b6fda51e44",
+      "py": null,
+      "lib": "41",
+      "declared": 281,
+      "emitted": 285
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        11,
+        105
+      ],
+      "raw": "05d781080000000020b6fda51e47",
+      "py": null,
+      "lib": "41",
+      "declared": 281,
+      "emitted": 297
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        11,
+        107
+      ],
+      "raw": "05d781080000000020b6fda51e4d",
+      "py": null,
+      "lib": "41",
+      "declared": 281,
+      "emitted": 321
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        11,
+        108
+      ],
+      "raw": "05d781080000000020b6fda51e55",
+      "py": null,
+      "lib": "41",
+      "declared": 281,
+      "emitted": 353
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        11,
+        111
+      ],
+      "raw": "05d781080000000020b6fda51ec5",
+      "py": null,
+      "lib": "41",
+      "declared": 281,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        12,
+        100
+      ],
+      "raw": "05cf81080000000020b6fda50e45",
+      "py": null,
+      "lib": "41",
+      "declared": 273,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        12,
+        102
+      ],
+      "raw": "05cf81080000000020b6fda55e45",
+      "py": null,
+      "lib": "41",
+      "declared": 273,
+      "emitted": 290
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        12,
+        103
+      ],
+      "raw": "05cf81080000000020b6fda59e45",
+      "py": null,
+      "lib": "41",
+      "declared": 273,
+      "emitted": 291
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        12,
+        104
+      ],
+      "raw": "05cf81080000000020b6fda51e44",
+      "py": null,
+      "lib": "41",
+      "declared": 273,
+      "emitted": 285
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        12,
+        105
+      ],
+      "raw": "05cf81080000000020b6fda51e47",
+      "py": null,
+      "lib": "41",
+      "declared": 273,
+      "emitted": 297
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        12,
+        107
+      ],
+      "raw": "05cf81080000000020b6fda51e4d",
+      "py": null,
+      "lib": "41",
+      "declared": 273,
+      "emitted": 321
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        12,
+        108
+      ],
+      "raw": "05cf81080000000020b6fda51e55",
+      "py": null,
+      "lib": "41",
+      "declared": 273,
+      "emitted": 353
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        12,
+        111
+      ],
+      "raw": "05cf81080000000020b6fda51ec5",
+      "py": null,
+      "lib": "41",
+      "declared": 273,
+      "emitted": 289
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        99,
+        108
+      ],
+      "raw": "05df81080000000020b6fda51655",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 349
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        100,
+        102
+      ],
+      "raw": "05df81080000000020b6fda54e45",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 290
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        100,
+        103
+      ],
+      "raw": "05df81080000000020b6fda58e45",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 291
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        100,
+        105
+      ],
+      "raw": "05df81080000000020b6fda50e47",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 297
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        100,
+        107
+      ],
+      "raw": "05df81080000000020b6fda50e4d",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 321
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        100,
+        108
+      ],
+      "raw": "05df81080000000020b6fda50e55",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 353
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        102,
+        103
+      ],
+      "raw": "05df81080000000020b6fda5de45",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 292
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        102,
+        105
+      ],
+      "raw": "05df81080000000020b6fda55e47",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 298
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        102,
+        107
+      ],
+      "raw": "05df81080000000020b6fda55e4d",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 322
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        102,
+        108
+      ],
+      "raw": "05df81080000000020b6fda55e55",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 354
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        102,
+        111
+      ],
+      "raw": "05df81080000000020b6fda55ec5",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 290
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        103,
+        105
+      ],
+      "raw": "05df81080000000020b6fda59e47",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 299
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        103,
+        107
+      ],
+      "raw": "05df81080000000020b6fda59e4d",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 323
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        103,
+        108
+      ],
+      "raw": "05df81080000000020b6fda59e55",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 355
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        103,
+        111
+      ],
+      "raw": "05df81080000000020b6fda59ec5",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 291
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        104,
+        105
+      ],
+      "raw": "05df81080000000020b6fda51e46",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 293
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        104,
+        107
+      ],
+      "raw": "05df81080000000020b6fda51e4c",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 317
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        104,
+        108
+      ],
+      "raw": "05df81080000000020b6fda51e54",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 349
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        105,
+        107
+      ],
+      "raw": "05df81080000000020b6fda51e4f",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 329
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        105,
+        108
+      ],
+      "raw": "05df81080000000020b6fda51e57",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 361
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        105,
+        111
+      ],
+      "raw": "05df81080000000020b6fda51ec7",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 297
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        106,
+        107
+      ],
+      "raw": "05df81080000000020b6fda51e49",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 305
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        106,
+        108
+      ],
+      "raw": "05df81080000000020b6fda51e51",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 337
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        107,
+        108
+      ],
+      "raw": "05df81080000000020b6fda51e5d",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 385
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        107,
+        111
+      ],
+      "raw": "05df81080000000020b6fda51ecd",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 321
+    },
+    {
+      "case": "extended-hdist",
+      "mask": [
+        108,
+        111
+      ],
+      "raw": "05df81080000000020b6fda51ed5",
+      "py": null,
+      "lib": "41",
+      "declared": 289,
+      "emitted": 353
+    }
+  ],
+  "literal_family": 144
+}
