@@ -1,6 +1,6 @@
 # Can a ZIP file correct two bit errors without growing?
 
-**A Word document can stop opening because just two bits in its ZIP directory changed.** In our 38,116-byte DOCX example, preparing the intact file for recovery changed 22 unused bits and added zero bytes. After we damaged two directory signatures, Python could no longer open the file. The recovery tool restored the prepared document byte for byte, and both 7-Zip and Info-ZIP verified it. [Replay the DOCX experiment](validation/representation-demo.json)
+**A Word document can stop opening because just two bits in its ZIP directory changed.** In our 38,116-byte DOCX example, preparing the intact file for recovery changed 22 unused bits and added zero bytes. After we damaged two directory signatures, Python could no longer open the file. The recovery tool restored the prepared document byte for byte, and both 7-Zip and Info-ZIP verified it. [Replay the DOCX experiment](validation/representation-demo.json) [DOI 10.5281/zenodo.24725090](https://doi.org/10.5281/zenodo.24725090)
 
 Use this when you control how an archive is written and want to recover it after any two bit flips, even in its directory. The receiver must know the protection profile and the file length. For an **already damaged, ordinary ZIP**, the project also checks whether the evidence identifies one possible original or admits several. [Prepare an archive](validation/REPRESENTATION.md) · [Check an existing entry](validation/PHASE.md)
 

@@ -15,6 +15,7 @@ preferred-citation:
     - family-names: Yoshida
       given-names: Naoki
       orcid: https://orcid.org/0009-0004-1743-1701
+  doi: 10.5281/zenodo.24725090
   year: 2026
   url: "https://github.com/Crazykimwipe/deflate-exact-recovery/blob/paper-2026-12-02/paper/paper.pdf"
 keywords:
