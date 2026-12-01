@@ -18,8 +18,7 @@
 \newcommand{\xor}{\mathbin{\oplus}}
 \newcommand{\code}[1]{\texttt{#1}}
 \input{corpus-size}
-\input{corpus-states}
-\input{corpus-blocks}
+\input{corpus-deadlines}
 \input{corpus-ablation}
 \title{How many compressed bit errors can a ZIP entry correct?\\[3pt]\large Source-specific bounds for DEFLATE and CRC-32}
 \author{Naoki Yoshida\\\small Independent researcher}
@@ -27,7 +26,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can an intact ZIP checksum identify a file after a few compressed bits change? We measure the distance from an ordinary DEFLATE representation to the nearest accepted representation of a different plaintext. Across 55 ZIP entries made from Canterbury and Silesia data, all 55 clean entries and all 55 randomly one-bit-damaged entries gave unique radius-one decisions. Yet 33 clean entries had a verified different plaintext exactly two compressed bits away with the same expanded size and CRC-32. Each of those sources therefore has worst-case guaranteed correction radius zero. Six smaller sources have guaranteed radius exactly one. We enumerate the complete one-bit spectrum across block boundaries, including when the received expansion has the wrong length, and derive a bilinear checksum correction for edits that redirect LZ77 copies. Of 130,123 equal-syndrome pairs, 4,240 gave a different CRC-valid plaintext on replay. On a previously unresolved 20-block PDF entry, 720 different outputs, including the original, pass all ZIP checks at exactly two flips. The results give per-source bounds and conditional rates for uniformly located errors.
+Can an intact ZIP checksum identify a file after a few compressed bits change? We measure the distance from an ordinary DEFLATE representation to the nearest accepted representation of a different plaintext. Across 55 ZIP entries made from Canterbury and Silesia data, all 55 clean entries and all 55 randomly one-bit-damaged entries gave unique radius-one decisions. Yet 33 clean entries had a verified different plaintext exactly two compressed bits away with the same expanded size and CRC-32. Each of those sources therefore has worst-case guaranteed correction radius zero. Six smaller sources have guaranteed radius exactly one. We enumerate the complete one-bit spectrum across block boundaries, including when the received expansion has the wrong length, and derive a bilinear checksum correction for edits that redirect LZ77 copies. Of 130,123 pairs with equal individual syndromes, 125,505 (96.5\%) preserved length but changed the joint CRC. Only 4,240 yielded a different CRC-valid plaintext. For a 20-block PDF entry, 720 distinct outputs pass all ZIP checks at exactly two flips. Of these, 516 also pass document inspection with pdfinfo, qpdf and pdftotext without diagnostics. A page renderer subsequently issued diagnostics on all 515 alternatives in this subset. Among 880 uniformly damaged two-bit observations, at least 60.3\% of the length-preserving stratum were ambiguous, versus at most 34.7\% of the syntax-error stratum (percentages rounded).
 \end{abstract}
 
 \section{Introduction}
@@ -37,9 +36,9 @@ A concrete example starts with an unmodified 77,324-byte prefix of the Silesia D
 
 There are two experimental units here. One is an archived source and the worst damage pattern that can make its history ambiguous. The other is a received archive drawn under a specified error distribution. We can settle the former with one distance-two witness and an exhaustive radius-one negative result. The latter requires sampled observations with individual decisions. Both measurements use the same trusted entry metadata and compare expanded bytes.
 
-The main experiment starts with every whole Canterbury file and two Silesia files at seven prefix sizes. It measures exactly which single compressed-bit edits preserve expanded length while changing content. Reusing an unchanged suffix requires tracking the history it reads, even across blocks. When the damaged stream expands to a different length, aligning the two outputs at their ends gives a checksum test for this case. The two-edit problem additionally requires tracking changes to the copy sources themselves.
+The main experiment starts with every whole Canterbury file and two Silesia files at seven prefix sizes. It measures exactly which single compressed-bit edits preserve expanded length while changing content. Reusing an unchanged suffix requires tracking the history it reads, even across blocks. When the damaged stream expands to a different length, aligning the two outputs at their ends gives a checksum test for this case. The two-edit problem additionally requires tracking changes to the copy sources themselves. Equal individual checksum differences would cancel if their effects were additive. In the corpus, 125,505 pairs retained the correct length yet failed precisely this cancellation test.
 
-The constructive ambiguities also answer a design question. A writer that can save additional trusted metadata may calculate it before or after compression. Section~\ref{sec:placement} proves a lower bound for the former even with nonlinear labels and gives an explicit comparison at equal payload and output lengths. The result applies to universal recovery across legal encodings. Section~\ref{sec:collision} separately investigates what survives when the writer is specified.
+The constructive ambiguities also answer a design question. A writer that can save additional trusted metadata may calculate it before or after compression. Appendix~\ref{sec:placement} proves a lower bound for the former even with nonlinear labels and gives an explicit comparison at equal payload and output lengths. The result applies to universal recovery across legal encodings. Appendix~\ref{sec:collision} separately investigates what survives when the writer is specified.
 
 \section{Related work}
 Barral et al.\ already searched for one- and two-bit repairs of naturally corrupted DEFLATE fragments from a SquashFS flash image and reported multiple possible outputs~\cite{barral}. They test the zlib Adler-32, a 128\,KiB expansion limit and filesystem-specific constraints. Their two-bit study concerns 29 fragments with no one-bit candidate. Section~\ref{sec:corpus} reproduces their published program on matched content in its native wrapper. We measure distances from clean source representations and frequencies under uniform compressed-bit errors, with the ZIP CRC and exact expanded length. Wang, Peng and Tang used Canterbury and Calgary files to test a modified LZSS encoding that can embed recovery information at write time~\cite{wanglz}.
@@ -72,6 +71,10 @@ An undefined expansion fails membership. Two different masks may represent one e
 \input{algorithms}
 \input{multiblock}
 \input{corpus-study}
+\input{discussion}
+\clearpage
+\appendix
+\input{reproduction}
 \input{evaluation}
 \input{witness}
 \input{side-information}

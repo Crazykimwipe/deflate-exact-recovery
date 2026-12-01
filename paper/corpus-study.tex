@@ -15,7 +15,7 @@ sources and uses nested prefixes.
 
 For each source we classify its clean entry and one uniform single-bit
 observation at $k=1$ (12 seconds each). At $k=2$ we classify the clean entry,
-16 independent uniform two-position draws (0.5 seconds per draw), and
+16 independent uniform two-position draws (0.5 and 5 seconds per draw), and
 separate positive controls (2 seconds). The clean $k=2$ budget is 2 seconds,
 with a specified 45-second supplementary search for the five tiny prefixes,
 four 1\,KiB archives and both whole Canterbury Lisp archives. Trials use
@@ -94,41 +94,23 @@ this workload; no universal transition size follows.
 
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig/phase-map.pdf}
 \caption{Observed classification and source collisions. Panels (a,b) use
-the same 880 uniformly damaged entries grouped by size and effective edits.
+the same 880 uniformly damaged entries at the 0.5-second budget grouped by size and effective edits.
 Panel (c) compares the iid approximation with the fraction of sources with a
 replayed silent endpoint in each bin. Panel (d) conditions the observed
 two-bit decisions on the received parse. An incomplete search has an unknown
 true list size.}\label{fig:phase}\end{figure}
 
 \subsection{Random damaged entries and constructive controls}
-Of the 880 uniform two-bit observations, 133 were certified unique, 94
-ambiguous and 653 unresolved. Under the tested time limit, 92 of 170
-observations that raised a syntax error were certified unique, compared with
-22 of 290 that still expanded to the declared length
-(Table~\ref{tab:strata}). All 94 witnessed ambiguities occurred in the
-latter stratum. Treating each unresolved observation as either class gives
-bounds on the observed ambiguity fractions of $[0,78/170]$ for syntax
-errors and $[94/290,268/290]$ for size-preserving observations. These
-intervals overlap. The evidence shows a difference in \emph{certified}
-uniqueness rates at the same budget. It leaves the ordering of the true
-conditional ambiguity rates open.
+We repeated all 880 uniform two-bit observations with a five-second solver deadline. Six workers handled independent entries on the same host; the half-second run used one worker. The input bit positions and solver are identical. The longer run retained every earlier decision and settled 154 additional observations: 73 unique and 81 ambiguous. Of the remaining 499 unresolved observations, 376 inflated to an incorrect length (Table~\ref{tab:strata}). These runs measure completion under two scheduling conditions.
 
-On the 512 uniform observations from multiblock sources we certified 94
-ambiguities and no singletons at this budget. Resampling the 13 source
-files as clusters, retaining all their prefixes, writers and draws, gives
-a 2.5--97.5 percentile range of 0.30--0.63 for the difference in certified
-uniqueness fractions (syntax failure minus size-preserving). This describes
-sensitivity to source composition within the benchmark.
+The longer run separates two ambiguity fractions even under the most unfavorable assignment of the unresolved cases. Among the 290 observations that preserved expanded length, at least $175/290=60.3\%$ admit two plaintexts. Among the 170 syntax errors, at most $59/170=34.7\%$ can do so because 111 have certified unique repairs. These are finite-sample bounds using the planted source's membership in the search ball. At half a second the corresponding bounds overlapped. Source composition matters: giving equal weight to each of the eleven underlying files represented in both strata yields bounds of $-1.4$ to $71.0$ percentage points for the same contrast. The pooled ordering therefore concerns these observations and their original weights.
 
 \begin{table}[htbp]\centering\small
-\begin{tabular}{lrrrr}\toprule
-Received state & Entries & Unique & Ambiguous & Unresolved\\\midrule
-\CorpusStateRows\midrule
-\CorpusBlockRows\bottomrule\end{tabular}
-\caption{Top: uniform two-bit observations, classified by actual inflation.
-Framing errors include failure to end at the declared payload boundary.
-Bottom: clean and uniformly damaged radius-two entries by the original
-block count. The two groupings overlap.}\label{tab:strata}
+\begin{tabular}{lrrrrrrr}\toprule
+& & \multicolumn{3}{c}{0.5 seconds} & \multicolumn{3}{c}{5 seconds}\\
+Received state & Draws & U & A & I & U & A & I\\\midrule
+\DeadlineRows\bottomrule\end{tabular}
+\caption{Paired outcomes for the same uniform two-bit damage masks. U denotes a certified unique plaintext, A two different plaintexts, and I an incomplete search. Framing includes failure to end at the declared payload boundary.}\label{tab:strata}
 \end{table}
 
 There is also a distribution-free count for an individual source. For the
@@ -144,19 +126,15 @@ second possible original. These constructed controls concern ordinary
 source files, but their damage locations were chosen with knowledge of a
 witness. They are excluded from the 880 uniform trials.
 
-\paragraph{An earlier unresolved PDF.}
-The previous benchmark included a 323,175-byte, 20-block DEFLATE entry
-holding a mathematical paper. Its two uniformly placed errors left the
-radius-two search unresolved after eight seconds. On the identical archived
-input the multiblock finder returned two repairs in 0.117\,s. Enumerating
+\paragraph{A 20-block mathematical PDF.}
+The 323,175-byte payload contains two uniformly placed errors. The multiblock finder established ambiguity by returning two repairs in 0.117\,s. Enumerating
 the entire distinct-literal-root join at the received stream's CRC residual
 gave \textbf{720 different 328,757-byte outputs}, each at exactly two
 compressed flips and each with ZIP CRC \code{18b9bcc3}. All 720 were
 independently inflated and compared with their individual recorded digests.
 The retained original occurs in the list and neither of the first two
 witnesses equals it. The figure 720 is a lower bound over arbitrary edits.
-Membership requires the specified DEFLATE and ZIP conditions; the count
-does not impose a PDF parser or a document-content prior.
+We next tested document structure on the entire list. Poppler 22.02.0 \code{pdfinfo} reported the historical eight pages for 703 candidates. Requiring zero exit status and empty diagnostic output from all three of \code{pdfinfo}, qpdf 10.6.3 \code{--check}, and Poppler \code{pdftotext} retained 516 candidates, including 515 alternatives. Only the original produced the same UTF-8 extraction as the retained paper. The original text is available to the scorer; the three program checks can be run on a candidate alone. We rendered all eight pages of every one of the 515 alternatives with Poppler \code{pdftoppm} at 96 dpi in grayscale. All returned exit status zero and produced eight same-size rasters. Every alternative issued a rendering diagnostic; the original issued none. Pixel values differed from the original on seven pages in 264 alternatives and on all eight in 251. Across a complete document, the fraction of changed pixels ranged from 1.49\% to 10.45\%. Thus a fourth, warning-sensitive check singled out the original within the enumerated list on this document. Other repairs outside this list remain possible.
 
 \paragraph{Third-shell pilot.}
 On five prespecified 160-byte prefixes we enumerated every two-bit mask
@@ -177,8 +155,8 @@ entries in the 61 testable clean spectra agreed, including their individual
 syndromes. On a three-part emission (a stored prefix, an overlapping copy
 in the next block, and a subsequent copy), each of 64 cross-block edit
 pairs had a nonzero mixed term. All 64 target repairs were recovered by
-the interaction-aware path. The earlier mixed-registration and decoder
-disagreement tests appear in Section~\ref{sec:validation}.
+the interaction-aware path. The mixed-registration and decoder
+disagreement tests appear in Appendix~\ref{sec:validation}.
 
 We ran Barral et al.'s unmodified \code{repairchunk} binary at its published
 revision, using its native zlib wrapper and Adler-32 on the same five small
@@ -193,7 +171,7 @@ On the 30\,KiB Dickens observation, flipping bit 222,054 recovers the
 historical file. Flipping bit 127,076 instead recovers the alternate file.
 At the pinned revision Weinberg's tool returned the latter bytes as a
 complete result. Both repairs pass ordinary ZIP integrity checks and have the
-same one-bit cost. This selected example demonstrates the evidential
+same one-bit cost. The texts differ in exactly 12 of 77,324 bytes, in two six-byte runs starting at zero-based offsets 38,299 and 69,501. The historical text reads \emph{winter-time, ships} and \emph{from the manner}. The alternative reads \emph{winter-ngs ofships} and \emph{from the y mann}. Context makes both changes conspicuous on inspection, although the ZIP checksum accepts them. This selected example demonstrates the evidential
 difference between a valid candidate and an identified original. It does
 not estimate the tool's error rate in deployment. Timeouts and returned
 outputs for the full comparator workload are archived.
@@ -213,7 +191,7 @@ variant evaluates their mixed term. The final variant enables the multiblock
 searches. Completion is sensitive to initialization cost at a short deadline.
 On this matrix the interaction-only variant completed one fewer decision
 than the replay variant; the multiblock variant completed nine and unpruned
-enumeration five. This workload complements the earlier 81-archive ablation.
+enumeration five. Appendix~\ref{app:paired} gives a complementary 81-archive ablation.
 
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig/phase-scaling.pdf}
 \caption{One uniformly located bit flip on each of fourteen Silesia zlib

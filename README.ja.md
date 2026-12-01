@@ -8,9 +8,9 @@ Dickensの原文77,324バイトを普通にZIP化した例は、手元でも検�
 python certify.py validation/witnesses/dickens-received.zip --radius 1
 ~~~
 
-無作為に2ビットを壊した880件を各0.5秒で調べると、一意133件、曖昧94件、未判定653件だった。破損状態によって判定の難しさは大きく変わる。[全測定行](validation/phase-two.jsonl)
+無作為に2ビットを壊した880件を各0.5秒で調べると、一意133件、曖昧94件、未判定653件だった。同じ880件を各5秒で再測定すると、一意206、曖昧175、未判定499。展開長を保った290件中少なくとも175件が曖昧で、構文エラー170件で曖昧になり得るのは最大59件だった。[全測定行](validation/phase-five.jsonl)
 
-前稿で未判定だった圧縮323,175バイトのPDFでは、ちょうど2ビットの修復でZIPの検査を通る異なる出力を720通り確認した。実際の原本もその一つだった。[再検証できる720組](validation/pdf-witnesses.csv)
+圧縮323,175バイトの20ブロックPDFでは、ちょうど2ビットの修復でZIPの検査を通る異なる出力を720通り確認した。720件中516件は pdfinfo、qpdf、pdftotext の全検査を診断出力なしで通り、原本以外が515件含まれる。8ページをすべて描画すると、その515件ではすべて診断が出て、原本だけが列挙した候補中で4種類の検査を診断なしで通った。[再検証できる720組](validation/pdf-witnesses.csv)
 
 Python標準のZIPライターで一括圧縮した[3,858バイトのZIP](validation/witnesses/default-swaps.zip)には、ちょうど2ビットの破損で説明できる異なる原文が少なくとも14,399通りある。[反転位置の全リスト](validation/swap-certificate.csv)から各候補をlibdeflateで展開し、元の設定で再圧縮すると対応する修復ZIP全体に一致することを確認した。[検証結果](validation/swap-verification.json)
 

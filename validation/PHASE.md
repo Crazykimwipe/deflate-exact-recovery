@@ -60,6 +60,21 @@ Seeds are 122601 for the literal-root/shell survey, 122602 for the uniform recov
 
 A selected midpoint or a deliberately reserved first block is a positive control. The denominator for the uniform results is always 880. The six-file control and 81-archive matrix from the earlier manuscript are archived separately. The report generator validates the dimensions of this particular study and regenerates the figures from its data; a different experiment design should have its own report.
 
+## Matched deadlines and document inspection
+
+The five-second experiment reads the 880 original uniform masks from the frozen half-second log. Six workers classify separate observations. Each call uses a five-second solver wall-clock budget. The original half-second series used one worker. Pair the rows by archive key and trial number. Deadlines and CPU contention can affect certification. The scorer replays returned masks and checks every singleton against the historical source.
+
+The document study examines all 720 ZIP-compatible outputs and verifies each digest before parsing. The archived run used Poppler 22.02.0 and qpdf 10.6.3. For each program, the record distinguishes exit status from diagnostics on standard error. The historical document supplies the reference for the eight-page text and raster comparisons. The page test needs Pillow and Poppler's PGM renderer. The Dickens comparison reports maximal contiguous runs of differing bytes at zero-based offsets.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 validation/budget_followup.py "$cache" validation/phase-five.jsonl --workers 6
+LC_ALL=C python3 validation/document_followup.py validation/document-checks.json
+LC_ALL=C python3 validation/page_followup.py validation/page-checks.json
+python3 validation/review_summary.py > validation/review-summary.json
+python3 validation/review_summary.py --tex > paper/corpus-deadlines.tex
+python3 validation/phase_verify.py "$cache" --trials validation/phase-five.jsonl
+~~~
+
 ## Published comparators
 
 Barral and colleagues published a SquashFS repair utility using a zlib wrapper and Adler-32. Their release identifies the original flash dump by digest. We ran their program on our ten damaged, wrapped small fragments, and independently enumerated the same wrapper-inclusive masks. ZIP evidence is checked with the separate ZIP comparator. Each execution uses a fresh working directory.

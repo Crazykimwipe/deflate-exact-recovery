@@ -9,6 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check the distributed manuscript, data and executables
         run: sha256sum --strict --quiet -c SHA256SUMS.txt
+      - name: Reconcile the paired deadlines and document outcomes
+        run: python3 validation/review_summary.py | diff -u validation/review-summary.json -
       - name: Build from source
         run: make -B zipcert.so
       - name: Compare against exhaustive search

@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "sources": 55,
+    "silent": 4240,
+    "literal_subset": 473,
+    "midpoint": 966,
+    "solver_ambiguous": 175,
+    "solver_witnesses": 613,
+    "unzip": 3
+  },
+  "representative": [
+    {
+      "key": "dickens-30k-zlib",
+      "endpoint": [
+        127076,
+        222054
+      ],
+      "received": [
+        222054
+      ]
+    }
+  ]
+}

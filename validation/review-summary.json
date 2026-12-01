@@ -1,0 +1,177 @@
+{
+  "deadlines": {
+    "all": {
+      "either": {
+        "ambiguous": 175,
+        "incomplete": 499,
+        "unique": 206
+      },
+      "long": {
+        "ambiguous": 175,
+        "incomplete": 499,
+        "unique": 206
+      },
+      "short": {
+        "ambiguous": 94,
+        "incomplete": 653,
+        "unique": 133
+      }
+    },
+    "framing-error": {
+      "either": {
+        "incomplete": 1,
+        "unique": 10
+      },
+      "long": {
+        "incomplete": 1,
+        "unique": 10
+      },
+      "short": {
+        "incomplete": 2,
+        "unique": 9
+      }
+    },
+    "size-preserving": {
+      "either": {
+        "ambiguous": 175,
+        "incomplete": 63,
+        "unique": 52
+      },
+      "long": {
+        "ambiguous": 175,
+        "incomplete": 63,
+        "unique": 52
+      },
+      "short": {
+        "ambiguous": 94,
+        "incomplete": 174,
+        "unique": 22
+      }
+    },
+    "syntax-error": {
+      "either": {
+        "incomplete": 59,
+        "unique": 111
+      },
+      "long": {
+        "incomplete": 59,
+        "unique": 111
+      },
+      "short": {
+        "incomplete": 78,
+        "unique": 92
+      }
+    },
+    "wrong-length": {
+      "either": {
+        "incomplete": 376,
+        "unique": 33
+      },
+      "long": {
+        "incomplete": 376,
+        "unique": 33
+      },
+      "short": {
+        "incomplete": 399,
+        "unique": 10
+      }
+    }
+  },
+  "dickens": [
+    {
+      "alternative": "ngs of",
+      "offset": 38299,
+      "original": "time, "
+    },
+    {
+      "alternative": "y mann",
+      "offset": 69501,
+      "original": "manner"
+    }
+  ],
+  "documents": {
+    "all_clean": 516,
+    "original_pages": 8,
+    "original_text_bytes": 21058,
+    "pdfinfo_clean": 695,
+    "pdfinfo_exit_zero": 703,
+    "pdftotext_clean": 521,
+    "pdftotext_exit_zero": 703,
+    "qpdf_clean": 554,
+    "qpdf_exit_zero": 554,
+    "raster": {
+      "alternatives": 515,
+      "changed_pages": {
+        "7": 264,
+        "8": 251
+      },
+      "comparable": 515,
+      "diagnostics": 515,
+      "exit_zero": 515
+    },
+    "same_extracted_text": 1,
+    "same_page_count": 703
+  },
+  "equally_weighted_bounds": [
+    -0.013960250893682559,
+    0.7102750190985485
+  ],
+  "transitions": {
+    "ambiguous to ambiguous": 94,
+    "incomplete to ambiguous": 81,
+    "incomplete to incomplete": 499,
+    "incomplete to unique": 73,
+    "unique to unique": 133
+  },
+  "versions": {
+    "pdfinfo": "pdfinfo version 22.02.0",
+    "pdftotext": "pdftotext version 22.02.0",
+    "qpdf": "qpdf version 10.6.3"
+  },
+  "within_file_difference_bounds": {
+    "alice29.txt": [
+      0.16666666666666669,
+      0.5
+    ],
+    "asyoulik.txt": [
+      0.0,
+      1.0
+    ],
+    "cp.html": [
+      -0.32,
+      0.3333333333333333
+    ],
+    "dickens": [
+      -0.044782803403493054,
+      0.8571428571428571
+    ],
+    "fields.c": [
+      0.0,
+      0.7
+    ],
+    "grammar.lsp": [
+      0.0,
+      0.0
+    ],
+    "lcet10.txt": [
+      0.0,
+      1.0
+    ],
+    "ptt5": [
+      0.5777777777777778,
+      0.8
+    ],
+    "sao": [
+      0.21677559912854039,
+      0.8725490196078431
+    ],
+    "sum": [
+      -0.75,
+      1.0
+    ],
+    "xargs.1": [
+      0.0,
+      0.75
+    ]
+  }
+}
