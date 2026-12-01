@@ -1,5 +1,31 @@
 \section{Reproducing the study}\label{app:reproduce}
+The writer experiment is documented in \code{validation/REPRESENTATION.md}.
+The two source manifests identify each upstream artifact by URL and SHA-256.
+The whole-file rows include successful bit changes or a separating parity
+functional. The correction command takes only the damaged file and the
+declared profile. Positions in the whole-file rows start at the first bit
+of the ZIP file; the legacy recovery rows use payload-relative positions.
 The corpus artifact is indexed in \code{validation/PHASE.md}. Download the three hash-checked corpus archives, run \code{phase\_inputs.py}, and compile the two standalone C++ spectrum exporters. The geometry, spectrum, received-entry, independent verification, comparator and plotting commands are given in execution order there. The \code{budget\_followup.py} driver repeats the 880 masks at five seconds. The \code{document\_followup.py} and \code{page\_followup.py} programs score the document witnesses. The recorded masks, tool versions, exit codes, diagnostics flags and per-page differences accompany the manuscript. Machine-readable source bounds are in \code{phase-radius.csv}. The three Dickens ZIPs can also be tested directly using Info-ZIP and \code{certify.py --radius 1}. Bit indices in all logs are relative to the raw payload.
 Start with the source checkout on Linux and build the native library with \code{make -B zipcert.so}. The regression entry points are \code{check.py --deep --fuzz 150} and \code{check\_archive.py}. In the \code{validation} directory, \code{clean\_collision.py} creates three actual ZIPs and prints the mask lists. \code{mixed.py} and \code{interactions.py} compile disposable instrumented copies of the production sources. \code{third\_decoder.py} uses the system libdeflate shared library and records the declared and actual length counts for every disagreement. \code{interruption.py} tests the decision after a single saved witness.
+
+\begin{sloppypar}
+\code{MATCHED-PLAN.md} records the analysis plan and repository baseline.
+\code{matched\_audit.py} reconstructs the reported aggregates.
+We used \code{matched\_trials.py} for both the frozen runs and the Calgary
+replication. Both ran on Windows with Python 3.13.5, zlib 1.3.1 and the
+archived CPU library.
+\code{matched\_coverage.py} builds an observed CPU search to compare all
+plaintexts in the targeted small inputs against bit-serial enumeration.
+\code{matched\_geometry.py} replays the endpoint and received masks with
+libdeflate on Linux and checks the two-flip count on small binary spaces.
+Commands and data products are listed in \code{PHASE.md}.
+\end{sloppypar}
+
+The follow-up plan gives the disjoint-mask sampler, the prioritized
+syntax-error budgets and the writer catalogue. The writer scorer records
+every accepted mask, all historical controls and the result of the
+independent zlib prefix test. The sampling and writer artifacts are
+indexed in the same reproduction guide. Representative writer-compatible
+cases include the original, received and alternative ZIPs.
 
 In the same directory, \code{standard\_witness.py} reproduces the stock-writer results. The growing-list experiment in \code{amplification.py} checks the designated masks. For timings, build the pinned comparator following its upstream instructions. Pass its executable script path to \code{matrix.py} to regenerate input digests, planted masks, raw rows and environment details. The workload function regenerates the test archives and the stored producer ZIPs are included. Run \code{figures.py} with Matplotlib to regenerate the vector graphics and both results tables, then run pdf\LaTeX{} twice on \code{paper.tex} from the paper directory. The original measurements remain in \code{bench}, \code{packers} and \code{survey}. No network service, GPU or secret digest participates in recovery.

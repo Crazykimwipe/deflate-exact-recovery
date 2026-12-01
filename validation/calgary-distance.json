@@ -1,0 +1,13 @@
+{
+  "plan_sha256": "7e737c2d3cb5970d2eee2753782771c0f489a774acdf6db7ed927a1a6e4d2ca9",
+  "solver": "fast",
+  "workers": 4,
+  "solver_wall_budget": 6,
+  "queries": 21,
+  "observations": 7,
+  "findings": {
+    "minimum-four": 7
+  },
+  "experiment_wall_seconds": 1.8336955000122543,
+  "solver_cpu_seconds": 1.296875
+}

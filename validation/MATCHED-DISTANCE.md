@@ -1,0 +1,9 @@
+# Distance to a different historical plaintext
+
+This supplementary analysis was fixed after the 175 already-certified ambiguous rows had been replayed and before testing for closer compatible endpoints. The input is the 175 ambiguous uniform observations in `phase-five.jsonl`. The 122-case follow-up produced no new ambiguous rows. Each of the 175 has an independently replayed different-plaintext endpoint exactly four bits from its historical encoding.
+
+For a fixed observation and historical encoding, the outcome is one of three. A shorter compatible alternative has distance one through three and is backed by an explicit replayable mask. A minimum of four needs complete coverage ruling out shorter alternatives and a replayed distance-four witness. A timeout without sufficient evidence leaves the minimum unresolved. Keep all 175 in the denominator.
+
+For damage at positions p and q, the scorer generates the received payload and its two single-edit intermediates. Three radius-one calls cover every radius-two repair of the received payload whose endpoint is at most three bits from the historical encoding. The workers receive one payload, length, CRC and deadline per call. They do not receive the historical bytes, hash, damage locations, or either of the other calls' inputs. The scorer compares returned byte strings and translates their masks back to the received payload.
+
+Run three calls per observation with four CPU workers and a six-second solver wall budget for each call. Order by compressed length, archive key and trial. Independently repeat the three calls for the first observation in that order using the Python fresh-inflater exhaustive oracle, with one CPU worker and 60 seconds per call. Record all statuses, terminal coverage, masks, and CPU and wall times. The population is restricted to the already-certified ambiguous draws. This study measures the minimum distance among alternatives compatible with a specified observation.

@@ -35,7 +35,7 @@ joint edit really changes the plaintext and preserves both length and CRC.
 The joined family need not contain every silent pair. Separately we select
 up to 768 distinct literal roots, one physical bit per root, with a fixed
 seed. Equal syndromes of pairs in that compatible family certify individual
-ambiguous weight-two observations by Lemma~\ref{lem:count} and the
+ambiguous weight-two observations by Theorem~\ref{lem:count} and the
 construction in Section~\ref{sec:multiblock}. Each disclosed endpoint and
 each disclosed midpoint repair was read as a ZIP entry, strictly inflated
 with zlib, and independently expanded with libdeflate. Distinctness
@@ -103,7 +103,7 @@ true list size.}\label{fig:phase}\end{figure}
 \subsection{Random damaged entries and constructive controls}
 We repeated all 880 uniform two-bit observations with a five-second solver deadline. Six workers handled independent entries on the same host; the half-second run used one worker. The input bit positions and solver are identical. The longer run retained every earlier decision and settled 154 additional observations: 73 unique and 81 ambiguous. Of the remaining 499 unresolved observations, 376 inflated to an incorrect length (Table~\ref{tab:strata}). These runs measure completion under two scheduling conditions.
 
-The longer run separates two ambiguity fractions even under the most unfavorable assignment of the unresolved cases. Among the 290 observations that preserved expanded length, at least $175/290=60.3\%$ admit two plaintexts. Among the 170 syntax errors, at most $59/170=34.7\%$ can do so because 111 have certified unique repairs. These are finite-sample bounds using the planted source's membership in the search ball. At half a second the corresponding bounds overlapped. Source composition matters: giving equal weight to each of the eleven underlying files represented in both strata yields bounds of $-1.4$ to $71.0$ percentage points for the same contrast. The pooled ordering therefore concerns these observations and their original weights.
+The longer run separates the pooled ambiguity fractions for every assignment of the unresolved cases. Among the 290 observations that preserved expanded length, at least $175/290=60.3\%$ admit two plaintexts. Among the 170 syntax errors, at most $59/170=34.7\%$ can do so because 111 have certified unique repairs. Both bounds use the planted source's membership in the search ball. The corresponding half-second bounds overlapped.
 
 \begin{table}[htbp]\centering\small
 \begin{tabular}{lrrrrrrr}\toprule
@@ -111,6 +111,133 @@ The longer run separates two ambiguity fractions even under the most unfavorable
 Received state & Draws & U & A & I & U & A & I\\\midrule
 \DeadlineRows\bottomrule\end{tabular}
 \caption{Paired outcomes for the same uniform two-bit damage masks. U denotes a certified unique plaintext, A two different plaintexts, and I an incomplete search. Framing includes failure to end at the declared payload boundary.}\label{tab:strata}
+\end{table}
+
+\subsection{Within-file comparison and independent replication}\label{sec:matched}
+To reduce the influence of repeatedly sampled files, we compare the two
+received states within each of the $F$ files observed in both and average
+with weight $1/F$. For a cell with $n$ observations, $a$ certified ambiguous,
+and $u$ unresolved, the ambiguity fraction lies in $[a/n,(a+u)/n]$.
+Subtracting the syntax-error interval from the size-preserving interval
+and averaging endpoints bounds the file-matched difference. Its width is
+the sum of $1/(Fn)$ over unresolved draws in the matched cells. A newly
+certified unique syntax error raises the lower endpoint by this amount.
+A newly certified unique size-preserving case lowers the upper endpoint.
+The formula allows every assignment of the unresolved binary outcomes.
+These are bounds on a finite collection of draws.
+
+We independently recomputed the reported five-second aggregates from both
+per-observation logs and the input manifest. Across the eleven matched files,
+the original interval spanned $-1.40$ to $71.03$ percentage points. Its width
+came from 59 unresolved syntax errors (43.63 points) and 63 unresolved
+size-preserving observations (28.79 points). The greatest single contribution
+was 9.09 points from the only syntax error on \code{lcet10.txt}, trial~13
+under 7-Zip. The 16 unresolved cases on \code{sum} together contributed
+15.91 points.
+
+We fixed these 122 cases before the rerun and gave each a ten-second wall
+budget with four CPU workers. Workers received only the damaged payload and
+trusted metadata. A separate scorer kept historical bytes, checked each
+singleton against them, and independently replayed all returned masks.
+Nineteen additional cases were unique, ten syntax errors and nine
+size-preserving. The other 103 remained unresolved. All 880 observations
+remain in the accounting (225 unique, 175 ambiguous, 480 incomplete).
+The file-matched interval became $[2.11,\ 64.21]$ percentage points, so its
+sign is determined in these draws. Giving equal weight to the 41 matching
+compressed encodings instead gives $[-10.51,\ 68.29]$ points. Thus matching
+files still permits different mixtures of writers and prefix lengths in
+their two cells.
+
+For an independent replication we used the first 32\,KiB, or the entire
+shorter file, of every file in the 14-file Calgary corpus~\cite{calgary}.
+Each of the 14 entries was encoded once by a default Python ZIP writer and
+provided 16 independently drawn pairs. The four-second, two-CPU-worker
+run classified 34 of 224 observations as unique, seven as ambiguous and
+183 as incomplete. All seven ambiguities were length-preserving draws of
+the same file, \code{geo}. Twelve files occurred in both cells, giving an
+equal-file interval of $[-67.08,\ 100.00]$ points. The four-second data
+leave the sign unresolved on these independent files.
+
+A further fixed run selected the 16 unresolved syntax errors with the
+greatest lower-bound weight in each cohort and allotted 20 seconds
+per draw. All 16 archival decisions remained incomplete. On Calgary
+11 were unique and five remained incomplete, narrowing the matched
+interval to $[-38.61,\ 100.00]$ points. The single syntax-error draw of
+\code{geo} still contributes 8.33 points. The smallest fatal prefix
+among the selected archival cases was 6,192 bits, and the median was
+67,172 bits. This makes a separate single-edit search for each
+possible first bit expensive on these particular cases.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Comparison & Matched & \multicolumn{2}{c}{Unresolved draws} & \multicolumn{2}{c}{Difference (pp)}\\
+ & units & Size & Syntax & Lower & Upper\\\midrule
+Archived, equal file, 5\,s & 11 & 63 & 59 & $-1.40$ & $71.03$\\
+With further decisions, equal file & 11 & 54 & 49 & $+2.11$ & $64.21$\\
+Calgary, equal file, 4\,s & 12 & 49 & 39 & $-67.08$ & $100.00$\\
+Calgary, after prioritized search & 12 & 49 & 28 & $-38.61$ & $100.00$\\
+\bottomrule
+\end{tabular}
+\caption{Size-preserving minus syntax-error ambiguity in matched files.
+The first and second rows use the same observations. The denominator of a
+cell includes every unresolved draw in that cell.}\label{tab:matched}
+\end{table}
+
+\subsection{How far the observed alternatives are from their sources}
+We independently replayed the two returned masks for each of the 175
+ambiguous uniform draws. The known 4,240 silent endpoints at distance at
+most two have supports that miss all 880 sampled damage masks. These
+endpoints therefore certify none of the observed ambiguities. Among the
+175, the two returned witnesses both expanded to nonhistorical bytes in
+145 cases. In every case a returned different-plaintext endpoint lay at
+distance four from the historical compression. None of the 290
+length-preserving received payloads already passed the CRC check.
+
+We use Proposition~\ref{prop:shorter-endpoints} to test whether a closer
+alternative was also compatible with the same observation. All 525
+single-edit searches completed. At the received center each search found
+an empty set. Each center formed by undoing one planted edit had a
+singleton equal to the historical bytes. Thus for every one of the 175
+observations the minimum distance from its clean source to a compatible
+alternative is exactly four. The distance is conditional on the
+specified observation. The scorer formed the centers from planted masks
+while each worker received only one payload and its ordinary metadata.
+This property also held for all seven certified Calgary ambiguities.
+For the smallest archival case, three unpruned fresh-inflater runs
+independently obtained the same sets over 708,723 single-edit masks.
+The zlib Dickens 30\,KiB entry illustrates both geometries with the
+same clean payload. It has a two-bit different-plaintext endpoint
+from the midpoint example, while uniform trial~5 requires distance
+four for every alternative compatible with that observation.
+
+\paragraph{Disjoint candidates by received state.}
+We drew 128 weight-two masks disjoint from the planted damage for every
+observation in each cohort, and enumerated instead when a draw had at
+most 2,048 possible disjoint masks. Eligibility here means a valid expansion of the
+required length before checking CRC. The candidate fraction was much
+higher after length-preserving damage (Table~\ref{tab:disjoint-pairs}).
+For all 170 archived syntax errors the decoder identified a byte prefix
+sufficient to establish an immutable error. The median prefix ended at
+24.2\% of the payload, and the median upper limit on disjoint candidates
+that could hit the prefix was 42.4\%. The corresponding Calgary values
+for 70 syntax errors were 22.7\% and 40.2\%. Passing the necessary
+prefix condition can still leave the original syntax error or an invalid
+length. The observed eligibility difference establishes a mechanism that
+limits the available candidates. Writer, length, block layout and damage
+locations can also contribute to the difference in observed ambiguity.
+No sampled disjoint mask in this experiment matched the target CRC.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrr}\toprule
+& \multicolumn{3}{c}{Mean fraction of disjoint masks passing syntax and size}\\
+Cohort & Size-preserving & Syntax error & Wrong length\\\midrule
+Canterbury and Silesia & 37.64\% & 0.13\% & 1.80\%\\
+Calgary & 29.42\% & 0 of 8,960 sampled & 1.51\%\\
+\bottomrule
+\end{tabular}
+\caption{For each observation, candidate pairs are uniform subject to
+avoiding its two damage positions. The percentages give equal weight to
+each observation within its received state.}\label{tab:disjoint-pairs}
 \end{table}
 
 There is also a distribution-free count for an individual source. For the

@@ -1,0 +1,3484 @@
+{
+  "plan_sha256": "7e737c2d3cb5970d2eee2753782771c0f489a774acdf6db7ed927a1a6e4d2ca9",
+  "archive": {
+    "all_draws": 880,
+    "matched": 41,
+    "before": [
+      {
+        "fraction": "-194/1845",
+        "points": -10.51490514905149
+      },
+      {
+        "fraction": "28/41",
+        "points": 68.29268292682927
+      }
+    ],
+    "after": [
+      {
+        "fraction": "-194/1845",
+        "points": -10.51490514905149
+      },
+      {
+        "fraction": "28/41",
+        "points": 68.29268292682927
+      }
+    ],
+    "maximum_selected_lower_increase": {
+      "fraction": "23/82",
+      "points": 28.048780487804876
+    },
+    "actual_lower_increase": {
+      "fraction": "0",
+      "points": 0.0
+    },
+    "selected": [
+      {
+        "key": "alice29.txt-whole-zlib",
+        "trial": 1,
+        "damage": [
+          76231,
+          418717
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 54398,
+        "fatal_prefix_bits": 76296,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-60k-zlib",
+        "trial": 16,
+        "damage": [
+          52435,
+          239168
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 61440,
+        "fatal_prefix_bits": 52504,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "lcet10.txt-whole-7zip",
+        "trial": 13,
+        "damage": [
+          14834,
+          630131
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 138561,
+        "fatal_prefix_bits": 14880,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "ptt5-whole-7zip",
+        "trial": 6,
+        "damage": [
+          68774,
+          418447
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 52555,
+        "fatal_prefix_bits": 68968,
+        "fatal_error": "invalid literal/lengths set"
+      },
+      {
+        "key": "ptt5-whole-zlib",
+        "trial": 7,
+        "damage": [
+          172404,
+          333683
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 56459,
+        "fatal_prefix_bits": 173240,
+        "fatal_error": "invalid literal/lengths set"
+      },
+      {
+        "key": "sao-250k-zlib",
+        "trial": 1,
+        "damage": [
+          644362,
+          886969
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 256000,
+        "fatal_prefix_bits": 644392,
+        "fatal_error": "invalid code lengths set"
+      },
+      {
+        "key": "sao-60k-zlib",
+        "trial": 6,
+        "damage": [
+          82544,
+          393082
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 61439,
+        "fatal_prefix_bits": 82656,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "asyoulik.txt-whole-7zip",
+        "trial": 7,
+        "damage": [
+          7417,
+          7689
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 47075,
+        "fatal_prefix_bits": 7704,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "asyoulik.txt-whole-7zip",
+        "trial": 16,
+        "damage": [
+          12937,
+          68561
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 47075,
+        "fatal_prefix_bits": 68704,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "asyoulik.txt-whole-zlib",
+        "trial": 10,
+        "damage": [
+          54399,
+          145931
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 48891,
+        "fatal_prefix_bits": 54416,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "asyoulik.txt-whole-zlib",
+        "trial": 11,
+        "damage": [
+          75939,
+          131116
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 48891,
+        "fatal_prefix_bits": 75960,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-250k-zlib",
+        "trial": 3,
+        "damage": [
+          65612,
+          121314
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 256000,
+        "fatal_prefix_bits": 65640,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-250k-zlib",
+        "trial": 13,
+        "damage": [
+          95089,
+          1513536
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 256000,
+        "fatal_prefix_bits": 95288,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-30k-7zip",
+        "trial": 4,
+        "damage": [
+          6179,
+          149270
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 29530,
+        "fatal_prefix_bits": 6192,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-30k-7zip",
+        "trial": 7,
+        "damage": [
+          11412,
+          210895
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 29530,
+        "fatal_prefix_bits": 11448,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-30k-7zip",
+        "trial": 10,
+        "damage": [
+          7103,
+          24371
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 30420,
+        "fatal_prefix_bits": 7144,
+        "fatal_error": "invalid distance too far back"
+      }
+    ],
+    "statuses": {
+      "incomplete": 16
+    },
+    "residual": [
+      {
+        "key": "alice29.txt-whole-zlib",
+        "trial": 1,
+        "damage": [
+          76231,
+          418717
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 54398,
+        "fatal_prefix_bits": 76296,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "cp.html-whole-zlib",
+        "trial": 12,
+        "damage": [
+          15686,
+          36266
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 7955,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-60k-zlib",
+        "trial": 16,
+        "damage": [
+          52435,
+          239168
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 61440,
+        "fatal_prefix_bits": 52504,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "lcet10.txt-whole-7zip",
+        "trial": 13,
+        "damage": [
+          14834,
+          630131
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 138561,
+        "fatal_prefix_bits": 14880,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "ptt5-whole-7zip",
+        "trial": 6,
+        "damage": [
+          68774,
+          418447
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 52555,
+        "fatal_prefix_bits": 68968,
+        "fatal_error": "invalid literal/lengths set"
+      },
+      {
+        "key": "ptt5-whole-zlib",
+        "trial": 7,
+        "damage": [
+          172404,
+          333683
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 56459,
+        "fatal_prefix_bits": 173240,
+        "fatal_error": "invalid literal/lengths set"
+      },
+      {
+        "key": "sao-250k-zlib",
+        "trial": 1,
+        "damage": [
+          644362,
+          886969
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 256000,
+        "fatal_prefix_bits": 644392,
+        "fatal_error": "invalid code lengths set"
+      },
+      {
+        "key": "sao-60k-zlib",
+        "trial": 6,
+        "damage": [
+          82544,
+          393082
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/41",
+          "points": 2.4390243902439024
+        },
+        "compressed": 61439,
+        "fatal_prefix_bits": 82656,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "asyoulik.txt-whole-7zip",
+        "trial": 7,
+        "damage": [
+          7417,
+          7689
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 47075,
+        "fatal_prefix_bits": 7704,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "asyoulik.txt-whole-7zip",
+        "trial": 16,
+        "damage": [
+          12937,
+          68561
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 47075,
+        "fatal_prefix_bits": 68704,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "asyoulik.txt-whole-zlib",
+        "trial": 10,
+        "damage": [
+          54399,
+          145931
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 48891,
+        "fatal_prefix_bits": 54416,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "asyoulik.txt-whole-zlib",
+        "trial": 11,
+        "damage": [
+          75939,
+          131116
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 48891,
+        "fatal_prefix_bits": 75960,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-250k-zlib",
+        "trial": 3,
+        "damage": [
+          65612,
+          121314
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 256000,
+        "fatal_prefix_bits": 65640,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-250k-zlib",
+        "trial": 13,
+        "damage": [
+          95089,
+          1513536
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 256000,
+        "fatal_prefix_bits": 95288,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-30k-7zip",
+        "trial": 4,
+        "damage": [
+          6179,
+          149270
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 29530,
+        "fatal_prefix_bits": 6192,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-30k-7zip",
+        "trial": 7,
+        "damage": [
+          11412,
+          210895
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 29530,
+        "fatal_prefix_bits": 11448,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-30k-7zip",
+        "trial": 10,
+        "damage": [
+          7103,
+          24371
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 30420,
+        "fatal_prefix_bits": 7144,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-30k-7zip",
+        "trial": 15,
+        "damage": [
+          7512,
+          74408
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 30420,
+        "fatal_prefix_bits": 7536,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-30k-zlib",
+        "trial": 12,
+        "damage": [
+          33675,
+          126914
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 30719,
+        "fatal_prefix_bits": 33776,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-30k-zlib",
+        "trial": 15,
+        "damage": [
+          6292,
+          241937
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 30719,
+        "fatal_prefix_bits": 6320,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-60k-7zip",
+        "trial": 11,
+        "damage": [
+          264807,
+          379128
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 60539,
+        "fatal_prefix_bits": 265888,
+        "fatal_error": "invalid distance code"
+      },
+      {
+        "key": "sao-60k-7zip",
+        "trial": 15,
+        "damage": [
+          135061,
+          259655
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/82",
+          "points": 1.2195121951219512
+        },
+        "compressed": 60539,
+        "fatal_prefix_bits": 135112,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "cp.html-whole-7zip",
+        "trial": 1,
+        "damage": [
+          9995,
+          46773
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 7827,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "cp.html-whole-7zip",
+        "trial": 7,
+        "damage": [
+          35567,
+          55780
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 7827,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "cp.html-whole-7zip",
+        "trial": 15,
+        "damage": [
+          13846,
+          51120
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 7827,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-120k-zlib",
+        "trial": 8,
+        "damage": [
+          71743,
+          799980
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 122880,
+        "fatal_prefix_bits": 71848,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-120k-zlib",
+        "trial": 10,
+        "damage": [
+          227666,
+          710889
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 122880,
+        "fatal_prefix_bits": 401824,
+        "fatal_error": "invalid stored block lengths"
+      },
+      {
+        "key": "dickens-120k-zlib",
+        "trial": 15,
+        "damage": [
+          13193,
+          535622
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 122880,
+        "fatal_prefix_bits": 13248,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-30k-zlib",
+        "trial": 2,
+        "damage": [
+          26224,
+          48505
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 30720,
+        "fatal_prefix_bits": 26248,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-30k-zlib",
+        "trial": 10,
+        "damage": [
+          47422,
+          222094
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 30720,
+        "fatal_prefix_bits": 47472,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-30k-zlib",
+        "trial": 16,
+        "damage": [
+          2686,
+          35929
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 30720,
+        "fatal_prefix_bits": 35952,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-60k-7zip",
+        "trial": 9,
+        "damage": [
+          12733,
+          80820
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 58712,
+        "fatal_prefix_bits": 12752,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-60k-7zip",
+        "trial": 12,
+        "damage": [
+          41302,
+          222022
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 58712,
+        "fatal_prefix_bits": 41416,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-60k-7zip",
+        "trial": 13,
+        "damage": [
+          87797,
+          289355
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 58712,
+        "fatal_prefix_bits": 87896,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "fields.c-whole-zlib",
+        "trial": 5,
+        "damage": [
+          12114,
+          13088
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 3116,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "fields.c-whole-zlib",
+        "trial": 7,
+        "damage": [
+          10821,
+          24754
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 3116,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "fields.c-whole-zlib",
+        "trial": 11,
+        "damage": [
+          10637,
+          24373
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 3116,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sum-whole-zlib",
+        "trial": 3,
+        "damage": [
+          59377,
+          100100
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 12984,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sum-whole-zlib",
+        "trial": 14,
+        "damage": [
+          60070,
+          79378
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 12984,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sum-whole-zlib",
+        "trial": 16,
+        "damage": [
+          39269,
+          42574
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/123",
+          "points": 0.8130081300813008
+        },
+        "compressed": 12984,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "alice29.txt-whole-7zip",
+        "trial": 7,
+        "damage": [
+          3228,
+          270044
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 52169,
+        "fatal_prefix_bits": 3256,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "alice29.txt-whole-7zip",
+        "trial": 10,
+        "damage": [
+          2187,
+          346712
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 52169,
+        "fatal_prefix_bits": 2232,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "alice29.txt-whole-7zip",
+        "trial": 13,
+        "damage": [
+          7853,
+          32960
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 52169,
+        "fatal_prefix_bits": 7872,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "alice29.txt-whole-7zip",
+        "trial": 16,
+        "damage": [
+          160320,
+          390942
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 52169,
+        "fatal_prefix_bits": 160464,
+        "fatal_error": "invalid literal/lengths set"
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 3,
+        "damage": [
+          4563,
+          27186
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": 27200,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 12,
+        "damage": [
+          13128,
+          57817
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": 13208,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 14,
+        "damage": [
+          1261,
+          30863
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": 30944,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "dickens-30k-7zip",
+        "trial": 10,
+        "damage": [
+          68806,
+          167848
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 29530,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-30k-7zip",
+        "trial": 16,
+        "damage": [
+          34391,
+          212771
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 29530,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-30k-zlib",
+        "trial": 1,
+        "damage": [
+          115412,
+          159163
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 30720,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "fields.c-whole-7zip",
+        "trial": 7,
+        "damage": [
+          13312,
+          13772
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 3045,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "fields.c-whole-7zip",
+        "trial": 10,
+        "damage": [
+          13104,
+          23625
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 3045,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "fields.c-whole-7zip",
+        "trial": 11,
+        "damage": [
+          7471,
+          16179
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 3045,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "fields.c-whole-7zip",
+        "trial": 16,
+        "damage": [
+          11789,
+          21679
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 3045,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-7zip",
+        "trial": 6,
+        "damage": [
+          42618,
+          61626
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 10187,
+        "fatal_prefix_bits": 42672,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-10k-7zip",
+        "trial": 15,
+        "damage": [
+          4054,
+          10248
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 10187,
+        "fatal_prefix_bits": 10360,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sum-whole-7zip",
+        "trial": 10,
+        "damage": [
+          3375,
+          17428
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 12412,
+        "fatal_prefix_bits": 42800,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sum-whole-7zip",
+        "trial": 15,
+        "damage": [
+          10760,
+          25749
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 12412,
+        "fatal_prefix_bits": 42800,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sum-whole-zlib",
+        "trial": 1,
+        "damage": [
+          43091,
+          88112
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 12984,
+        "fatal_prefix_bits": 43184,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sum-whole-zlib",
+        "trial": 2,
+        "damage": [
+          44023,
+          54963
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 12984,
+        "fatal_prefix_bits": 60496,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sum-whole-zlib",
+        "trial": 10,
+        "damage": [
+          28840,
+          41003
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 12984,
+        "fatal_prefix_bits": 28896,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sum-whole-zlib",
+        "trial": 13,
+        "damage": [
+          51908,
+          76849
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/164",
+          "points": 0.6097560975609756
+        },
+        "compressed": 12984,
+        "fatal_prefix_bits": 51928,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-10k-zlib",
+        "trial": 2,
+        "damage": [
+          29901,
+          29998
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/205",
+          "points": 0.4878048780487805
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": 30056,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-10k-zlib",
+        "trial": 4,
+        "damage": [
+          5467,
+          48375
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/205",
+          "points": 0.4878048780487805
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": 5520,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-10k-zlib",
+        "trial": 10,
+        "damage": [
+          15683,
+          60095
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/205",
+          "points": 0.4878048780487805
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": 15696,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "sao-10k-zlib",
+        "trial": 1,
+        "damage": [
+          53357,
+          73411
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/246",
+          "points": 0.4065040650406504
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-zlib",
+        "trial": 6,
+        "damage": [
+          6110,
+          69594
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/246",
+          "points": 0.4065040650406504
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-zlib",
+        "trial": 8,
+        "damage": [
+          58602,
+          74146
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/246",
+          "points": 0.4065040650406504
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-zlib",
+        "trial": 12,
+        "damage": [
+          61762,
+          66138
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/246",
+          "points": 0.4065040650406504
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-zlib",
+        "trial": 13,
+        "damage": [
+          7162,
+          24679
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/246",
+          "points": 0.4065040650406504
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-zlib",
+        "trial": 16,
+        "damage": [
+          52372,
+          55248
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/246",
+          "points": 0.4065040650406504
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-zlib",
+        "trial": 1,
+        "damage": [
+          21813,
+          72654
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-zlib",
+        "trial": 7,
+        "damage": [
+          39841,
+          65267
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-zlib",
+        "trial": 8,
+        "damage": [
+          16107,
+          25214
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-zlib",
+        "trial": 11,
+        "damage": [
+          2383,
+          2829
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-zlib",
+        "trial": 13,
+        "damage": [
+          2786,
+          20073
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-zlib",
+        "trial": 15,
+        "damage": [
+          60828,
+          76264
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-zlib",
+        "trial": 16,
+        "damage": [
+          15340,
+          22822
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10240,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-7zip",
+        "trial": 1,
+        "damage": [
+          59239,
+          70094
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10187,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-7zip",
+        "trial": 4,
+        "damage": [
+          4301,
+          14752
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10187,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-7zip",
+        "trial": 5,
+        "damage": [
+          47491,
+          56842
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10187,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-7zip",
+        "trial": 10,
+        "damage": [
+          3562,
+          75486
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10187,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-7zip",
+        "trial": 11,
+        "damage": [
+          71711,
+          73480
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10187,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-7zip",
+        "trial": 12,
+        "damage": [
+          8187,
+          11994
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10187,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-10k-7zip",
+        "trial": 13,
+        "damage": [
+          9215,
+          22990
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 10187,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sum-whole-7zip",
+        "trial": 7,
+        "damage": [
+          11520,
+          46607
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 12412,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sum-whole-7zip",
+        "trial": 8,
+        "damage": [
+          82141,
+          82905
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 12412,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sum-whole-7zip",
+        "trial": 9,
+        "damage": [
+          59437,
+          60049
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 12412,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sum-whole-7zip",
+        "trial": 11,
+        "damage": [
+          28346,
+          75483
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 12412,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sum-whole-7zip",
+        "trial": 12,
+        "damage": [
+          6446,
+          93966
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 12412,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sum-whole-7zip",
+        "trial": 13,
+        "damage": [
+          57964,
+          94764
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 12412,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sum-whole-7zip",
+        "trial": 16,
+        "damage": [
+          37143,
+          71272
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/287",
+          "points": 0.34843205574912894
+        },
+        "compressed": 12412,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 4,
+        "damage": [
+          71310,
+          75770
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/369",
+          "points": 0.27100271002710025
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 6,
+        "damage": [
+          11474,
+          25336
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/369",
+          "points": 0.27100271002710025
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 7,
+        "damage": [
+          39695,
+          67960
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/369",
+          "points": 0.27100271002710025
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 8,
+        "damage": [
+          19373,
+          52064
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/369",
+          "points": 0.27100271002710025
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 10,
+        "damage": [
+          5538,
+          52311
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/369",
+          "points": 0.27100271002710025
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 11,
+        "damage": [
+          53806,
+          75651
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/369",
+          "points": 0.27100271002710025
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 13,
+        "damage": [
+          14553,
+          42163
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/369",
+          "points": 0.27100271002710025
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 15,
+        "damage": [
+          59383,
+          60810
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/369",
+          "points": 0.27100271002710025
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "dickens-10k-7zip",
+        "trial": 16,
+        "damage": [
+          62827,
+          79655
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/369",
+          "points": 0.27100271002710025
+        },
+        "compressed": 10010,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "sao-30k-7zip",
+        "trial": 3,
+        "damage": [
+          122635,
+          178369
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/369",
+          "points": 0.27100271002710025
+        },
+        "compressed": 30420,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "cp.html-whole-zlib",
+        "trial": 8,
+        "damage": [
+          241,
+          28782
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/410",
+          "points": 0.24390243902439024
+        },
+        "compressed": 7955,
+        "fatal_prefix_bits": 608,
+        "fatal_error": "invalid literal/lengths set"
+      }
+    ]
+  },
+  "calgary": {
+    "all_draws": 224,
+    "matched": 12,
+    "before": [
+      {
+        "fraction": "-161/240",
+        "points": -67.08333333333333
+      },
+      {
+        "fraction": "1",
+        "points": 100.0
+      }
+    ],
+    "after": [
+      {
+        "fraction": "-139/360",
+        "points": -38.611111111111114
+      },
+      {
+        "fraction": "1",
+        "points": 100.0
+      }
+    ],
+    "maximum_selected_lower_increase": {
+      "fraction": "23/48",
+      "points": 47.916666666666664
+    },
+    "actual_lower_increase": {
+      "fraction": "41/144",
+      "points": 28.47222222222222
+    },
+    "selected": [
+      {
+        "key": "geo",
+        "trial": 9,
+        "damage": [
+          7097,
+          58337
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/12",
+          "points": 8.333333333333334
+        },
+        "compressed": 22424,
+        "fatal_prefix_bits": 58360,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "obj2",
+        "trial": 1,
+        "damage": [
+          21044,
+          40611
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/12",
+          "points": 8.333333333333334
+        },
+        "compressed": 13393,
+        "fatal_prefix_bits": 21096,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "obj1",
+        "trial": 13,
+        "damage": [
+          61764,
+          63435
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/24",
+          "points": 4.166666666666667
+        },
+        "compressed": 10311,
+        "fatal_prefix_bits": 61880,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "obj1",
+        "trial": 15,
+        "damage": [
+          27778,
+          32745
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/24",
+          "points": 4.166666666666667
+        },
+        "compressed": 10311,
+        "fatal_prefix_bits": 65176,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "progl",
+        "trial": 4,
+        "damage": [
+          4786,
+          51348
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 8114,
+        "fatal_prefix_bits": 56784,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "paper1",
+        "trial": 2,
+        "damage": [
+          36109,
+          80647
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 12106,
+        "fatal_prefix_bits": 36128,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "paper1",
+        "trial": 7,
+        "damage": [
+          18866,
+          79757
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 12106,
+        "fatal_prefix_bits": 18888,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "paper1",
+        "trial": 12,
+        "damage": [
+          1970,
+          44589
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 12106,
+        "fatal_prefix_bits": 1992,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "progc",
+        "trial": 8,
+        "damage": [
+          5508,
+          60525
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 11379,
+        "fatal_prefix_bits": 13792,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "progc",
+        "trial": 12,
+        "damage": [
+          4472,
+          24516
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 11379,
+        "fatal_prefix_bits": 4496,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "progc",
+        "trial": 14,
+        "damage": [
+          42603,
+          87698
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 11379,
+        "fatal_prefix_bits": 42672,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "progp",
+        "trial": 12,
+        "damage": [
+          19194,
+          25769
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 7708,
+        "fatal_prefix_bits": 19408,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "bib",
+        "trial": 1,
+        "damage": [
+          396,
+          15378
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11477,
+        "fatal_prefix_bits": 576,
+        "fatal_error": "invalid literal/lengths set"
+      },
+      {
+        "key": "bib",
+        "trial": 5,
+        "damage": [
+          30441,
+          66179
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11477,
+        "fatal_prefix_bits": 30456,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "bib",
+        "trial": 7,
+        "damage": [
+          51073,
+          80161
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11477,
+        "fatal_prefix_bits": 52000,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "bib",
+        "trial": 11,
+        "damage": [
+          3884,
+          6110
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11477,
+        "fatal_prefix_bits": 6128,
+        "fatal_error": "invalid distance too far back"
+      }
+    ],
+    "statuses": {
+      "incomplete": 5,
+      "unique": 11
+    },
+    "residual": [
+      {
+        "key": "geo",
+        "trial": 9,
+        "damage": [
+          7097,
+          58337
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/12",
+          "points": 8.333333333333334
+        },
+        "compressed": 22424,
+        "fatal_prefix_bits": 58360,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "bib",
+        "trial": 8,
+        "damage": [
+          19994,
+          32118
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/24",
+          "points": 4.166666666666667
+        },
+        "compressed": 11477,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "bib",
+        "trial": 9,
+        "damage": [
+          88695,
+          91372
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/24",
+          "points": 4.166666666666667
+        },
+        "compressed": 11477,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "news",
+        "trial": 5,
+        "damage": [
+          13952,
+          55421
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/24",
+          "points": 4.166666666666667
+        },
+        "compressed": 13530,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "news",
+        "trial": 6,
+        "damage": [
+          47190,
+          81350
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/24",
+          "points": 4.166666666666667
+        },
+        "compressed": 13530,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj1",
+        "trial": 15,
+        "damage": [
+          27778,
+          32745
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/24",
+          "points": 4.166666666666667
+        },
+        "compressed": 10311,
+        "fatal_prefix_bits": 65176,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "book1",
+        "trial": 2,
+        "damage": [
+          807,
+          67479
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 14491,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "book1",
+        "trial": 6,
+        "damage": [
+          35345,
+          84672
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 14491,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "book1",
+        "trial": 10,
+        "damage": [
+          10276,
+          57813
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 14491,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj1",
+        "trial": 7,
+        "damage": [
+          13555,
+          28176
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 10311,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj1",
+        "trial": 10,
+        "damage": [
+          21632,
+          69448
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 10311,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj1",
+        "trial": 11,
+        "damage": [
+          30179,
+          59652
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 10311,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progl",
+        "trial": 4,
+        "damage": [
+          4786,
+          51348
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 8114,
+        "fatal_prefix_bits": 56784,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "progp",
+        "trial": 3,
+        "damage": [
+          13186,
+          52674
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 7708,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progp",
+        "trial": 4,
+        "damage": [
+          25054,
+          31870
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 7708,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progp",
+        "trial": 11,
+        "damage": [
+          4817,
+          23144
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/36",
+          "points": 2.7777777777777777
+        },
+        "compressed": 7708,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "paper1",
+        "trial": 2,
+        "damage": [
+          36109,
+          80647
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 12106,
+        "fatal_prefix_bits": 36128,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "progc",
+        "trial": 8,
+        "damage": [
+          5508,
+          60525
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 11379,
+        "fatal_prefix_bits": 13792,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "trans",
+        "trial": 4,
+        "damage": [
+          30953,
+          58833
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 8760,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "trans",
+        "trial": 8,
+        "damage": [
+          18492,
+          62954
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 8760,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "trans",
+        "trial": 13,
+        "damage": [
+          46430,
+          68975
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 8760,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "trans",
+        "trial": 16,
+        "damage": [
+          12616,
+          55660
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/48",
+          "points": 2.0833333333333335
+        },
+        "compressed": 8760,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "book2",
+        "trial": 4,
+        "damage": [
+          80086,
+          83652
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/60",
+          "points": 1.6666666666666667
+        },
+        "compressed": 12429,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "book2",
+        "trial": 9,
+        "damage": [
+          10110,
+          63514
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/60",
+          "points": 1.6666666666666667
+        },
+        "compressed": 12429,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "book2",
+        "trial": 10,
+        "damage": [
+          41097,
+          62235
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/60",
+          "points": 1.6666666666666667
+        },
+        "compressed": 12429,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "book2",
+        "trial": 13,
+        "damage": [
+          8478,
+          92655
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/60",
+          "points": 1.6666666666666667
+        },
+        "compressed": 12429,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "book2",
+        "trial": 16,
+        "damage": [
+          3409,
+          14989
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/60",
+          "points": 1.6666666666666667
+        },
+        "compressed": 12429,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progl",
+        "trial": 1,
+        "damage": [
+          42069,
+          48502
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/60",
+          "points": 1.6666666666666667
+        },
+        "compressed": 8114,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progl",
+        "trial": 2,
+        "damage": [
+          17585,
+          44270
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/60",
+          "points": 1.6666666666666667
+        },
+        "compressed": 8114,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progl",
+        "trial": 11,
+        "damage": [
+          18562,
+          56066
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/60",
+          "points": 1.6666666666666667
+        },
+        "compressed": 8114,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progl",
+        "trial": 13,
+        "damage": [
+          31366,
+          39801
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/60",
+          "points": 1.6666666666666667
+        },
+        "compressed": 8114,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progl",
+        "trial": 14,
+        "damage": [
+          31597,
+          37854
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/60",
+          "points": 1.6666666666666667
+        },
+        "compressed": 8114,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "bib",
+        "trial": 16,
+        "damage": [
+          573,
+          43241
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11477,
+        "fatal_prefix_bits": 576,
+        "fatal_error": "invalid distances set"
+      },
+      {
+        "key": "book2",
+        "trial": 3,
+        "damage": [
+          6462,
+          91950
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 12429,
+        "fatal_prefix_bits": 6504,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "book2",
+        "trial": 7,
+        "damage": [
+          9208,
+          36242
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 12429,
+        "fatal_prefix_bits": 9224,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "book2",
+        "trial": 8,
+        "damage": [
+          57701,
+          73576
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 12429,
+        "fatal_prefix_bits": 57720,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "book2",
+        "trial": 14,
+        "damage": [
+          17049,
+          51091
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 12429,
+        "fatal_prefix_bits": 17088,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "paper1",
+        "trial": 3,
+        "damage": [
+          53060,
+          62258
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 12106,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "paper1",
+        "trial": 4,
+        "damage": [
+          15022,
+          39997
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 12106,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "paper1",
+        "trial": 6,
+        "damage": [
+          2369,
+          52715
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 12106,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "paper1",
+        "trial": 11,
+        "damage": [
+          18470,
+          28810
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 12106,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "paper1",
+        "trial": 13,
+        "damage": [
+          19798,
+          90830
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 12106,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "paper1",
+        "trial": 14,
+        "damage": [
+          20289,
+          42245
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 12106,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progc",
+        "trial": 1,
+        "damage": [
+          55051,
+          82638
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11379,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progc",
+        "trial": 3,
+        "damage": [
+          82999,
+          90982
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11379,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progc",
+        "trial": 4,
+        "damage": [
+          11130,
+          28323
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11379,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progc",
+        "trial": 7,
+        "damage": [
+          35419,
+          89505
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11379,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progc",
+        "trial": 11,
+        "damage": [
+          3846,
+          30611
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11379,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "progc",
+        "trial": 13,
+        "damage": [
+          13704,
+          29870
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/72",
+          "points": 1.3888888888888888
+        },
+        "compressed": 11379,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj2",
+        "trial": 4,
+        "damage": [
+          85916,
+          96831
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/84",
+          "points": 1.1904761904761905
+        },
+        "compressed": 13393,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj2",
+        "trial": 5,
+        "damage": [
+          81511,
+          93784
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/84",
+          "points": 1.1904761904761905
+        },
+        "compressed": 13393,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj2",
+        "trial": 6,
+        "damage": [
+          73220,
+          86187
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/84",
+          "points": 1.1904761904761905
+        },
+        "compressed": 13393,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj2",
+        "trial": 8,
+        "damage": [
+          68224,
+          70318
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/84",
+          "points": 1.1904761904761905
+        },
+        "compressed": 13393,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj2",
+        "trial": 9,
+        "damage": [
+          29366,
+          30930
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/84",
+          "points": 1.1904761904761905
+        },
+        "compressed": 13393,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj2",
+        "trial": 13,
+        "damage": [
+          7636,
+          46257
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/84",
+          "points": 1.1904761904761905
+        },
+        "compressed": 13393,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "obj2",
+        "trial": 14,
+        "damage": [
+          3454,
+          13501
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/84",
+          "points": 1.1904761904761905
+        },
+        "compressed": 13393,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "book1",
+        "trial": 1,
+        "damage": [
+          9555,
+          15966
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 14491,
+        "fatal_prefix_bits": 16008,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "book1",
+        "trial": 5,
+        "damage": [
+          47820,
+          55233
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 14491,
+        "fatal_prefix_bits": 47912,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "book1",
+        "trial": 7,
+        "damage": [
+          66525,
+          98103
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 14491,
+        "fatal_prefix_bits": 66544,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "book1",
+        "trial": 12,
+        "damage": [
+          16926,
+          64644
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 14491,
+        "fatal_prefix_bits": 16944,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "book1",
+        "trial": 15,
+        "damage": [
+          24448,
+          55640
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 14491,
+        "fatal_prefix_bits": 55656,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "book1",
+        "trial": 16,
+        "damage": [
+          8536,
+          27498
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 14491,
+        "fatal_prefix_bits": 27520,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "trans",
+        "trial": 1,
+        "damage": [
+          22733,
+          44214
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 8760,
+        "fatal_prefix_bits": 44288,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "trans",
+        "trial": 2,
+        "damage": [
+          18565,
+          29100
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 8760,
+        "fatal_prefix_bits": 18680,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "trans",
+        "trial": 3,
+        "damage": [
+          2972,
+          29337
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 8760,
+        "fatal_prefix_bits": 55312,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "trans",
+        "trial": 6,
+        "damage": [
+          20835,
+          21899
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 8760,
+        "fatal_prefix_bits": 23160,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "trans",
+        "trial": 7,
+        "damage": [
+          43896,
+          68871
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 8760,
+        "fatal_prefix_bits": 55312,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "trans",
+        "trial": 10,
+        "damage": [
+          1914,
+          59880
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/96",
+          "points": 1.0416666666666667
+        },
+        "compressed": 8760,
+        "fatal_prefix_bits": 1928,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "news",
+        "trial": 1,
+        "damage": [
+          47215,
+          83436
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/108",
+          "points": 0.9259259259259259
+        },
+        "compressed": 13530,
+        "fatal_prefix_bits": 85976,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "news",
+        "trial": 2,
+        "damage": [
+          17520,
+          63915
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/108",
+          "points": 0.9259259259259259
+        },
+        "compressed": 13530,
+        "fatal_prefix_bits": 17624,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "news",
+        "trial": 3,
+        "damage": [
+          28386,
+          38638
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/108",
+          "points": 0.9259259259259259
+        },
+        "compressed": 13530,
+        "fatal_prefix_bits": 85976,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "news",
+        "trial": 7,
+        "damage": [
+          53623,
+          81959
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/108",
+          "points": 0.9259259259259259
+        },
+        "compressed": 13530,
+        "fatal_prefix_bits": 85976,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "news",
+        "trial": 13,
+        "damage": [
+          15509,
+          80122
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/108",
+          "points": 0.9259259259259259
+        },
+        "compressed": 13530,
+        "fatal_prefix_bits": 80168,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "news",
+        "trial": 14,
+        "damage": [
+          24490,
+          46316
+        ],
+        "state": "syntax-error",
+        "weight": {
+          "fraction": "1/108",
+          "points": 0.9259259259259259
+        },
+        "compressed": 13530,
+        "fatal_prefix_bits": 24520,
+        "fatal_error": "invalid distance too far back"
+      },
+      {
+        "key": "geo",
+        "trial": 5,
+        "damage": [
+          106270,
+          135067
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/120",
+          "points": 0.8333333333333334
+        },
+        "compressed": 22424,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "geo",
+        "trial": 15,
+        "damage": [
+          82603,
+          146858
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/120",
+          "points": 0.8333333333333334
+        },
+        "compressed": 22424,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      },
+      {
+        "key": "geo",
+        "trial": 16,
+        "damage": [
+          140925,
+          174055
+        ],
+        "state": "size-preserving",
+        "weight": {
+          "fraction": "1/120",
+          "points": 0.8333333333333334
+        },
+        "compressed": 22424,
+        "fatal_prefix_bits": null,
+        "fatal_error": null
+      }
+    ]
+  },
+  "archived_file_bounds": [
+    {
+      "fraction": "23823847/1127441700",
+      "points": 2.113089040435528
+    },
+    {
+      "fraction": "1681/2618",
+      "points": 64.20932009167304
+    }
+  ]
+}

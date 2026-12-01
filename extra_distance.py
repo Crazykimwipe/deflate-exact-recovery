@@ -77,11 +77,13 @@ def dynamic(reader):
     return tree(lengths[:nl]), tree(lengths[nl:], empty=True)
 
 
+DISTANCE_BASES = (1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577)
+LENGTH_BASES = (3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258)
+
+
 def inflate(data, size):
     r = Reader(data)
     out = bytearray()
-    lengths = (3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258)
-    distances = (1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577)
     try:
         while True:
             final, kind = r.take(1), r.take(2)
@@ -105,11 +107,11 @@ def inflate(data, size):
                         out.append(k)
                     elif 257<=k<=285:
                         i=k-257
-                        n=lengths[i]+r.take(0 if i==28 else max(0,i//4-1))
+                        n=LENGTH_BASES[i]+r.take(0 if i==28 else max(0,i//4-1))
                         j=symbol(r,dist)
                         if j>=30:
                             raise Invalid
-                        d=distances[j]+r.take(max(0,j//2-1))
+                        d=DISTANCE_BASES[j]+r.take(max(0,j//2-1))
                         if d>len(out) or n>size-len(out):
                             raise Invalid
                         for _ in range(n):

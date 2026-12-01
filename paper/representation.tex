@@ -1,0 +1,145 @@
+\section{Protecting a complete ZIP at its original byte length}\label{sec:enroll}
+
+Consider a writer that can change the last byte of a compressed member only
+in the positions beyond its final block. A fixed or dynamic block can end
+partway through a byte. The unconsumed high bits do not enter any Huffman
+code or copy instruction. The writer can set them independently. Changing
+them preserves the ZIP member's compressed size, every expanded byte, and
+its CRC. A stored final block ends on a byte boundary and contributes
+no such tail. Let $B$ now count \emph{every} physical bit in the ZIP, from
+the first signature through the last byte. Every tail bit has a known
+physical position when the file is still intact.
+
+\begin{encodingtheorem}[Same-length encoding and a certificate of failure]\label{thm:writer}
+Let $s\in\F^B$ be a file and $v_1,\dots,v_d$ physical changes such that
+every $s+\sum_j a_jv_j$ is a valid representation of the same content.
+Set $m=\lceil\log_2(B+1)\rceil$ for $B\ge 8$ and choose a primitive
+element $\alpha$ of $\mathbb F_{2^m}$. Define a binary linear map $H$
+whose column at position $i$, starting from zero, is
+$(\alpha^i,\alpha^{3i})$. A representation in this family with syndrome
+zero exists precisely when
+\[
+    Hs\in\operatorname{span}_{\F}\{Hv_1,\ldots,Hv_d\}.
+\]
+An admitted representation can be recovered byte for byte after any
+two or fewer physical bit flips, given its length and the profile.
+Failure is witnessed by a binary row $u$ with $uHs=1$ and
+$uHv_j=0$ for every allowed change.
+\end{encodingtheorem}
+\begin{proof}
+The writer solves $\sum_j a_jHv_j=Hs$ by binary elimination.
+A functional separating the target from a proper column space exists
+exactly when the system is inconsistent. All selected representations
+lie in the same kernel. For at most two flips write their nonzero field
+locators as $X,Y$, using zero for a missing locator. The observed
+syndromes are $A=X+Y$ and $C=X^3+Y^3$. Distinct physical positions
+have distinct nonzero locators since $B\le 2^m-1$. Thus $A=0$ means no
+flips under the model. Otherwise $XY=(A^3+C)/A$, and the roots of
+$T^2+AT+XY$ give the unique locator set after removing zero.
+Reject a root outside the shortened range. The receiver needs neither
+the switch positions nor the ZIP directory. This is the two-error BCH
+decoder on physical bits~\cite{bch}.
+\end{proof}
+
+The ambient binary code costs at most $2m$ independent constraints.
+For comparison, the disjoint radius-two balls of any length-$B$ binary
+code correcting two errors require at least
+$\lceil\log_2(1+B+\binom B2)\rceil$ bits of rounded redundancy.
+Since $B\ge 2^{m-1}$, this lower bound is at least $2m-2$. This
+two-bit gap concerns binary codes on unrestricted physical words.
+Whether a particular ZIP can meet the constraints depends on its
+available representations. If the switch image has rank $r$, it reaches
+exactly $2^r$ syndromes; the observed target can be reachable at
+deficient rank. We assume no probability distribution on that target.
+
+\paragraph{Where the choices come from.}
+For individual streams we also use stored-block alignment and LZ77
+copies. Let a copy start at output position $p$ with length $\ell$.
+Choose at most one other distance $d'$ in the original distance-symbol
+bucket with $1\le d'\le p$ and
+$x[p+j]=x[p+j-d']$ for $0\le j<\ell$, where $x$ is the clean
+writer-side plaintext. The unchanged symbol and extra-bit width preserve
+the next token's physical position. Left-to-right induction on $j$
+proves equal output even when the copy overlaps its destination.
+Induction over tokens then proves that switches at distinct copies
+can be combined across block boundaries. The implementation takes
+the nearest qualifying distance other than the original. Its negative
+certificate pertains to this binary choice per field. For the final-tail
+study we use every tail position, so failure covers every assignment
+of those bits.
+
+\paragraph{One entry versus one archive.}
+We first tested all 55 archived streams with the pointer and alignment
+options: 47 could be written at zero syndrome. Independently, we fixed
+a Python wheel, a Java JAR and two office templates as distributed
+upstream. Each archive contributed up to 64 eligible entries ordered by
+a hash of the member name. Of 180 entries, 68 could be protected on
+their own. Pooling all method-8 payloads in each archive supplied full
+rank for all four. The same four also admitted the whole-file profile
+using only final-byte tails (Table~\ref{tab:enroll}). Under this profile
+the code covers directory entries, names, CRC fields and data written
+with other compression methods. The writer changes only tail positions.
+
+\begin{table}[htbp]\centering\small
+\caption{Public pilot packages, with the original encoding of every member.
+The middle column gives successful single entries among those selected.
+The right columns concern every physical byte in each package under the
+tail-only profile.}\label{tab:enroll}
+\begin{tabular}{lrrrrr}\toprule
+Package & Method-8 members & Single entries & Tail bits & Rank & Bits changed\\\midrule
+pip wheel &524&36/64&1,952&50&24\\
+Default DOCX &17&3/17&70&38&22\\
+Default PPTX &35&14/35&210&38&15\\
+Commons Lang JAR &409&15/64&1,364&46&25\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Confirmation on release archives.}
+After the pilot we fixed twelve further universal wheels and twelve
+binary JARs, including small libraries. Applying the whole-file
+tail-only profile succeeded for 11 of 12 in each group. The two
+failures were \code{six} 1.16.0 (29 available columns, rank 29,
+34 check coordinates) and \code{apiguardian-api} 1.1.2 (22 columns,
+rank 22, 32 check coordinates). Both have a verified separating functional.
+Conversely, \code{certifi} was encodable at rank 40 out of 42 and
+\code{slf4j-nop} at rank 27 out of 32. A targeted follow-up kept both
+negative certificates and added the original same-bucket copy rule and
+stored-block alignment for just those two failures. Both then admitted
+the same whole-file code at the original length. Thus the 24 named
+releases all have constructive witnesses when the wider switch family
+is allowed. The two follow-up ranks were 34/34 and 32/32, with no
+stored-block alignment switches in either archive. This follow-up
+reused the same releases. On the same 24 files,
+checking only the concatenated method-8 payloads gave 21 successes.
+Moving to physical file coordinates changes both the columns and the
+target. This explains why enrollment for one profile need not imply
+enrollment for the other. These observations measure a convenience
+sample of named versions. They give no frequency for Office documents
+in the wild or for ZIP files in general.
+
+\paragraph{Independent checks and scope.}
+On all 985 pilot method-8 members, the bit-level parser agreed with
+stock zlib's final-block indicator and unused-bit count~\cite{zlibflush}.
+A separate implementation constructed the binary generator polynomial
+from the conjugate roots and checked file remainders. It verified
+each successful whole-file word and each obstruction on every allowed
+column. Ordinary ZIP extraction returned identical member bytes.
+The scorer damaged local and central-directory signatures and CRC
+fields; the decoder received only the corrupted bytes. We also tested
+all 18,529 masks of weight at most two on a 192-bit enrolled DEFLATE
+word and independently checked 46,139 small-field error masks. The
+proof covers all physical positions on the large files.
+
+The total byte count and enrollment convention must be known. ZIP
+readers can expand an enrolled file normally; correction requires a
+profile-aware reader. The recovered physical file is the one after
+enrollment. In a 38,116-byte DOCX, enrollment changed 22 ignored
+bits. Flipping a bit in each of the central-directory and end-record
+signatures made Python's ZIP reader reject the file. The standalone
+correction command restored the enrolled file byte for byte, and both
+7-Zip and Info-ZIP verified it. Rewriting or canonicalizing compressed bytes
+can discard the protection. An external signature over the entire
+original container would need a new signing step. The construction
+does not identify insertions, deletions or an unknown number of
+substitutions. Failure in the tail-only family leaves other encodings
+of the same content available for investigation.

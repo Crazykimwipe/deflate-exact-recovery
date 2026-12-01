@@ -1,0 +1,17 @@
+{
+  "bytes": 38116,
+  "upstream_sha256": "2094b5bddffe9cf973d61fe03388413804f034160718494a65db7e98da40d35d",
+  "enrolled_sha256": "bcf7b52595becf5e2c9745df94b01a84d865c68e36277e96f74c99db616ab3d3",
+  "damaged_sha256": "a672363706f835ba4a51fdb65cbe8d08fd41f8858b51eb74ec3e20d7d1e62d8f",
+  "repaired_sha256": "bcf7b52595becf5e2c9745df94b01a84d865c68e36277e96f74c99db616ab3d3",
+  "encoded_changes": 22,
+  "damage": [
+    295784,
+    304752
+  ],
+  "damaged_reader_diagnosis": "File is not a zip file",
+  "compatibility_exit_codes": {
+    "7-Zip": 0,
+    "Info-ZIP": 0
+  }
+}

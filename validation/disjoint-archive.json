@@ -1,0 +1,321 @@
+{
+  "cohort": "archive",
+  "zlib": "1.3.1",
+  "plan_sha256": "7e737c2d3cb5970d2eee2753782771c0f489a774acdf6db7ed927a1a6e4d2ca9",
+  "summary": {
+    "framing-error": {
+      "draws": 11,
+      "tested": 5036,
+      "exact_observations": 4,
+      "valid_length": 0,
+      "crc_matches": 0,
+      "with_valid_pairs": 0,
+      "median_fraction": 0.0,
+      "mean_observation_fraction": 0.0,
+      "quartile_fractions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_estimated_pair_count": 0.0,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    },
+    "framing-error/8-to-64KiB": {
+      "draws": 1,
+      "tested": 128,
+      "exact_observations": 0,
+      "valid_length": 0,
+      "crc_matches": 0,
+      "with_valid_pairs": 0,
+      "median_fraction": 0.0,
+      "mean_observation_fraction": 0.0,
+      "quartile_fractions": [
+        0.0
+      ],
+      "median_estimated_pair_count": 0.0,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    },
+    "framing-error/under-8KiB": {
+      "draws": 10,
+      "tested": 4908,
+      "exact_observations": 4,
+      "valid_length": 0,
+      "crc_matches": 0,
+      "with_valid_pairs": 0,
+      "median_fraction": 0.0,
+      "mean_observation_fraction": 0.0,
+      "quartile_fractions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_estimated_pair_count": 0.0,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    },
+    "size-preserving": {
+      "draws": 290,
+      "tested": 38934,
+      "exact_observations": 2,
+      "valid_length": 14167,
+      "crc_matches": 0,
+      "with_valid_pairs": 290,
+      "median_fraction": 0.375,
+      "mean_observation_fraction": 0.3764131215642179,
+      "quartile_fractions": [
+        0.291015625,
+        0.375,
+        0.482421875
+      ],
+      "median_estimated_pair_count": 23689976128.523438,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    },
+    "size-preserving/64KiB-or-more": {
+      "draws": 101,
+      "tested": 12928,
+      "exact_observations": 0,
+      "valid_length": 5372,
+      "crc_matches": 0,
+      "with_valid_pairs": 101,
+      "median_fraction": 0.4140625,
+      "mean_observation_fraction": 0.4155321782178218,
+      "quartile_fractions": [
+        0.34375,
+        0.4140625,
+        0.484375
+      ],
+      "median_estimated_pair_count": 724033203158.1797,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    },
+    "size-preserving/8-to-64KiB": {
+      "draws": 117,
+      "tested": 14976,
+      "exact_observations": 0,
+      "valid_length": 5783,
+      "crc_matches": 0,
+      "with_valid_pairs": 117,
+      "median_fraction": 0.375,
+      "mean_observation_fraction": 0.3861511752136752,
+      "quartile_fractions": [
+        0.296875,
+        0.375,
+        0.484375
+      ],
+      "median_estimated_pair_count": 15731075589.09375,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    },
+    "size-preserving/under-8KiB": {
+      "draws": 72,
+      "tested": 11030,
+      "exact_observations": 2,
+      "valid_length": 3012,
+      "crc_matches": 0,
+      "with_valid_pairs": 72,
+      "median_fraction": 0.2578125,
+      "mean_observation_fraction": 0.3057134410225443,
+      "quartile_fractions": [
+        0.201171875,
+        0.2578125,
+        0.41796875
+      ],
+      "median_estimated_pair_count": 8618919.29296875,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    },
+    "syntax-error": {
+      "draws": 170,
+      "tested": 28109,
+      "exact_observations": 7,
+      "valid_length": 85,
+      "crc_matches": 0,
+      "with_valid_pairs": 18,
+      "median_fraction": 0.0,
+      "mean_observation_fraction": 0.0013288132281898267,
+      "quartile_fractions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_estimated_pair_count": 0.0,
+      "with_fatal_prefix": 170,
+      "median_fatal_prefix_fraction": 0.24230205278592376,
+      "quartile_fatal_prefix_fractions": [
+        0.076329026943852,
+        0.24230205278592376,
+        0.38424907061932
+      ],
+      "median_eligible_cap_fraction": 0.42440654694473945
+    },
+    "syntax-error/64KiB-or-more": {
+      "draws": 7,
+      "tested": 896,
+      "exact_observations": 0,
+      "valid_length": 0,
+      "crc_matches": 0,
+      "with_valid_pairs": 0,
+      "median_fraction": 0.0,
+      "mean_observation_fraction": 0.0,
+      "quartile_fractions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_estimated_pair_count": 0.0,
+      "with_fatal_prefix": 7,
+      "median_fatal_prefix_fraction": 0.04652734375,
+      "quartile_fatal_prefix_fractions": [
+        0.022763671875000002,
+        0.04652734375,
+        0.19386604817708336
+      ],
+      "median_eligible_cap_fraction": 0.09088907096375021
+    },
+    "syntax-error/8-to-64KiB": {
+      "draws": 50,
+      "tested": 6400,
+      "exact_observations": 0,
+      "valid_length": 4,
+      "crc_matches": 0,
+      "with_valid_pairs": 3,
+      "median_fraction": 0.0,
+      "mean_observation_fraction": 0.000625,
+      "quartile_fractions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_estimated_pair_count": 0.0,
+      "with_fatal_prefix": 50,
+      "median_fatal_prefix_fraction": 0.17887561722507955,
+      "quartile_fatal_prefix_fractions": [
+        0.0725811548852875,
+        0.17887561722507955,
+        0.3619091601757617
+      ],
+      "median_eligible_cap_fraction": 0.32573768190386687
+    },
+    "syntax-error/under-8KiB": {
+      "draws": 113,
+      "tested": 20813,
+      "exact_observations": 7,
+      "valid_length": 81,
+      "crc_matches": 0,
+      "with_valid_pairs": 15,
+      "median_fraction": 0.0,
+      "mean_observation_fraction": 0.0017225508742678807,
+      "quartile_fractions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_estimated_pair_count": 0.0,
+      "with_fatal_prefix": 113,
+      "median_fatal_prefix_fraction": 0.29411764705882354,
+      "quartile_fatal_prefix_fractions": [
+        0.09765625,
+        0.29411764705882354,
+        0.42578125
+      ],
+      "median_eligible_cap_fraction": 0.5013858831716611
+    },
+    "wrong-length": {
+      "draws": 409,
+      "tested": 55073,
+      "exact_observations": 3,
+      "valid_length": 942,
+      "crc_matches": 0,
+      "with_valid_pairs": 277,
+      "median_fraction": 0.0078125,
+      "mean_observation_fraction": 0.017993581907090463,
+      "quartile_fractions": [
+        0.0,
+        0.0078125,
+        0.03125
+      ],
+      "median_estimated_pair_count": 680392988.8671875,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    },
+    "wrong-length/64KiB-or-more": {
+      "draws": 180,
+      "tested": 23040,
+      "exact_observations": 0,
+      "valid_length": 482,
+      "crc_matches": 0,
+      "with_valid_pairs": 135,
+      "median_fraction": 0.015625,
+      "mean_observation_fraction": 0.020920138888888887,
+      "quartile_fractions": [
+        0.005859375,
+        0.015625,
+        0.0390625
+      ],
+      "median_estimated_pair_count": 15752183634.746094,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    },
+    "wrong-length/8-to-64KiB": {
+      "draws": 152,
+      "tested": 19456,
+      "exact_observations": 0,
+      "valid_length": 332,
+      "crc_matches": 0,
+      "with_valid_pairs": 103,
+      "median_fraction": 0.01171875,
+      "mean_observation_fraction": 0.017064144736842105,
+      "quartile_fractions": [
+        0.0,
+        0.01171875,
+        0.03125
+      ],
+      "median_estimated_pair_count": 335955331.17578125,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    },
+    "wrong-length/under-8KiB": {
+      "draws": 77,
+      "tested": 12577,
+      "exact_observations": 3,
+      "valid_length": 128,
+      "crc_matches": 0,
+      "with_valid_pairs": 39,
+      "median_fraction": 0.0078125,
+      "mean_observation_fraction": 0.012987012987012988,
+      "quartile_fractions": [
+        0.0,
+        0.0078125,
+        0.0234375
+      ],
+      "median_estimated_pair_count": 13808.3203125,
+      "with_fatal_prefix": 0,
+      "median_fatal_prefix_fraction": null,
+      "quartile_fatal_prefix_fractions": [],
+      "median_eligible_cap_fraction": null
+    }
+  }
+}

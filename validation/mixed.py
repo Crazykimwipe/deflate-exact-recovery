@@ -40,7 +40,9 @@ static int policy, route, mutant;
 extern "C" void configure(Observer f,int p,int m){observer=f;policy=p;mutant=m;route=0;}
 '''
     src=replace(src,"struct Mask {",pre+"struct Mask {")
-    src=replace(src,"void save(Mask mask) {","void save(Mask mask) { observer(mask.first,mask.second,route,out.data(),size); return;")
+    src=replace(src,"        if (found && std::equal(first_out.begin(),first_out.end(),out.begin())) return;",
+                """        if (observer) { observer(mask.first,mask.second,route,out.data(),size); return; }
+        if (found && std::equal(first_out.begin(),first_out.end(),out.begin())) return;""")
     layout=replace(layout,"if (symbols>=2*1024*1024)", "if ((policy==1 && symbols>=4) || (policy==2 && bit%2==0) || symbols>=2*1024*1024)")
     src=replace(src,"verify(mask.add(bit).add(j));",'''route=0;
                     if (expected_layout && !layout.by_bit.empty()) {

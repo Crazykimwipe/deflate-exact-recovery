@@ -1,0 +1,10 @@
+{
+  "seed": 122703,
+  "checks": 1620,
+  "verdicts": {
+    "prefix-length": 270,
+    "length": 270,
+    "pass": 810,
+    "prefix-distance": 270
+  }
+}

@@ -1,0 +1,108 @@
+\section{Testing the writer on a proposed repair}\label{sec:writer-study}
+An operator may know more about the input than the ZIP specification gives.
+Suppose the archive was created by one deterministic writer in a declared
+set $\mathcal W$, with the compressor version, settings and input schedule
+fixed for each writer. For a candidate $x$, let $E(x)$ be that writer's
+raw method-8 payload. An output using another ZIP method is outside
+the domain of $E$.
+
+\begin{samepage}
+\begin{proposition}[Writer-consistent plaintexts]\label{prop:writer-filter}
+With trusted uncompressed length $N$, CRC $c$, payload length $B$ bits
+and received payload $y$, the candidate plaintexts under this writer
+assumption are exactly
+\[
+\{x: |x|=N,\ \crc(x)=c,\ 
+    \exists E\in\mathcal W\ \text{with } |E(x)|=B
+    \text{ and } d_H(E(x),y)\le 2\}.
+\]
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Every possible original has the declared length and checksum, and its
+actual writer produces a payload within the permitted error ball. For the
+reverse inclusion, any witnessing $E(x)$ legally represents $x$ and can
+produce $y$ by flipping their differing bits. It therefore realizes a
+consistent history. This argument concerns the plaintext, which may have
+several legal representations.
+\end{proof}
+
+The check compares the back-encoding with the received payload. A
+particular unrestricted repair encoding of the same plaintext may differ
+from the back-encoding. Writer metadata that identifies the wrong
+implementation can exclude the original. Exact recompression is already
+used in archive patching~\cite{archivepatcher,preflate}. Here the test
+allows the known physical error budget around a damaged payload.
+
+We tested the exact producer and a declared finite catalogue of default
+strategy raw zlib levels 1--9 and one-thread 7-Zip Deflate level~5.
+The archival corpus and PDF use zlib~1.2.11 and p7zip~16.02.
+The Calgary comparison uses zlib~1.3.1 and 7-Zip~22.01.
+Before scoring, we verified the exact producer against the clean
+payload. The verifier receives only a candidate plaintext, the received
+payload and trusted metadata. The scorer assigns the historical labels
+and holds all source digests.
+
+The natural text and binary tests comprise the returned witness
+plaintexts from the archived 175 ambiguities and the Calgary ambiguities,
+one historical control per observation, and the 4,240 witnessed
+clean-source edit pairs. For the clean-source test, the unmodified
+payload is the center of the ball. We also tested the 720 distinct
+plaintexts for the PDF and the separate Dickens midpoint example.
+Every accepted recompression supplied a replayable new mask. The zlib
+test can reject after an emitted prefix exceeds the bit budget. Each
+historical control, each passing candidate and a fixed sample of
+remaining candidates were also checked with complete recompression.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrr}\toprule
+Evaluated alternative plaintexts & Tested & Exact writer & Catalogue\\\midrule
+Canterbury and Silesia, damaged observations & 320 & 47 & 47\\
+Calgary, damaged observations & 9 & 0 & 0\\
+PDF, all disclosed alternatives & 719 & 692 & 692\\
+PDF, subset passing all three inspectors & 515 & 509 & 509\\
+Canterbury and Silesia, clean endpoints$^*$ & 4,240 & 773 & 773\\
+Dickens, midpoint alternative & 1 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Number of alternatives admitted by recompression. All 239
+historical controls passed. The writer catalogue admitted exactly
+the same evaluated alternatives as the exact writer in these cohorts.
+$^*$The clean test counts edits, including duplicates of a plaintext.
+Deduplicating within each encoding gives 773 of 4,223 plaintexts.}
+\label{tab:writer-filter}
+\end{table}
+
+The exact writer rejected 85.31\% of the disclosed alternatives
+to the damaged Canterbury and Silesia entries. At least 29 of the
+175 observations still admit an alternative after checking the exact
+writer. For 117 observations neither of the first two unrestricted
+witnesses passed that check although the historical bytes did.
+Filtering just the returned pair can therefore miss the original.
+Certifying uniqueness requires the search to cover the remaining
+plaintexts or to establish equivalent coverage in the writer image.
+
+The result depends strongly on the data. In the PDF example 96.24\%
+of the disclosed alternatives passed, including 509 of the 515
+alternatives accepted by all three document inspections.
+Across the clean-source tests, 27 source encodings had an alternative
+at distance two from the output of the same ordinary writer. A full
+radius-one search had already excluded smaller distances over all legal
+encodings. The known writer therefore still gives a worst-case
+correction radius of zero on those 27 encodings. The measured
+rejection rates apply to the evaluated candidate lists.
+
+We traced the token sequences of the smallest passing examples by
+cohort and writer. In Calgary the supplied alternatives all failed the
+writer check. In the Canterbury and Silesia set, the zlib SAO witness
+changed 19 plaintext bytes. Its back-encoding kept the block boundaries
+and Huffman tables, with three equal-width literal substitutions and
+one changed copy token. The p7zip SAO witness changed 90 plaintext bytes
+with the same pattern of retained tables and changed tokens.
+For the representative PDF witness the four differing compressed
+bits fall in three same-width literals and one stored byte.
+Its 20 block boundaries, Huffman tables and copy schedule are unchanged,
+while four plaintext bytes differ. The literal histograms differ in
+these examples. The tests establish that the writers' actual encoding
+decisions tolerate those small changes even with different frequencies.
+Both legal endpoint ZIPs and the received ZIP are supplied for replay.

@@ -48,15 +48,81 @@ block-type bit that makes BTYPE reserved gives an undecodable observation
 within two of both endpoints. Observed syntax, available search time and
 the true list size are recorded separately.
 
-\begin{lemma}[Counting guaranteed ambiguous observations]\label{lem:count}
-Let $V$ be the union of supports of verified silent changes of weight one or
-two around $s$. At least $\binom B2-\binom{B-|V|}2$ distinct weight-two errors
-give an observation with two compatible plaintexts. Additional certified
-weight-two observations whose supports miss $V$ can be counted individually.
-\end{lemma}
+\begin{theorem}[Counting ambiguous two-flip observations]\label{lem:count}
+Fix a valid source $s$ with $B$ physical bits and a family of verified
+different-plaintext endpoints with the same metadata. Let $V$ be the union
+of the supports of $s\xor t$ of weights one and two. Let $Q$ contain all
+distinct two-subsets of supports of weight three or four that avoid $V$.
+The supplied family certifies exactly
+\[
+ \binom{B}{2}-\binom{B-|V|}{2}+|Q|
+\]
+weight-two observations of $s$ as ambiguous at radius two. This counts the
+entire ambiguous shell if the family contains every different-plaintext
+endpoint through distance four.
+\end{theorem}
 \begin{proof}
-For a two-set $P$ meeting the support $E$ of one such change,
-$|P\mathbin{\triangle}E|=2+|E|-2|P\cap E|\le2$. Therefore $s$ and $s\xor E$
-both lie in the required ball about $s\xor P$. Counting all pairs that meet
-$V$ counts each observation exactly once.
+For a weight-two mask $P$ and $E=\operatorname{supp}(s\xor t)$ with
+$d=|E|$, the distance from $s\xor P$ to $t$ is
+$|P\mathbin\triangle E|=2+d-2|P\cap E|$. The original $s$ is already within
+radius two. The other plaintext is reachable precisely when
+$|P\cap E|\ge\lceil d/2\rceil$. At $d=1,2$ this means meeting $E$, so the
+union of all such masks gives the two binomial terms. At $d=3,4$ it means
+$P\subseteq E$. The pairs meeting $V$ were already counted. Deduplicating
+the remaining pairs gives $Q$. The inequality is impossible at $d>4$.
 \end{proof}
+
+One endpoint at distance one, two, three or four contributes respectively
+$B-1$, $2B-3$, $3$ or $6$ observations before taking unions. Shared positions
+and repeated pairs reduce the total. A returned endpoint at distance four
+certifies a reachable alternative. Necessity of distance four requires
+separate exclusion of shorter alternatives for that observation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Relative bit mask & $a$ & $b$ & $c$ & $d$\\
+\midrule
+Historical payload & 0 & 0 & 0 & 0\\
+One-flip observation & 1 & 0 & 0 & 0\\
+Distance-two endpoint & 1 & 1 & 0 & 0\\
+\midrule
+Two-flip observation & 1 & 1 & 0 & 0\\
+Distance-four endpoint & 1 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Two ways to reach a different plaintext. The top observation
+is a midpoint with a one-bit repair on each side. In the bottom
+example the planted damage occupies $a,b$ and the alternative repair
+occupies the disjoint positions $c,d$. All entries are differences
+relative to one clean payload.}\label{fig:disjoint}
+\end{figure}
+
+\begin{proposition}[Exact certificate through distance three]
+\label{prop:shorter-endpoints}
+Let $y=s\xor e_p\xor e_q$ for distinct bit positions $p,q$. Among the
+radius-two repairs of $y$, the endpoints at distance at most three from
+$s$ form the union of the radius-one balls around
+$y$, $y\xor e_p$ and $y\xor e_q$. This union contains exactly $3B-2$
+compressed strings.
+\end{proposition}
+\begin{proof}
+For the repair mask $R$, the distance to $s$ is
+$|\{p,q\}\mathbin\triangle R|$. If $|R|\le 1$, the endpoint belongs to the
+first ball. If $|R|=2$ and touches neither $p$ nor $q$, the distance is
+four. All other weight-two masks touch one of the two damage positions.
+Undoing that edit leaves an endpoint one edit from the corresponding
+second or third center. Conversely each of the three balls consists of
+exactly these allowed masks. There are $1+B$ masks of weight less than
+two and $\binom B2-\binom{B-2}2=2B-3$ two-sets touching the damage.
+\end{proof}
+
+If a fatal syntax error is already determined by the first $f$ bits of
+$y$, every legal repair changes at least one of those bits. Write
+$M=B-2$ and $g=f-|\{p,q\}\cap[0,f)|$. Among repairs consisting of two
+positions disjoint from the planted damage, at most
+$\binom M2-\binom{M-g}2$ hit the prefix. The bound subtracts all pairs
+chosen from the $M-g$ positions outside it. Thus a fatal prefix gives
+a necessary condition for a disjoint repair. A change within the prefix
+must still produce a valid stream of the correct expanded length and CRC.

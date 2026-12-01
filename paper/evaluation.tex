@@ -8,6 +8,16 @@ There were 1,822 stream--checksum queries, repeated under the three policies. Al
 
 At the target checksum of \code{clean-a}, the independent audit finds 25 distinct outputs at radius two, compared with seven at radius one. Agreement on an ambiguous label or even on the first two witnesses would leave most of this set unchecked. The artifact records a count and fingerprint for each of the 1,822 reference sets. Equality in the test itself is by the complete bytes.
 
+In a follow-up, we independently enumerated all 200,762 radius-two masks
+across six small received inputs and compared every reachable checksum at
+the designated expanded length plus an empty control. All 4,311
+input--checksum--index-policy comparisons agreed by full plaintext bytes.
+Omitting either mixed registration route produced a concrete missing
+plaintext. The cases include a stored block followed by overlapping
+copies in a fixed-Huffman block, and a mutation of that block boundary
+that prevents ordinary inflation. For the parseable cross-block case,
+the direct four-way CRC term was nonzero in all 64 tested copy pairs.
+
 \paragraph{Pair-level CRC prediction.}
 Before matching a target CRC, we record the predicted syndrome for every disjoint registered pair on five fixed and dynamic inputs. Its observed syndrome comes from inflating the doubly edited payload independently and XORing the bit-serial CRC with that of the baseline. Table~\ref{tab:mutants} gives disagreements with this measurement. A dynamic input generated with a skewed literal distribution registered no pairs, while a balanced literal-only input supplied many pairs with identically zero cross term. Two separate zlib-compressed dynamic inputs with repeated strings were essential to detect the erroneous change to the propagation boundary.
 

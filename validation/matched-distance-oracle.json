@@ -1,0 +1,13 @@
+{
+  "plan_sha256": "edf66e49a023ebd5783d96ace5fb1c9880534f521ef943be540d68af0785313e",
+  "solver": "oracle",
+  "workers": 1,
+  "solver_wall_budget": 60,
+  "queries": 3,
+  "observations": 1,
+  "findings": {
+    "incomplete": 1
+  },
+  "experiment_wall_seconds": 180.50640069998917,
+  "solver_cpu_seconds": 160.875
+}

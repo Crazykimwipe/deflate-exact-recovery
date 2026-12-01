@@ -1,19 +1,22 @@
 cff-version: 1.2.0
 message: "Please cite the research manuscript and identify the software commit used."
-title: "Exact plaintext recovery for two-bit corruption in ZIP DEFLATE entries"
+title: "ZIP recovery and whole-file two-bit correction"
+version: paper-2026-12-02
 type: software
 authors:
   - family-names: Yoshida
     given-names: Naoki
+    orcid: https://orcid.org/0009-0004-1743-1701
 repository-code: "https://github.com/Crazykimwipe/deflate-exact-recovery"
 preferred-citation:
   type: unpublished
-  title: "How many compressed bit errors can a ZIP entry correct? Source-specific bounds for DEFLATE and CRC-32"
+  title: "Can a ZIP file correct two bit errors without growing? Recovery limits and a whole-file construction"
   authors:
     - family-names: Yoshida
       given-names: Naoki
+      orcid: https://orcid.org/0009-0004-1743-1701
   year: 2026
-  url: "https://github.com/Crazykimwipe/deflate-exact-recovery/blob/expanded-validation/paper/paper.pdf"
+  url: "https://github.com/Crazykimwipe/deflate-exact-recovery/blob/paper-2026-12-02/paper/paper.pdf"
 keywords:
   - DEFLATE
   - data recovery

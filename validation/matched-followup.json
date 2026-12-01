@@ -1,0 +1,14 @@
+{
+  "cohort": "frozen",
+  "plan_sha256": "2c09187619929f92d6561a3966218946b1df178c1cc79c11a0dc861951e64c4a",
+  "python": "3.13.5",
+  "zlib": "1.3.1",
+  "system": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "engine_sha256": "9083480451d6987e47ce5a4089cc3365dfcce965a2c84522e03bf8a89a5d91e3",
+  "workers": 4,
+  "solver_wall_budget": 10,
+  "experiment_wall_seconds": 295.2453480999975,
+  "solver_cpu_seconds": 1051.96875,
+  "independently_replayed": 47
+}

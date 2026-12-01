@@ -1,0 +1,223 @@
+{
+  "field_checks": [
+    {
+      "bits": 8,
+      "masks": 37,
+      "all_syndromes": true
+    },
+    {
+      "bits": 16,
+      "masks": 137,
+      "all_syndromes": true
+    },
+    {
+      "bits": 24,
+      "masks": 301,
+      "all_syndromes": true
+    },
+    {
+      "bits": 40,
+      "masks": 821,
+      "all_syndromes": true
+    },
+    {
+      "bits": 72,
+      "masks": 2629,
+      "all_syndromes": false
+    },
+    {
+      "bits": 136,
+      "masks": 9317,
+      "all_syndromes": false
+    },
+    {
+      "bits": 256,
+      "masks": 32897,
+      "all_syndromes": false
+    }
+  ],
+  "independent_inflater_cubes": [
+    {
+      "raw_hex": "72747474747444100812100100feff42",
+      "choices": [
+        [
+          "pointer",
+          [
+            63
+          ]
+        ],
+        [
+          "pointer",
+          [
+            76
+          ]
+        ],
+        [
+          "alignment",
+          [
+            87
+          ]
+        ]
+      ],
+      "words": 8,
+      "rank": 3,
+      "feasible_words": 0
+    },
+    {
+      "raw_hex": "010100feff41",
+      "choices": [
+        [
+          "alignment",
+          [
+            3
+          ]
+        ],
+        [
+          "alignment",
+          [
+            4
+          ]
+        ],
+        [
+          "alignment",
+          [
+            5
+          ]
+        ],
+        [
+          "alignment",
+          [
+            6
+          ]
+        ],
+        [
+          "alignment",
+          [
+            7
+          ]
+        ]
+      ],
+      "words": 32,
+      "rank": 5,
+      "feasible_words": 0
+    },
+    {
+      "raw_hex": "730400",
+      "choices": [
+        [
+          "padding",
+          [
+            18
+          ]
+        ],
+        [
+          "padding",
+          [
+            19
+          ]
+        ],
+        [
+          "padding",
+          [
+            20
+          ]
+        ],
+        [
+          "padding",
+          [
+            21
+          ]
+        ],
+        [
+          "padding",
+          [
+            22
+          ]
+        ],
+        [
+          "padding",
+          [
+            23
+          ]
+        ]
+      ],
+      "words": 64,
+      "rank": 6,
+      "feasible_words": 0
+    },
+    {
+      "raw_hex": "000100feff41010100feff42",
+      "choices": [
+        [
+          "alignment",
+          [
+            3
+          ]
+        ],
+        [
+          "alignment",
+          [
+            4
+          ]
+        ],
+        [
+          "alignment",
+          [
+            5
+          ]
+        ],
+        [
+          "alignment",
+          [
+            6
+          ]
+        ],
+        [
+          "alignment",
+          [
+            7
+          ]
+        ],
+        [
+          "alignment",
+          [
+            51
+          ]
+        ],
+        [
+          "alignment",
+          [
+            52
+          ]
+        ],
+        [
+          "alignment",
+          [
+            53
+          ]
+        ],
+        [
+          "alignment",
+          [
+            54
+          ]
+        ],
+        [
+          "alignment",
+          [
+            55
+          ]
+        ]
+      ],
+      "words": 1024,
+      "rank": 10,
+      "feasible_words": 0
+    }
+  ],
+  "enrolled_exhaustive": {
+    "raw_hex": "000100feff00000100feff01000100feff02010100feff03",
+    "encoded_hex": "b00100feff00900100feff01600100feff02010100feff03",
+    "bits": 192,
+    "masks": 18529
+  }
+}

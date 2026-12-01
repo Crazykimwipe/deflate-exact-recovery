@@ -1,0 +1,370 @@
+{
+  "cohort": "calgary",
+  "plan_sha256": "2c09187619929f92d6561a3966218946b1df178c1cc79c11a0dc861951e64c4a",
+  "python": "3.13.5",
+  "zlib": "1.3.1",
+  "system": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "engine_sha256": "9083480451d6987e47ce5a4089cc3365dfcce965a2c84522e03bf8a89a5d91e3",
+  "workers": 2,
+  "solver_wall_budget": 4,
+  "dataset_sha256": "e109eebdc19c5cee533c58bd6a49a4be3a77cc52f84ba234a089148a4f2093b7",
+  "scorer_manifest": [
+    {
+      "file": "bib",
+      "file_size": 111261,
+      "file_sha256": "0f1a13936e358191533aca4a32ff42906d1b7f641f3afb0a90458b2410419fcf",
+      "prefix_size": 32768,
+      "prefix_sha256": "8dafa904c851f579293313102031eda483adc88d20417c0555beb745a539c981",
+      "compressed": 11477,
+      "payload_sha256": "e75598f7e6bbf3579ac90ca5a57b13758f98dc8d5da54c330e95bbd1282cf48f",
+      "crc32": "7acf38f9"
+    },
+    {
+      "file": "book1",
+      "file_size": 768771,
+      "file_sha256": "9ffa47cd93bccd732f20e0c304203cfbc1b8a91bedac536e2d8f6051003d9951",
+      "prefix_size": 32768,
+      "prefix_sha256": "19dd82dfd1a8022f4dc44de1060f0504201a8ce6009b0f6aa139ba00babba4d1",
+      "compressed": 14491,
+      "payload_sha256": "8a68c18073f87e324c72e743a02d9085857d9502bcdd252d11eb267728c06bc2",
+      "crc32": "d306befa"
+    },
+    {
+      "file": "book2",
+      "file_size": 610856,
+      "file_sha256": "c8538730cf2ce6a243acf3eb299c43d619b5c695d892f4884df796c13081fdf8",
+      "prefix_size": 32768,
+      "prefix_sha256": "e5af1d238d315804821b4c16f5e823ef8170b0e81b13d43d61f17b75a2042af3",
+      "compressed": 12429,
+      "payload_sha256": "f72ad0d0f20c3c5e3ac621220ae69ab248f44f47700f1f9b41dc6266d7bd602f",
+      "crc32": "df92acf6"
+    },
+    {
+      "file": "geo",
+      "file_size": 102400,
+      "file_sha256": "913ff6f45610599020c02f543a0d5a1f46cf772412e25a568b683d23db8c447d",
+      "prefix_size": 32768,
+      "prefix_sha256": "4f41e1a702fe96150c873bc3f4c9a5af5d89f8d73cadbc1317e1093f8e671cb2",
+      "compressed": 22424,
+      "payload_sha256": "389d517980bba54363d8d409a23e9be7411dfd61a200a628d984dedddd4118be",
+      "crc32": "82c678a0"
+    },
+    {
+      "file": "news",
+      "file_size": 377109,
+      "file_sha256": "7f0482f9774681429eb7021050c17966f6acf19450e170de6611e1ed953d42e8",
+      "prefix_size": 32768,
+      "prefix_sha256": "baab14dd271cb1e03910395edd80b23144053a5b09f16d19479d6ad4828fae00",
+      "compressed": 13530,
+      "payload_sha256": "95320491d5402508331804ca08454fd92aa9d136878237529dcbb18d4f1b3cb2",
+      "crc32": "d60d0333"
+    },
+    {
+      "file": "obj1",
+      "file_size": 21504,
+      "file_sha256": "8c06109caffd7e794516e4ed10095b0238ea8df63ed66840907cd4dd23e2cf72",
+      "prefix_size": 21504,
+      "prefix_sha256": "8c06109caffd7e794516e4ed10095b0238ea8df63ed66840907cd4dd23e2cf72",
+      "compressed": 10311,
+      "payload_sha256": "b3e6329962ab818c13b1fbf1ec31d76516cca530ec671d6d8714bf731504af33",
+      "crc32": "c7b0cd26"
+    },
+    {
+      "file": "obj2",
+      "file_size": 246814,
+      "file_sha256": "8b3e7f028bfefaebdd48a791060a1ab11d1ffd9bf27e0d63b15e58dda0deb984",
+      "prefix_size": 32768,
+      "prefix_sha256": "af791879198e30ac33c57dc49d6e7fb9ca5b15b20dfbacb891eec10d65b3e92f",
+      "compressed": 13393,
+      "payload_sha256": "c98d813fb45d0c38d38c92c9afbcaf66383539c6ab8a8e36330961ab062a896f",
+      "crc32": "ca5f52af"
+    },
+    {
+      "file": "paper1",
+      "file_size": 53161,
+      "file_sha256": "8d9c42d9fa58b5bce1a8b5fae3cc27c9eb7cc7a032bc12a633d44e816497e143",
+      "prefix_size": 32768,
+      "prefix_sha256": "12dc13481020969ed773d51aef228ab9b544a038b8e36929874c1b70638cbff3",
+      "compressed": 12106,
+      "payload_sha256": "dadb1fb770a413b4702ce00dc09e961dcb6aadfdaf6985c238be17efda215609",
+      "crc32": "59ea0ecf"
+    },
+    {
+      "file": "paper2",
+      "file_size": 82199,
+      "file_sha256": "dc4b9cf68094c632a920f4e76d0a0a8b9617b624c36928ca46a5d29798c5bbbe",
+      "prefix_size": 32768,
+      "prefix_sha256": "dc78d895a5b1d3256102d46e0ab69259435d4ca823e57665342a206ae271c2df",
+      "compressed": 13070,
+      "payload_sha256": "db66d40880b544e53f43691ce1e338450f363b4f2144d90db0f05543727ca772",
+      "crc32": "b9d822a7"
+    },
+    {
+      "file": "pic",
+      "file_size": 513216,
+      "file_sha256": "0ec3a75089bb52342813496b17e51377bc9eba3cb519a444d67025354841d650",
+      "prefix_size": 32768,
+      "prefix_sha256": "c17467343337fe818f167b2e3524ff1cdfd914b79db3bf7b58ee98a6ad4ca2d6",
+      "compressed": 64,
+      "payload_sha256": "5f2c1f877cc57105c32b9c8cbc62bebb460588ad5f0c01b63dafa6f551996e2e",
+      "crc32": "133679f2"
+    },
+    {
+      "file": "progc",
+      "file_size": 39611,
+      "file_sha256": "151377a9d6aa9b7e872000269707a15e2b038c826340628e6f4d8b4db9ec3c19",
+      "prefix_size": 32768,
+      "prefix_sha256": "3903379aed2d043100cd35bcbc1660608980a0d8b865280e2c615f49de596e25",
+      "compressed": 11379,
+      "payload_sha256": "b992e218d5c66ec144f98ff8581ecc2a863ede8fcf96fdab06bccffaa41f6110",
+      "crc32": "6768b794"
+    },
+    {
+      "file": "progl",
+      "file_size": 71646,
+      "file_sha256": "9388db0cfb71ffbe5687d381819a5ff69cdd992d6931e0cf81a310a1caed0ba0",
+      "prefix_size": 32768,
+      "prefix_sha256": "84504d2284ddeba277facde84b3b552cff754fffc57f99ac54cc3022cc5315fb",
+      "compressed": 8114,
+      "payload_sha256": "2108587e39413081bd6c8905d168f61061f802abe5e86891cf45a2326d4e2f90",
+      "crc32": "d05bd7bc"
+    },
+    {
+      "file": "progp",
+      "file_size": 49379,
+      "file_sha256": "d0cd70ab5f7381a8584b25fa73b3608571a17ee1042cc5c546f63b904614d1bc",
+      "prefix_size": 32768,
+      "prefix_sha256": "d9e34094ee885067a82e72070ac30ffbb417c234339be7d229e5e6cfe980130d",
+      "compressed": 7708,
+      "payload_sha256": "33a5f03f83fc61de49c7ec0f1d26ab81093e8f8672de05f53bd2e4583f7a2d6b",
+      "crc32": "c18b18d4"
+    },
+    {
+      "file": "trans",
+      "file_size": 93695,
+      "file_sha256": "117a00c6af3e1c57f20013a8f1b468158f70634f685a348bedb7e4069cdd576a",
+      "prefix_size": 32768,
+      "prefix_sha256": "fb24b2f35c010cf946f31986aff75a2975b1883bade655f3a3aaef5e2497bc4d",
+      "compressed": 8760,
+      "payload_sha256": "b6fc4c83a2f8951d9c4afa75dd176b98e34b3c322006bb49c99ca1befa6e0877",
+      "crc32": "d893573b"
+    }
+  ],
+  "experiment_wall_seconds": 377.46167160000186,
+  "solver_cpu_seconds": 710.09375,
+  "independently_replayed": 73,
+  "summary": {
+    "draws": 224,
+    "totals": {
+      "incomplete": 183,
+      "unique": 34,
+      "ambiguous": 7
+    },
+    "strata": {
+      "syntax-error": {
+        "incomplete": 45,
+        "unique": 25
+      },
+      "wrong-length": {
+        "incomplete": 89,
+        "unique": 7
+      },
+      "size-preserving": {
+        "incomplete": 49,
+        "ambiguous": 7
+      },
+      "framing-error": {
+        "unique": 2
+      }
+    },
+    "files": {
+      "bib": {
+        "syntax-error": {
+          "incomplete": 5,
+          "unique": 1
+        },
+        "wrong-length": {
+          "incomplete": 8
+        },
+        "size-preserving": {
+          "incomplete": 2
+        }
+      },
+      "book1": {
+        "syntax-error": {
+          "incomplete": 6,
+          "unique": 2
+        },
+        "size-preserving": {
+          "incomplete": 3
+        },
+        "wrong-length": {
+          "incomplete": 5
+        }
+      },
+      "book2": {
+        "wrong-length": {
+          "incomplete": 5
+        },
+        "syntax-error": {
+          "incomplete": 4,
+          "unique": 2
+        },
+        "size-preserving": {
+          "incomplete": 5
+        }
+      },
+      "geo": {
+        "size-preserving": {
+          "ambiguous": 7,
+          "incomplete": 3
+        },
+        "wrong-length": {
+          "incomplete": 5
+        },
+        "syntax-error": {
+          "incomplete": 1
+        }
+      },
+      "news": {
+        "syntax-error": {
+          "incomplete": 6,
+          "unique": 3
+        },
+        "size-preserving": {
+          "incomplete": 2
+        },
+        "wrong-length": {
+          "incomplete": 5
+        }
+      },
+      "obj1": {
+        "wrong-length": {
+          "incomplete": 11
+        },
+        "size-preserving": {
+          "incomplete": 3
+        },
+        "syntax-error": {
+          "incomplete": 2
+        }
+      },
+      "obj2": {
+        "syntax-error": {
+          "incomplete": 1
+        },
+        "wrong-length": {
+          "incomplete": 8
+        },
+        "size-preserving": {
+          "incomplete": 7
+        }
+      },
+      "paper1": {
+        "wrong-length": {
+          "incomplete": 6
+        },
+        "syntax-error": {
+          "incomplete": 3,
+          "unique": 1
+        },
+        "size-preserving": {
+          "incomplete": 6
+        }
+      },
+      "paper2": {
+        "wrong-length": {
+          "incomplete": 9
+        },
+        "syntax-error": {
+          "incomplete": 6,
+          "unique": 1
+        }
+      },
+      "pic": {
+        "wrong-length": {
+          "unique": 7
+        },
+        "syntax-error": {
+          "unique": 7
+        },
+        "framing-error": {
+          "unique": 2
+        }
+      },
+      "progc": {
+        "size-preserving": {
+          "incomplete": 6
+        },
+        "wrong-length": {
+          "incomplete": 6
+        },
+        "syntax-error": {
+          "incomplete": 3,
+          "unique": 1
+        }
+      },
+      "progl": {
+        "size-preserving": {
+          "incomplete": 5
+        },
+        "wrong-length": {
+          "incomplete": 8
+        },
+        "syntax-error": {
+          "incomplete": 1,
+          "unique": 2
+        }
+      },
+      "progp": {
+        "syntax-error": {
+          "unique": 3,
+          "incomplete": 1
+        },
+        "wrong-length": {
+          "incomplete": 9
+        },
+        "size-preserving": {
+          "incomplete": 3
+        }
+      },
+      "trans": {
+        "syntax-error": {
+          "incomplete": 6,
+          "unique": 2
+        },
+        "size-preserving": {
+          "incomplete": 4
+        },
+        "wrong-length": {
+          "incomplete": 4
+        }
+      }
+    },
+    "matched_files": [
+      "bib",
+      "book1",
+      "book2",
+      "geo",
+      "news",
+      "obj1",
+      "obj2",
+      "paper1",
+      "progc",
+      "progl",
+      "progp",
+      "trans"
+    ],
+    "file_matched_bounds": [
+      {
+        "fraction": "-161/240",
+        "points": -67.08333333333333
+      },
+      {
+        "fraction": "1",
+        "points": 100.0
+      }
+    ]
+  }
+}

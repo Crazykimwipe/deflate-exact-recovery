@@ -1,0 +1,8165 @@
+{
+  "cube_validation": {
+    "single_endpoints": 616,
+    "exhaustive_families": 32768,
+    "sampled_families": 1260,
+    "three_ball_partitions": 286
+  },
+  "source_counts": [
+    {
+      "key": "alice29.txt-whole-zlib",
+      "payload_bits": 435184,
+      "endpoints": 6,
+      "hit_positions": 12,
+      "certified_observations": 5222130,
+      "all_weight_two": 94692339336
+    },
+    {
+      "key": "alice29.txt-whole-7zip",
+      "payload_bits": 417352,
+      "endpoints": 6,
+      "hit_positions": 12,
+      "certified_observations": 5008146,
+      "all_weight_two": 87091137276
+    },
+    {
+      "key": "alice29.txt-pilot160-zlib",
+      "payload_bits": 768,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 294528
+    },
+    {
+      "key": "asyoulik.txt-whole-zlib",
+      "payload_bits": 391128,
+      "endpoints": 2,
+      "hit_positions": 4,
+      "certified_observations": 1564502,
+      "all_weight_two": 76490360628
+    },
+    {
+      "key": "asyoulik.txt-whole-7zip",
+      "payload_bits": 376600,
+      "endpoints": 6,
+      "hit_positions": 12,
+      "certified_observations": 4519122,
+      "all_weight_two": 70913591700
+    },
+    {
+      "key": "cp.html-whole-zlib",
+      "payload_bits": 63640,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 2024992980
+    },
+    {
+      "key": "cp.html-whole-7zip",
+      "payload_bits": 62616,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 1960350420
+    },
+    {
+      "key": "cp.html-pilot160-zlib",
+      "payload_bits": 936,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 437580
+    },
+    {
+      "key": "fields.c-whole-zlib",
+      "payload_bits": 24928,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 310690128
+    },
+    {
+      "key": "fields.c-whole-7zip",
+      "payload_bits": 24360,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 296692620
+    },
+    {
+      "key": "fields.c-pilot160-zlib",
+      "payload_bits": 1040,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 540280
+    },
+    {
+      "key": "grammar.lsp-whole-zlib",
+      "payload_bits": 9728,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 47312128
+    },
+    {
+      "key": "grammar.lsp-whole-7zip",
+      "payload_bits": 9576,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 45845100
+    },
+    {
+      "key": "kennedy.xls-whole-zlib",
+      "payload_bits": 1631888,
+      "endpoints": 89,
+      "hit_positions": 177,
+      "certified_observations": 288828423,
+      "all_weight_two": 1331528406328
+    },
+    {
+      "key": "kennedy.xls-whole-7zip",
+      "payload_bits": 1420216,
+      "endpoints": 62,
+      "hit_positions": 124,
+      "certified_observations": 176099034,
+      "all_weight_two": 1008506033220
+    },
+    {
+      "key": "lcet10.txt-whole-zlib",
+      "payload_bits": 1159184,
+      "endpoints": 56,
+      "hit_positions": 112,
+      "certified_observations": 129822280,
+      "all_weight_two": 671853193336
+    },
+    {
+      "key": "lcet10.txt-whole-7zip",
+      "payload_bits": 1108488,
+      "endpoints": 60,
+      "hit_positions": 119,
+      "certified_observations": 131902932,
+      "all_weight_two": 614372268828
+    },
+    {
+      "key": "plrabn12.txt-whole-zlib",
+      "payload_bits": 1562040,
+      "endpoints": 123,
+      "hit_positions": 246,
+      "certified_observations": 384231459,
+      "all_weight_two": 1219983699780
+    },
+    {
+      "key": "plrabn12.txt-whole-7zip",
+      "payload_bits": 1484096,
+      "endpoints": 95,
+      "hit_positions": 190,
+      "certified_observations": 281960095,
+      "all_weight_two": 1101269726560
+    },
+    {
+      "key": "ptt5-whole-zlib",
+      "payload_bits": 451672,
+      "endpoints": 15,
+      "hit_positions": 21,
+      "certified_observations": 9484881,
+      "all_weight_two": 102003571956
+    },
+    {
+      "key": "ptt5-whole-7zip",
+      "payload_bits": 420440,
+      "endpoints": 3,
+      "hit_positions": 6,
+      "certified_observations": 2522619,
+      "all_weight_two": 88384686580
+    },
+    {
+      "key": "ptt5-pilot160-zlib",
+      "payload_bits": 48,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 1128
+    },
+    {
+      "key": "sum-whole-zlib",
+      "payload_bits": 103872,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 5394644256
+    },
+    {
+      "key": "sum-whole-7zip",
+      "payload_bits": 99296,
+      "endpoints": 1,
+      "hit_positions": 2,
+      "certified_observations": 198589,
+      "all_weight_two": 4929798160
+    },
+    {
+      "key": "xargs.1-whole-zlib",
+      "payload_bits": 13840,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 95765880
+    },
+    {
+      "key": "xargs.1-whole-7zip",
+      "payload_bits": 13640,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 93017980
+    },
+    {
+      "key": "xargs.1-pilot160-zlib",
+      "payload_bits": 1088,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 591328
+    },
+    {
+      "key": "dickens-1k-zlib",
+      "payload_bits": 8192,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 33550336
+    },
+    {
+      "key": "dickens-1k-7zip",
+      "payload_bits": 8104,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 32833356
+    },
+    {
+      "key": "dickens-10k-zlib",
+      "payload_bits": 81920,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 3355402240
+    },
+    {
+      "key": "dickens-10k-7zip",
+      "payload_bits": 80080,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 3206363160
+    },
+    {
+      "key": "dickens-30k-zlib",
+      "payload_bits": 245760,
+      "endpoints": 1,
+      "hit_positions": 2,
+      "certified_observations": 491517,
+      "all_weight_two": 30198865920
+    },
+    {
+      "key": "dickens-30k-7zip",
+      "payload_bits": 236240,
+      "endpoints": 3,
+      "hit_positions": 6,
+      "certified_observations": 1417419,
+      "all_weight_two": 27904550680
+    },
+    {
+      "key": "dickens-60k-zlib",
+      "payload_bits": 491520,
+      "endpoints": 11,
+      "hit_positions": 22,
+      "certified_observations": 10813187,
+      "all_weight_two": 120795709440
+    },
+    {
+      "key": "dickens-60k-7zip",
+      "payload_bits": 469696,
+      "endpoints": 5,
+      "hit_positions": 10,
+      "certified_observations": 4696905,
+      "all_weight_two": 110306931360
+    },
+    {
+      "key": "dickens-120k-zlib",
+      "payload_bits": 983040,
+      "endpoints": 50,
+      "hit_positions": 100,
+      "certified_observations": 98298950,
+      "all_weight_two": 483183329280
+    },
+    {
+      "key": "dickens-120k-7zip",
+      "payload_bits": 935296,
+      "endpoints": 37,
+      "hit_positions": 74,
+      "certified_observations": 69209129,
+      "all_weight_two": 437388836160
+    },
+    {
+      "key": "dickens-250k-zlib",
+      "payload_bits": 2048000,
+      "endpoints": 182,
+      "hit_positions": 364,
+      "certified_observations": 745405570,
+      "all_weight_two": 2097150976000
+    },
+    {
+      "key": "dickens-250k-7zip",
+      "payload_bits": 1944920,
+      "endpoints": 160,
+      "hit_positions": 320,
+      "certified_observations": 622323040,
+      "all_weight_two": 1891355930740
+    },
+    {
+      "key": "dickens-500k-zlib",
+      "payload_bits": 4096000,
+      "endpoints": 732,
+      "hit_positions": 1462,
+      "certified_observations": 5987282547,
+      "all_weight_two": 8388605952000
+    },
+    {
+      "key": "dickens-500k-7zip",
+      "payload_bits": 3894416,
+      "endpoints": 616,
+      "hit_positions": 1231,
+      "certified_observations": 4793267800,
+      "all_weight_two": 7583236043320
+    },
+    {
+      "key": "sao-1k-zlib",
+      "payload_bits": 8192,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 33550336
+    },
+    {
+      "key": "sao-1k-7zip",
+      "payload_bits": 8088,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 32703828
+    },
+    {
+      "key": "sao-10k-zlib",
+      "payload_bits": 81920,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 3355402240
+    },
+    {
+      "key": "sao-10k-7zip",
+      "payload_bits": 81496,
+      "endpoints": 0,
+      "hit_positions": 0,
+      "certified_observations": 0,
+      "all_weight_two": 3320758260
+    },
+    {
+      "key": "sao-30k-zlib",
+      "payload_bits": 245752,
+      "endpoints": 2,
+      "hit_positions": 4,
+      "certified_observations": 982998,
+      "all_weight_two": 30196899876
+    },
+    {
+      "key": "sao-30k-7zip",
+      "payload_bits": 243360,
+      "endpoints": 3,
+      "hit_positions": 6,
+      "certified_observations": 1460139,
+      "all_weight_two": 29611923120
+    },
+    {
+      "key": "sao-60k-zlib",
+      "payload_bits": 491512,
+      "endpoints": 9,
+      "hit_positions": 18,
+      "certified_observations": 8847045,
+      "all_weight_two": 120791777316
+    },
+    {
+      "key": "sao-60k-7zip",
+      "payload_bits": 484312,
+      "endpoints": 6,
+      "hit_positions": 12,
+      "certified_observations": 5811666,
+      "all_weight_two": 117278814516
+    },
+    {
+      "key": "sao-120k-zlib",
+      "payload_bits": 983040,
+      "endpoints": 30,
+      "hit_positions": 60,
+      "certified_observations": 58980570,
+      "all_weight_two": 483183329280
+    },
+    {
+      "key": "sao-120k-7zip",
+      "payload_bits": 967672,
+      "endpoints": 34,
+      "hit_positions": 68,
+      "certified_observations": 65799350,
+      "all_weight_two": 468194065956
+    },
+    {
+      "key": "sao-250k-zlib",
+      "payload_bits": 2048000,
+      "endpoints": 132,
+      "hit_positions": 260,
+      "certified_observations": 532446070,
+      "all_weight_two": 2097150976000
+    },
+    {
+      "key": "sao-250k-7zip",
+      "payload_bits": 2015448,
+      "endpoints": 134,
+      "hit_positions": 268,
+      "certified_observations": 540104018,
+      "all_weight_two": 2031014312628
+    },
+    {
+      "key": "sao-500k-zlib",
+      "payload_bits": 4095992,
+      "endpoints": 798,
+      "hit_positions": 1588,
+      "certified_observations": 6503173630,
+      "all_weight_two": 8388573184036
+    },
+    {
+      "key": "sao-500k-7zip",
+      "payload_bits": 4029376,
+      "endpoints": 771,
+      "hit_positions": 1542,
+      "certified_observations": 6212108139,
+      "all_weight_two": 8117933460000
+    }
+  ],
+  "draw_counts_by_state": {
+    "syntax-error": {
+      "draws": 170,
+      "archived_close_support_hit": 0
+    },
+    "wrong-length": {
+      "draws": 409,
+      "archived_close_support_hit": 0
+    },
+    "size-preserving": {
+      "draws": 290,
+      "received_crc_passes": 0,
+      "archived_close_support_hit": 0,
+      "ambiguous": 175,
+      "ambiguous_explained_by_archived_support": 0,
+      "nearest_returned_alternative_at_4": 175,
+      "both_returned_outputs_are_alternatives": 145
+    },
+    "framing-error": {
+      "draws": 11,
+      "archived_close_support_hit": 0
+    }
+  },
+  "ambiguous_draws": [
+    {
+      "key": "alice29.txt-whole-zlib",
+      "trial": 4,
+      "state": "size-preserving",
+      "damage": [
+        77890,
+        288299
+      ],
+      "independently_verified_masks": [
+        [
+          59225,
+          283522
+        ],
+        [
+          265014,
+          301128
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            59225,
+            283522
+          ],
+          "from_source": [
+            59225,
+            77890,
+            283522,
+            288299
+          ]
+        },
+        {
+          "repair": [
+            265014,
+            301128
+          ],
+          "from_source": [
+            77890,
+            265014,
+            288299,
+            301128
+          ]
+        }
+      ]
+    },
+    {
+      "key": "alice29.txt-whole-zlib",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        89375,
+        271048
+      ],
+      "independently_verified_masks": [
+        [
+          92769,
+          233064
+        ],
+        [
+          53960,
+          255959
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            92769,
+            233064
+          ],
+          "from_source": [
+            89375,
+            92769,
+            233064,
+            271048
+          ]
+        },
+        {
+          "repair": [
+            53960,
+            255959
+          ],
+          "from_source": [
+            53960,
+            89375,
+            255959,
+            271048
+          ]
+        }
+      ]
+    },
+    {
+      "key": "alice29.txt-whole-zlib",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        83357,
+        313785
+      ],
+      "independently_verified_masks": [
+        [
+          47525,
+          154390
+        ],
+        [
+          122605,
+          181218
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            47525,
+            154390
+          ],
+          "from_source": [
+            47525,
+            83357,
+            154390,
+            313785
+          ]
+        },
+        {
+          "repair": [
+            122605,
+            181218
+          ],
+          "from_source": [
+            83357,
+            122605,
+            181218,
+            313785
+          ]
+        }
+      ]
+    },
+    {
+      "key": "alice29.txt-whole-zlib",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        10496,
+        275819
+      ],
+      "independently_verified_masks": [
+        [
+          155693,
+          231531
+        ],
+        [
+          10496,
+          275819
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            155693,
+            231531
+          ],
+          "from_source": [
+            10496,
+            155693,
+            231531,
+            275819
+          ]
+        }
+      ]
+    },
+    {
+      "key": "alice29.txt-whole-zlib",
+      "trial": 10,
+      "state": "size-preserving",
+      "damage": [
+        19683,
+        70756
+      ],
+      "independently_verified_masks": [
+        [
+          29556,
+          61088
+        ],
+        [
+          19683,
+          70756
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            29556,
+            61088
+          ],
+          "from_source": [
+            19683,
+            29556,
+            61088,
+            70756
+          ]
+        }
+      ]
+    },
+    {
+      "key": "alice29.txt-whole-7zip",
+      "trial": 3,
+      "state": "size-preserving",
+      "damage": [
+        203198,
+        280956
+      ],
+      "independently_verified_masks": [
+        [
+          20035,
+          237996
+        ],
+        [
+          43942,
+          252632
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            20035,
+            237996
+          ],
+          "from_source": [
+            20035,
+            203198,
+            237996,
+            280956
+          ]
+        },
+        {
+          "repair": [
+            43942,
+            252632
+          ],
+          "from_source": [
+            43942,
+            203198,
+            252632,
+            280956
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-zlib",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        11576,
+        246189
+      ],
+      "independently_verified_masks": [
+        [
+          32840,
+          80406
+        ],
+        [
+          179098,
+          190480
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            32840,
+            80406
+          ],
+          "from_source": [
+            11576,
+            32840,
+            80406,
+            246189
+          ]
+        },
+        {
+          "repair": [
+            179098,
+            190480
+          ],
+          "from_source": [
+            11576,
+            179098,
+            190480,
+            246189
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-zlib",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        159426,
+        389914
+      ],
+      "independently_verified_masks": [
+        [
+          71427,
+          267528
+        ],
+        [
+          217332,
+          291738
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            71427,
+            267528
+          ],
+          "from_source": [
+            71427,
+            159426,
+            267528,
+            389914
+          ]
+        },
+        {
+          "repair": [
+            217332,
+            291738
+          ],
+          "from_source": [
+            159426,
+            217332,
+            291738,
+            389914
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-zlib",
+      "trial": 9,
+      "state": "size-preserving",
+      "damage": [
+        90028,
+        373525
+      ],
+      "independently_verified_masks": [
+        [
+          122012,
+          189383
+        ],
+        [
+          78936,
+          221242
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            122012,
+            189383
+          ],
+          "from_source": [
+            90028,
+            122012,
+            189383,
+            373525
+          ]
+        },
+        {
+          "repair": [
+            78936,
+            221242
+          ],
+          "from_source": [
+            78936,
+            90028,
+            221242,
+            373525
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-zlib",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        62625,
+        330301
+      ],
+      "independently_verified_masks": [
+        [
+          207176,
+          259251
+        ],
+        [
+          62625,
+          330301
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            207176,
+            259251
+          ],
+          "from_source": [
+            62625,
+            207176,
+            259251,
+            330301
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-zlib",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        181230,
+        323953
+      ],
+      "independently_verified_masks": [
+        [
+          185755,
+          191717
+        ],
+        [
+          82319,
+          207353
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            185755,
+            191717
+          ],
+          "from_source": [
+            181230,
+            185755,
+            191717,
+            323953
+          ]
+        },
+        {
+          "repair": [
+            82319,
+            207353
+          ],
+          "from_source": [
+            82319,
+            181230,
+            207353,
+            323953
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-zlib",
+      "trial": 15,
+      "state": "size-preserving",
+      "damage": [
+        36650,
+        199025
+      ],
+      "independently_verified_masks": [
+        [
+          144918,
+          145530
+        ],
+        [
+          156388,
+          197014
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            144918,
+            145530
+          ],
+          "from_source": [
+            36650,
+            144918,
+            145530,
+            199025
+          ]
+        },
+        {
+          "repair": [
+            156388,
+            197014
+          ],
+          "from_source": [
+            36650,
+            156388,
+            197014,
+            199025
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-zlib",
+      "trial": 16,
+      "state": "size-preserving",
+      "damage": [
+        70858,
+        220354
+      ],
+      "independently_verified_masks": [
+        [
+          49337,
+          134422
+        ],
+        [
+          15896,
+          153945
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            49337,
+            134422
+          ],
+          "from_source": [
+            49337,
+            70858,
+            134422,
+            220354
+          ]
+        },
+        {
+          "repair": [
+            15896,
+            153945
+          ],
+          "from_source": [
+            15896,
+            70858,
+            153945,
+            220354
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-7zip",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        69007,
+        353604
+      ],
+      "independently_verified_masks": [
+        [
+          68068,
+          265920
+        ],
+        [
+          69007,
+          353604
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            68068,
+            265920
+          ],
+          "from_source": [
+            68068,
+            69007,
+            265920,
+            353604
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-7zip",
+      "trial": 3,
+      "state": "size-preserving",
+      "damage": [
+        202723,
+        224939
+      ],
+      "independently_verified_masks": [
+        [
+          165951,
+          217760
+        ],
+        [
+          202723,
+          224939
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            165951,
+            217760
+          ],
+          "from_source": [
+            165951,
+            202723,
+            217760,
+            224939
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-7zip",
+      "trial": 4,
+      "state": "size-preserving",
+      "damage": [
+        148008,
+        230111
+      ],
+      "independently_verified_masks": [
+        [
+          14686,
+          50710
+        ],
+        [
+          89999,
+          108400
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            14686,
+            50710
+          ],
+          "from_source": [
+            14686,
+            50710,
+            148008,
+            230111
+          ]
+        },
+        {
+          "repair": [
+            89999,
+            108400
+          ],
+          "from_source": [
+            89999,
+            108400,
+            148008,
+            230111
+          ]
+        }
+      ]
+    },
+    {
+      "key": "asyoulik.txt-whole-7zip",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        213160,
+        302937
+      ],
+      "independently_verified_masks": [
+        [
+          79716,
+          120139
+        ],
+        [
+          99672,
+          170826
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            79716,
+            120139
+          ],
+          "from_source": [
+            79716,
+            120139,
+            213160,
+            302937
+          ]
+        },
+        {
+          "repair": [
+            99672,
+            170826
+          ],
+          "from_source": [
+            99672,
+            170826,
+            213160,
+            302937
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kennedy.xls-whole-zlib",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        490635,
+        1190268
+      ],
+      "independently_verified_masks": [
+        [
+          202135,
+          592592
+        ],
+        [
+          225999,
+          707017
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            202135,
+            592592
+          ],
+          "from_source": [
+            202135,
+            490635,
+            592592,
+            1190268
+          ]
+        },
+        {
+          "repair": [
+            225999,
+            707017
+          ],
+          "from_source": [
+            225999,
+            490635,
+            707017,
+            1190268
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kennedy.xls-whole-zlib",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        77290,
+        409673
+      ],
+      "independently_verified_masks": [
+        [
+          202101,
+          218936
+        ],
+        [
+          50494,
+          317063
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            202101,
+            218936
+          ],
+          "from_source": [
+            77290,
+            202101,
+            218936,
+            409673
+          ]
+        },
+        {
+          "repair": [
+            50494,
+            317063
+          ],
+          "from_source": [
+            50494,
+            77290,
+            317063,
+            409673
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kennedy.xls-whole-zlib",
+      "trial": 9,
+      "state": "size-preserving",
+      "damage": [
+        1034609,
+        1041202
+      ],
+      "independently_verified_masks": [
+        [
+          73443,
+          431398
+        ],
+        [
+          404886,
+          461410
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            73443,
+            431398
+          ],
+          "from_source": [
+            73443,
+            431398,
+            1034609,
+            1041202
+          ]
+        },
+        {
+          "repair": [
+            404886,
+            461410
+          ],
+          "from_source": [
+            404886,
+            461410,
+            1034609,
+            1041202
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kennedy.xls-whole-zlib",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        931851,
+        1394262
+      ],
+      "independently_verified_masks": [
+        [
+          19698,
+          333311
+        ],
+        [
+          59307,
+          379790
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            19698,
+            333311
+          ],
+          "from_source": [
+            19698,
+            333311,
+            931851,
+            1394262
+          ]
+        },
+        {
+          "repair": [
+            59307,
+            379790
+          ],
+          "from_source": [
+            59307,
+            379790,
+            931851,
+            1394262
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kennedy.xls-whole-zlib",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        1392041,
+        1477317
+      ],
+      "independently_verified_masks": [
+        [
+          142244,
+          592499
+        ],
+        [
+          579281,
+          667907
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            142244,
+            592499
+          ],
+          "from_source": [
+            142244,
+            592499,
+            1392041,
+            1477317
+          ]
+        },
+        {
+          "repair": [
+            579281,
+            667907
+          ],
+          "from_source": [
+            579281,
+            667907,
+            1392041,
+            1477317
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kennedy.xls-whole-7zip",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        297521,
+        505332
+      ],
+      "independently_verified_masks": [
+        [
+          18647,
+          236620
+        ],
+        [
+          57622,
+          432752
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            18647,
+            236620
+          ],
+          "from_source": [
+            18647,
+            236620,
+            297521,
+            505332
+          ]
+        },
+        {
+          "repair": [
+            57622,
+            432752
+          ],
+          "from_source": [
+            57622,
+            297521,
+            432752,
+            505332
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kennedy.xls-whole-7zip",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        122432,
+        431794
+      ],
+      "independently_verified_masks": [
+        [
+          79306,
+          141955
+        ],
+        [
+          9484,
+          227783
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            79306,
+            141955
+          ],
+          "from_source": [
+            79306,
+            122432,
+            141955,
+            431794
+          ]
+        },
+        {
+          "repair": [
+            9484,
+            227783
+          ],
+          "from_source": [
+            9484,
+            122432,
+            227783,
+            431794
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kennedy.xls-whole-7zip",
+      "trial": 10,
+      "state": "size-preserving",
+      "damage": [
+        48711,
+        625305
+      ],
+      "independently_verified_masks": [
+        [
+          54799,
+          202257
+        ],
+        [
+          20618,
+          507174
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            54799,
+            202257
+          ],
+          "from_source": [
+            48711,
+            54799,
+            202257,
+            625305
+          ]
+        },
+        {
+          "repair": [
+            20618,
+            507174
+          ],
+          "from_source": [
+            20618,
+            48711,
+            507174,
+            625305
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kennedy.xls-whole-7zip",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        851877,
+        1289462
+      ],
+      "independently_verified_masks": [
+        [
+          5285,
+          102148
+        ],
+        [
+          146565,
+          257333
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            5285,
+            102148
+          ],
+          "from_source": [
+            5285,
+            102148,
+            851877,
+            1289462
+          ]
+        },
+        {
+          "repair": [
+            146565,
+            257333
+          ],
+          "from_source": [
+            146565,
+            257333,
+            851877,
+            1289462
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lcet10.txt-whole-zlib",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        143492,
+        827312
+      ],
+      "independently_verified_masks": [
+        [
+          2317,
+          17395
+        ],
+        [
+          79309,
+          87443
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            2317,
+            17395
+          ],
+          "from_source": [
+            2317,
+            17395,
+            143492,
+            827312
+          ]
+        },
+        {
+          "repair": [
+            79309,
+            87443
+          ],
+          "from_source": [
+            79309,
+            87443,
+            143492,
+            827312
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lcet10.txt-whole-zlib",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        207463,
+        223309
+      ],
+      "independently_verified_masks": [
+        [
+          31852,
+          147406
+        ],
+        [
+          134428,
+          200314
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            31852,
+            147406
+          ],
+          "from_source": [
+            31852,
+            147406,
+            207463,
+            223309
+          ]
+        },
+        {
+          "repair": [
+            134428,
+            200314
+          ],
+          "from_source": [
+            134428,
+            200314,
+            207463,
+            223309
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lcet10.txt-whole-zlib",
+      "trial": 9,
+      "state": "size-preserving",
+      "damage": [
+        49237,
+        1018928
+      ],
+      "independently_verified_masks": [
+        [
+          120053,
+          235164
+        ],
+        [
+          119444,
+          261563
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            120053,
+            235164
+          ],
+          "from_source": [
+            49237,
+            120053,
+            235164,
+            1018928
+          ]
+        },
+        {
+          "repair": [
+            119444,
+            261563
+          ],
+          "from_source": [
+            49237,
+            119444,
+            261563,
+            1018928
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lcet10.txt-whole-7zip",
+      "trial": 10,
+      "state": "size-preserving",
+      "damage": [
+        124864,
+        813805
+      ],
+      "independently_verified_masks": [
+        [
+          206828,
+          339262
+        ],
+        [
+          346779,
+          356544
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            206828,
+            339262
+          ],
+          "from_source": [
+            124864,
+            206828,
+            339262,
+            813805
+          ]
+        },
+        {
+          "repair": [
+            346779,
+            356544
+          ],
+          "from_source": [
+            124864,
+            346779,
+            356544,
+            813805
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lcet10.txt-whole-7zip",
+      "trial": 11,
+      "state": "size-preserving",
+      "damage": [
+        674851,
+        702908
+      ],
+      "independently_verified_masks": [
+        [
+          123381,
+          241058
+        ],
+        [
+          70327,
+          105276
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            123381,
+            241058
+          ],
+          "from_source": [
+            123381,
+            241058,
+            674851,
+            702908
+          ]
+        },
+        {
+          "repair": [
+            70327,
+            105276
+          ],
+          "from_source": [
+            70327,
+            105276,
+            674851,
+            702908
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lcet10.txt-whole-7zip",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        263275,
+        1041195
+      ],
+      "independently_verified_masks": [
+        [
+          103669,
+          114396
+        ],
+        [
+          114044,
+          301798
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            103669,
+            114396
+          ],
+          "from_source": [
+            103669,
+            114396,
+            263275,
+            1041195
+          ]
+        },
+        {
+          "repair": [
+            114044,
+            301798
+          ],
+          "from_source": [
+            114044,
+            263275,
+            301798,
+            1041195
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lcet10.txt-whole-7zip",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        571580,
+        1065660
+      ],
+      "independently_verified_masks": [
+        [
+          19103,
+          31257
+        ],
+        [
+          164956,
+          245084
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            19103,
+            31257
+          ],
+          "from_source": [
+            19103,
+            31257,
+            571580,
+            1065660
+          ]
+        },
+        {
+          "repair": [
+            164956,
+            245084
+          ],
+          "from_source": [
+            164956,
+            245084,
+            571580,
+            1065660
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lcet10.txt-whole-7zip",
+      "trial": 15,
+      "state": "size-preserving",
+      "damage": [
+        54264,
+        353387
+      ],
+      "independently_verified_masks": [
+        [
+          216072,
+          333793
+        ],
+        [
+          54264,
+          353387
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            216072,
+            333793
+          ],
+          "from_source": [
+            54264,
+            216072,
+            333793,
+            353387
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-zlib",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        272883,
+        440818
+      ],
+      "independently_verified_masks": [
+        [
+          1322643,
+          1421306
+        ],
+        [
+          4635,
+          45461
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            1322643,
+            1421306
+          ],
+          "from_source": [
+            272883,
+            440818,
+            1322643,
+            1421306
+          ]
+        },
+        {
+          "repair": [
+            4635,
+            45461
+          ],
+          "from_source": [
+            4635,
+            45461,
+            272883,
+            440818
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-zlib",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        1135826,
+        1527905
+      ],
+      "independently_verified_masks": [
+        [
+          15689,
+          235672
+        ],
+        [
+          209780,
+          241260
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            15689,
+            235672
+          ],
+          "from_source": [
+            15689,
+            235672,
+            1135826,
+            1527905
+          ]
+        },
+        {
+          "repair": [
+            209780,
+            241260
+          ],
+          "from_source": [
+            209780,
+            241260,
+            1135826,
+            1527905
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-zlib",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        139526,
+        896963
+      ],
+      "independently_verified_masks": [
+        [
+          187134,
+          234900
+        ],
+        [
+          49247,
+          267983
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            187134,
+            234900
+          ],
+          "from_source": [
+            139526,
+            187134,
+            234900,
+            896963
+          ]
+        },
+        {
+          "repair": [
+            49247,
+            267983
+          ],
+          "from_source": [
+            49247,
+            139526,
+            267983,
+            896963
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-zlib",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        186841,
+        939397
+      ],
+      "independently_verified_masks": [
+        [
+          381040,
+          1414473
+        ],
+        [
+          31583,
+          196071
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            381040,
+            1414473
+          ],
+          "from_source": [
+            186841,
+            381040,
+            939397,
+            1414473
+          ]
+        },
+        {
+          "repair": [
+            31583,
+            196071
+          ],
+          "from_source": [
+            31583,
+            186841,
+            196071,
+            939397
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-zlib",
+      "trial": 9,
+      "state": "size-preserving",
+      "damage": [
+        1001567,
+        1231294
+      ],
+      "independently_verified_masks": [
+        [
+          35280,
+          244156
+        ],
+        [
+          27058,
+          276871
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            35280,
+            244156
+          ],
+          "from_source": [
+            35280,
+            244156,
+            1001567,
+            1231294
+          ]
+        },
+        {
+          "repair": [
+            27058,
+            276871
+          ],
+          "from_source": [
+            27058,
+            276871,
+            1001567,
+            1231294
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-zlib",
+      "trial": 11,
+      "state": "size-preserving",
+      "damage": [
+        1141119,
+        1175718
+      ],
+      "independently_verified_masks": [
+        [
+          1010732,
+          1515572
+        ],
+        [
+          1380943,
+          1550685
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            1010732,
+            1515572
+          ],
+          "from_source": [
+            1010732,
+            1141119,
+            1175718,
+            1515572
+          ]
+        },
+        {
+          "repair": [
+            1380943,
+            1550685
+          ],
+          "from_source": [
+            1141119,
+            1175718,
+            1380943,
+            1550685
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-zlib",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        221029,
+        718715
+      ],
+      "independently_verified_masks": [
+        [
+          12146,
+          252323
+        ],
+        [
+          288814,
+          366305
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            12146,
+            252323
+          ],
+          "from_source": [
+            12146,
+            221029,
+            252323,
+            718715
+          ]
+        },
+        {
+          "repair": [
+            288814,
+            366305
+          ],
+          "from_source": [
+            221029,
+            288814,
+            366305,
+            718715
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-zlib",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        35731,
+        910516
+      ],
+      "independently_verified_masks": [
+        [
+          307350,
+          717538
+        ],
+        [
+          743549,
+          997673
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            307350,
+            717538
+          ],
+          "from_source": [
+            35731,
+            307350,
+            717538,
+            910516
+          ]
+        },
+        {
+          "repair": [
+            743549,
+            997673
+          ],
+          "from_source": [
+            35731,
+            743549,
+            910516,
+            997673
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-7zip",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        121128,
+        790496
+      ],
+      "independently_verified_masks": [
+        [
+          157470,
+          217001
+        ],
+        [
+          162943,
+          292680
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            157470,
+            217001
+          ],
+          "from_source": [
+            121128,
+            157470,
+            217001,
+            790496
+          ]
+        },
+        {
+          "repair": [
+            162943,
+            292680
+          ],
+          "from_source": [
+            121128,
+            162943,
+            292680,
+            790496
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-7zip",
+      "trial": 2,
+      "state": "size-preserving",
+      "damage": [
+        153708,
+        714543
+      ],
+      "independently_verified_masks": [
+        [
+          51892,
+          92831
+        ],
+        [
+          69037,
+          283863
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            51892,
+            92831
+          ],
+          "from_source": [
+            51892,
+            92831,
+            153708,
+            714543
+          ]
+        },
+        {
+          "repair": [
+            69037,
+            283863
+          ],
+          "from_source": [
+            69037,
+            153708,
+            283863,
+            714543
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plrabn12.txt-whole-7zip",
+      "trial": 3,
+      "state": "size-preserving",
+      "damage": [
+        1087514,
+        1436121
+      ],
+      "independently_verified_masks": [
+        [
+          785671,
+          1157684
+        ],
+        [
+          21364,
+          216294
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            785671,
+            1157684
+          ],
+          "from_source": [
+            785671,
+            1087514,
+            1157684,
+            1436121
+          ]
+        },
+        {
+          "repair": [
+            21364,
+            216294
+          ],
+          "from_source": [
+            21364,
+            216294,
+            1087514,
+            1436121
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ptt5-whole-zlib",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        11951,
+        382130
+      ],
+      "independently_verified_masks": [
+        [
+          11951,
+          382130
+        ],
+        [
+          106272,
+          183573
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            106272,
+            183573
+          ],
+          "from_source": [
+            11951,
+            106272,
+            183573,
+            382130
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ptt5-whole-zlib",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        127132,
+        248510
+      ],
+      "independently_verified_masks": [
+        [
+          348104,
+          427046
+        ],
+        [
+          127132,
+          248510
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            348104,
+            427046
+          ],
+          "from_source": [
+            127132,
+            248510,
+            348104,
+            427046
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ptt5-whole-zlib",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        34451,
+        358488
+      ],
+      "independently_verified_masks": [
+        [
+          75515,
+          141780
+        ],
+        [
+          34451,
+          358488
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            75515,
+            141780
+          ],
+          "from_source": [
+            34451,
+            75515,
+            141780,
+            358488
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ptt5-whole-7zip",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        340427,
+        349380
+      ],
+      "independently_verified_masks": [
+        [
+          27297,
+          147146
+        ],
+        [
+          41827,
+          46681
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            27297,
+            147146
+          ],
+          "from_source": [
+            27297,
+            147146,
+            340427,
+            349380
+          ]
+        },
+        {
+          "repair": [
+            41827,
+            46681
+          ],
+          "from_source": [
+            41827,
+            46681,
+            340427,
+            349380
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ptt5-whole-7zip",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        221920,
+        300326
+      ],
+      "independently_verified_masks": [
+        [
+          163784,
+          203682
+        ],
+        [
+          221920,
+          300326
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            163784,
+            203682
+          ],
+          "from_source": [
+            163784,
+            203682,
+            221920,
+            300326
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ptt5-whole-7zip",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        241260,
+        400226
+      ],
+      "independently_verified_masks": [
+        [
+          159923,
+          222382
+        ],
+        [
+          134577,
+          240112
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            159923,
+            222382
+          ],
+          "from_source": [
+            159923,
+            222382,
+            241260,
+            400226
+          ]
+        },
+        {
+          "repair": [
+            134577,
+            240112
+          ],
+          "from_source": [
+            134577,
+            240112,
+            241260,
+            400226
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ptt5-whole-7zip",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        178124,
+        401082
+      ],
+      "independently_verified_masks": [
+        [
+          114848,
+          325166
+        ],
+        [
+          165874,
+          268438
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            114848,
+            325166
+          ],
+          "from_source": [
+            114848,
+            178124,
+            325166,
+            401082
+          ]
+        },
+        {
+          "repair": [
+            165874,
+            268438
+          ],
+          "from_source": [
+            165874,
+            178124,
+            268438,
+            401082
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ptt5-whole-7zip",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        67096,
+        240980
+      ],
+      "independently_verified_masks": [
+        [
+          188452,
+          408056
+        ],
+        [
+          142286,
+          235086
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            188452,
+            408056
+          ],
+          "from_source": [
+            67096,
+            188452,
+            240980,
+            408056
+          ]
+        },
+        {
+          "repair": [
+            142286,
+            235086
+          ],
+          "from_source": [
+            67096,
+            142286,
+            235086,
+            240980
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-30k-zlib",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        117837,
+        243653
+      ],
+      "independently_verified_masks": [
+        [
+          143410,
+          181606
+        ],
+        [
+          33332,
+          182886
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            143410,
+            181606
+          ],
+          "from_source": [
+            117837,
+            143410,
+            181606,
+            243653
+          ]
+        },
+        {
+          "repair": [
+            33332,
+            182886
+          ],
+          "from_source": [
+            33332,
+            117837,
+            182886,
+            243653
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-30k-zlib",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        110526,
+        146587
+      ],
+      "independently_verified_masks": [
+        [
+          84301,
+          101655
+        ],
+        [
+          110526,
+          146587
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            84301,
+            101655
+          ],
+          "from_source": [
+            84301,
+            101655,
+            110526,
+            146587
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-30k-zlib",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        55083,
+        162571
+      ],
+      "independently_verified_masks": [
+        [
+          24058,
+          96612
+        ],
+        [
+          55083,
+          162571
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            24058,
+            96612
+          ],
+          "from_source": [
+            24058,
+            55083,
+            96612,
+            162571
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-30k-7zip",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        46770,
+        177646
+      ],
+      "independently_verified_masks": [
+        [
+          64307,
+          87873
+        ],
+        [
+          46770,
+          177646
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            64307,
+            87873
+          ],
+          "from_source": [
+            46770,
+            64307,
+            87873,
+            177646
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-30k-7zip",
+      "trial": 9,
+      "state": "size-preserving",
+      "damage": [
+        116403,
+        153820
+      ],
+      "independently_verified_masks": [
+        [
+          79008,
+          131547
+        ],
+        [
+          116403,
+          153820
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            79008,
+            131547
+          ],
+          "from_source": [
+            79008,
+            116403,
+            131547,
+            153820
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-zlib",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        106715,
+        110150
+      ],
+      "independently_verified_masks": [
+        [
+          106715,
+          110150
+        ],
+        [
+          42757,
+          139759
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            42757,
+            139759
+          ],
+          "from_source": [
+            42757,
+            106715,
+            110150,
+            139759
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-zlib",
+      "trial": 2,
+      "state": "size-preserving",
+      "damage": [
+        154654,
+        341048
+      ],
+      "independently_verified_masks": [
+        [
+          67090,
+          160211
+        ],
+        [
+          154751,
+          271278
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            67090,
+            160211
+          ],
+          "from_source": [
+            67090,
+            154654,
+            160211,
+            341048
+          ]
+        },
+        {
+          "repair": [
+            154751,
+            271278
+          ],
+          "from_source": [
+            154654,
+            154751,
+            271278,
+            341048
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-zlib",
+      "trial": 10,
+      "state": "size-preserving",
+      "damage": [
+        351280,
+        454414
+      ],
+      "independently_verified_masks": [
+        [
+          22249,
+          46421
+        ],
+        [
+          93908,
+          265362
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            22249,
+            46421
+          ],
+          "from_source": [
+            22249,
+            46421,
+            351280,
+            454414
+          ]
+        },
+        {
+          "repair": [
+            93908,
+            265362
+          ],
+          "from_source": [
+            93908,
+            265362,
+            351280,
+            454414
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-zlib",
+      "trial": 11,
+      "state": "size-preserving",
+      "damage": [
+        181051,
+        288511
+      ],
+      "independently_verified_masks": [
+        [
+          106983,
+          181041
+        ],
+        [
+          110100,
+          188995
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            106983,
+            181041
+          ],
+          "from_source": [
+            106983,
+            181041,
+            181051,
+            288511
+          ]
+        },
+        {
+          "repair": [
+            110100,
+            188995
+          ],
+          "from_source": [
+            110100,
+            181051,
+            188995,
+            288511
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-zlib",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        205166,
+        426252
+      ],
+      "independently_verified_masks": [
+        [
+          7466,
+          114814
+        ],
+        [
+          79502,
+          184259
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            7466,
+            114814
+          ],
+          "from_source": [
+            7466,
+            114814,
+            205166,
+            426252
+          ]
+        },
+        {
+          "repair": [
+            79502,
+            184259
+          ],
+          "from_source": [
+            79502,
+            184259,
+            205166,
+            426252
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-zlib",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        202880,
+        254903
+      ],
+      "independently_verified_masks": [
+        [
+          25214,
+          104958
+        ],
+        [
+          77275,
+          126285
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            25214,
+            104958
+          ],
+          "from_source": [
+            25214,
+            104958,
+            202880,
+            254903
+          ]
+        },
+        {
+          "repair": [
+            77275,
+            126285
+          ],
+          "from_source": [
+            77275,
+            126285,
+            202880,
+            254903
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-zlib",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        88589,
+        235632
+      ],
+      "independently_verified_masks": [
+        [
+          46049,
+          125132
+        ],
+        [
+          53283,
+          199961
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            46049,
+            125132
+          ],
+          "from_source": [
+            46049,
+            88589,
+            125132,
+            235632
+          ]
+        },
+        {
+          "repair": [
+            53283,
+            199961
+          ],
+          "from_source": [
+            53283,
+            88589,
+            199961,
+            235632
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-7zip",
+      "trial": 3,
+      "state": "size-preserving",
+      "damage": [
+        162798,
+        447459
+      ],
+      "independently_verified_masks": [
+        [
+          101565,
+          109441
+        ],
+        [
+          102818,
+          182530
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            101565,
+            109441
+          ],
+          "from_source": [
+            101565,
+            109441,
+            162798,
+            447459
+          ]
+        },
+        {
+          "repair": [
+            102818,
+            182530
+          ],
+          "from_source": [
+            102818,
+            162798,
+            182530,
+            447459
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-7zip",
+      "trial": 4,
+      "state": "size-preserving",
+      "damage": [
+        103823,
+        175965
+      ],
+      "independently_verified_masks": [
+        [
+          103823,
+          175965
+        ],
+        [
+          183652,
+          245397
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            183652,
+            245397
+          ],
+          "from_source": [
+            103823,
+            175965,
+            183652,
+            245397
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-7zip",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        111367,
+        443414
+      ],
+      "independently_verified_masks": [
+        [
+          144895,
+          167025
+        ],
+        [
+          32228,
+          187275
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            144895,
+            167025
+          ],
+          "from_source": [
+            111367,
+            144895,
+            167025,
+            443414
+          ]
+        },
+        {
+          "repair": [
+            32228,
+            187275
+          ],
+          "from_source": [
+            32228,
+            111367,
+            187275,
+            443414
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-60k-7zip",
+      "trial": 16,
+      "state": "size-preserving",
+      "damage": [
+        33766,
+        102454
+      ],
+      "independently_verified_masks": [
+        [
+          33766,
+          102454
+        ],
+        [
+          198193,
+          329111
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            198193,
+            329111
+          ],
+          "from_source": [
+            33766,
+            102454,
+            198193,
+            329111
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-120k-zlib",
+      "trial": 4,
+      "state": "size-preserving",
+      "damage": [
+        617699,
+        823876
+      ],
+      "independently_verified_masks": [
+        [
+          85934,
+          87419
+        ],
+        [
+          40495,
+          105680
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            85934,
+            87419
+          ],
+          "from_source": [
+            85934,
+            87419,
+            617699,
+            823876
+          ]
+        },
+        {
+          "repair": [
+            40495,
+            105680
+          ],
+          "from_source": [
+            40495,
+            105680,
+            617699,
+            823876
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-120k-zlib",
+      "trial": 11,
+      "state": "size-preserving",
+      "damage": [
+        669628,
+        815799
+      ],
+      "independently_verified_masks": [
+        [
+          61448,
+          131149
+        ],
+        [
+          91202,
+          135933
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            61448,
+            131149
+          ],
+          "from_source": [
+            61448,
+            131149,
+            669628,
+            815799
+          ]
+        },
+        {
+          "repair": [
+            91202,
+            135933
+          ],
+          "from_source": [
+            91202,
+            135933,
+            669628,
+            815799
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-120k-zlib",
+      "trial": 16,
+      "state": "size-preserving",
+      "damage": [
+        214886,
+        449145
+      ],
+      "independently_verified_masks": [
+        [
+          93808,
+          120340
+        ],
+        [
+          170791,
+          198123
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            93808,
+            120340
+          ],
+          "from_source": [
+            93808,
+            120340,
+            214886,
+            449145
+          ]
+        },
+        {
+          "repair": [
+            170791,
+            198123
+          ],
+          "from_source": [
+            170791,
+            198123,
+            214886,
+            449145
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-120k-7zip",
+      "trial": 4,
+      "state": "size-preserving",
+      "damage": [
+        450139,
+        523464
+      ],
+      "independently_verified_masks": [
+        [
+          71351,
+          94021
+        ],
+        [
+          57092,
+          136447
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            71351,
+            94021
+          ],
+          "from_source": [
+            71351,
+            94021,
+            450139,
+            523464
+          ]
+        },
+        {
+          "repair": [
+            57092,
+            136447
+          ],
+          "from_source": [
+            57092,
+            136447,
+            450139,
+            523464
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-120k-7zip",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        463381,
+        763784
+      ],
+      "independently_verified_masks": [
+        [
+          11422,
+          116012
+        ],
+        [
+          86597,
+          127667
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            11422,
+            116012
+          ],
+          "from_source": [
+            11422,
+            116012,
+            463381,
+            763784
+          ]
+        },
+        {
+          "repair": [
+            86597,
+            127667
+          ],
+          "from_source": [
+            86597,
+            127667,
+            463381,
+            763784
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-120k-7zip",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        125426,
+        150981
+      ],
+      "independently_verified_masks": [
+        [
+          125426,
+          150981
+        ],
+        [
+          49443,
+          176574
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            49443,
+            176574
+          ],
+          "from_source": [
+            49443,
+            125426,
+            150981,
+            176574
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-120k-7zip",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        238212,
+        617476
+      ],
+      "independently_verified_masks": [
+        [
+          144423,
+          415866
+        ],
+        [
+          62909,
+          117142
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            144423,
+            415866
+          ],
+          "from_source": [
+            144423,
+            238212,
+            415866,
+            617476
+          ]
+        },
+        {
+          "repair": [
+            62909,
+            117142
+          ],
+          "from_source": [
+            62909,
+            117142,
+            238212,
+            617476
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-250k-zlib",
+      "trial": 2,
+      "state": "size-preserving",
+      "damage": [
+        1570348,
+        2027314
+      ],
+      "independently_verified_masks": [
+        [
+          267113,
+          1132922
+        ],
+        [
+          75083,
+          256425
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            267113,
+            1132922
+          ],
+          "from_source": [
+            267113,
+            1132922,
+            1570348,
+            2027314
+          ]
+        },
+        {
+          "repair": [
+            75083,
+            256425
+          ],
+          "from_source": [
+            75083,
+            256425,
+            1570348,
+            2027314
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-250k-zlib",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        863510,
+        2027788
+      ],
+      "independently_verified_masks": [
+        [
+          696712,
+          1534308
+        ],
+        [
+          1191941,
+          1681608
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            696712,
+            1534308
+          ],
+          "from_source": [
+            696712,
+            863510,
+            1534308,
+            2027788
+          ]
+        },
+        {
+          "repair": [
+            1191941,
+            1681608
+          ],
+          "from_source": [
+            863510,
+            1191941,
+            1681608,
+            2027788
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-250k-zlib",
+      "trial": 11,
+      "state": "size-preserving",
+      "damage": [
+        122174,
+        1722259
+      ],
+      "independently_verified_masks": [
+        [
+          135178,
+          897592
+        ],
+        [
+          7093,
+          36229
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            135178,
+            897592
+          ],
+          "from_source": [
+            122174,
+            135178,
+            897592,
+            1722259
+          ]
+        },
+        {
+          "repair": [
+            7093,
+            36229
+          ],
+          "from_source": [
+            7093,
+            36229,
+            122174,
+            1722259
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-250k-zlib",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        506295,
+        1337954
+      ],
+      "independently_verified_masks": [
+        [
+          131933,
+          557445
+        ],
+        [
+          51379,
+          1058582
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            131933,
+            557445
+          ],
+          "from_source": [
+            131933,
+            506295,
+            557445,
+            1337954
+          ]
+        },
+        {
+          "repair": [
+            51379,
+            1058582
+          ],
+          "from_source": [
+            51379,
+            506295,
+            1058582,
+            1337954
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-250k-zlib",
+      "trial": 16,
+      "state": "size-preserving",
+      "damage": [
+        300998,
+        1919387
+      ],
+      "independently_verified_masks": [
+        [
+          43239,
+          548051
+        ],
+        [
+          104589,
+          156599
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            43239,
+            548051
+          ],
+          "from_source": [
+            43239,
+            300998,
+            548051,
+            1919387
+          ]
+        },
+        {
+          "repair": [
+            104589,
+            156599
+          ],
+          "from_source": [
+            104589,
+            156599,
+            300998,
+            1919387
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-250k-7zip",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        356509,
+        1235301
+      ],
+      "independently_verified_masks": [
+        [
+          1082816,
+          1278319
+        ],
+        [
+          106368,
+          195063
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            1082816,
+            1278319
+          ],
+          "from_source": [
+            356509,
+            1082816,
+            1235301,
+            1278319
+          ]
+        },
+        {
+          "repair": [
+            106368,
+            195063
+          ],
+          "from_source": [
+            106368,
+            195063,
+            356509,
+            1235301
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-250k-7zip",
+      "trial": 3,
+      "state": "size-preserving",
+      "damage": [
+        621481,
+        1237335
+      ],
+      "independently_verified_masks": [
+        [
+          34833,
+          126298
+        ],
+        [
+          204534,
+          247295
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            34833,
+            126298
+          ],
+          "from_source": [
+            34833,
+            126298,
+            621481,
+            1237335
+          ]
+        },
+        {
+          "repair": [
+            204534,
+            247295
+          ],
+          "from_source": [
+            204534,
+            247295,
+            621481,
+            1237335
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-250k-7zip",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        189667,
+        710691
+      ],
+      "independently_verified_masks": [
+        [
+          104859,
+          602504
+        ],
+        [
+          23445,
+          90497
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            104859,
+            602504
+          ],
+          "from_source": [
+            104859,
+            189667,
+            602504,
+            710691
+          ]
+        },
+        {
+          "repair": [
+            23445,
+            90497
+          ],
+          "from_source": [
+            23445,
+            90497,
+            189667,
+            710691
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-250k-7zip",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        43790,
+        1748177
+      ],
+      "independently_verified_masks": [
+        [
+          73152,
+          351019
+        ],
+        [
+          333583,
+          385282
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            73152,
+            351019
+          ],
+          "from_source": [
+            43790,
+            73152,
+            351019,
+            1748177
+          ]
+        },
+        {
+          "repair": [
+            333583,
+            385282
+          ],
+          "from_source": [
+            43790,
+            333583,
+            385282,
+            1748177
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-250k-7zip",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        919267,
+        1044369
+      ],
+      "independently_verified_masks": [
+        [
+          92811,
+          178339
+        ],
+        [
+          70022,
+          184206
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            92811,
+            178339
+          ],
+          "from_source": [
+            92811,
+            178339,
+            919267,
+            1044369
+          ]
+        },
+        {
+          "repair": [
+            70022,
+            184206
+          ],
+          "from_source": [
+            70022,
+            184206,
+            919267,
+            1044369
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-zlib",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        597763,
+        801259
+      ],
+      "independently_verified_masks": [
+        [
+          1925256,
+          2584700
+        ],
+        [
+          2309048,
+          3046378
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            1925256,
+            2584700
+          ],
+          "from_source": [
+            597763,
+            801259,
+            1925256,
+            2584700
+          ]
+        },
+        {
+          "repair": [
+            2309048,
+            3046378
+          ],
+          "from_source": [
+            597763,
+            801259,
+            2309048,
+            3046378
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-zlib",
+      "trial": 2,
+      "state": "size-preserving",
+      "damage": [
+        2146490,
+        3140923
+      ],
+      "independently_verified_masks": [
+        [
+          74407,
+          2059068
+        ],
+        [
+          426556,
+          3208005
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            74407,
+            2059068
+          ],
+          "from_source": [
+            74407,
+            2059068,
+            2146490,
+            3140923
+          ]
+        },
+        {
+          "repair": [
+            426556,
+            3208005
+          ],
+          "from_source": [
+            426556,
+            2146490,
+            3140923,
+            3208005
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-zlib",
+      "trial": 3,
+      "state": "size-preserving",
+      "damage": [
+        1836588,
+        1850736
+      ],
+      "independently_verified_masks": [
+        [
+          360205,
+          1558998
+        ],
+        [
+          197329,
+          1840341
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            360205,
+            1558998
+          ],
+          "from_source": [
+            360205,
+            1558998,
+            1836588,
+            1850736
+          ]
+        },
+        {
+          "repair": [
+            197329,
+            1840341
+          ],
+          "from_source": [
+            197329,
+            1836588,
+            1840341,
+            1850736
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-zlib",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        109588,
+        1151381
+      ],
+      "independently_verified_masks": [
+        [
+          2999317,
+          3097383
+        ],
+        [
+          103381,
+          3277959
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            2999317,
+            3097383
+          ],
+          "from_source": [
+            109588,
+            1151381,
+            2999317,
+            3097383
+          ]
+        },
+        {
+          "repair": [
+            103381,
+            3277959
+          ],
+          "from_source": [
+            103381,
+            109588,
+            1151381,
+            3277959
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-zlib",
+      "trial": 10,
+      "state": "size-preserving",
+      "damage": [
+        46645,
+        1119131
+      ],
+      "independently_verified_masks": [
+        [
+          299776,
+          1913552
+        ],
+        [
+          2072223,
+          2878197
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            299776,
+            1913552
+          ],
+          "from_source": [
+            46645,
+            299776,
+            1119131,
+            1913552
+          ]
+        },
+        {
+          "repair": [
+            2072223,
+            2878197
+          ],
+          "from_source": [
+            46645,
+            1119131,
+            2072223,
+            2878197
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-zlib",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        3033088,
+        3125176
+      ],
+      "independently_verified_masks": [
+        [
+          2426022,
+          2485051
+        ],
+        [
+          1960451,
+          3224955
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            2426022,
+            2485051
+          ],
+          "from_source": [
+            2426022,
+            2485051,
+            3033088,
+            3125176
+          ]
+        },
+        {
+          "repair": [
+            1960451,
+            3224955
+          ],
+          "from_source": [
+            1960451,
+            3033088,
+            3125176,
+            3224955
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-zlib",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        2353617,
+        2386121
+      ],
+      "independently_verified_masks": [
+        [
+          902354,
+          2531872
+        ],
+        [
+          728441,
+          2860043
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            902354,
+            2531872
+          ],
+          "from_source": [
+            902354,
+            2353617,
+            2386121,
+            2531872
+          ]
+        },
+        {
+          "repair": [
+            728441,
+            2860043
+          ],
+          "from_source": [
+            728441,
+            2353617,
+            2386121,
+            2860043
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-7zip",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        272840,
+        3643909
+      ],
+      "independently_verified_masks": [
+        [
+          107462,
+          2554881
+        ],
+        [
+          113355,
+          186709
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            107462,
+            2554881
+          ],
+          "from_source": [
+            107462,
+            272840,
+            2554881,
+            3643909
+          ]
+        },
+        {
+          "repair": [
+            113355,
+            186709
+          ],
+          "from_source": [
+            113355,
+            186709,
+            272840,
+            3643909
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-7zip",
+      "trial": 2,
+      "state": "size-preserving",
+      "damage": [
+        2869296,
+        3309129
+      ],
+      "independently_verified_masks": [
+        [
+          951475,
+          2603321
+        ],
+        [
+          3093213,
+          3147717
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            951475,
+            2603321
+          ],
+          "from_source": [
+            951475,
+            2603321,
+            2869296,
+            3309129
+          ]
+        },
+        {
+          "repair": [
+            3093213,
+            3147717
+          ],
+          "from_source": [
+            2869296,
+            3093213,
+            3147717,
+            3309129
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-7zip",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        845429,
+        2727296
+      ],
+      "independently_verified_masks": [
+        [
+          1910241,
+          2380094
+        ],
+        [
+          1290928,
+          2618671
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            1910241,
+            2380094
+          ],
+          "from_source": [
+            845429,
+            1910241,
+            2380094,
+            2727296
+          ]
+        },
+        {
+          "repair": [
+            1290928,
+            2618671
+          ],
+          "from_source": [
+            845429,
+            1290928,
+            2618671,
+            2727296
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-7zip",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        65619,
+        1957420
+      ],
+      "independently_verified_masks": [
+        [
+          104574,
+          123520
+        ],
+        [
+          185173,
+          212952
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            104574,
+            123520
+          ],
+          "from_source": [
+            65619,
+            104574,
+            123520,
+            1957420
+          ]
+        },
+        {
+          "repair": [
+            185173,
+            212952
+          ],
+          "from_source": [
+            65619,
+            185173,
+            212952,
+            1957420
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-7zip",
+      "trial": 10,
+      "state": "size-preserving",
+      "damage": [
+        554563,
+        2538893
+      ],
+      "independently_verified_masks": [
+        [
+          409848,
+          1310977
+        ],
+        [
+          9062,
+          1528829
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            409848,
+            1310977
+          ],
+          "from_source": [
+            409848,
+            554563,
+            1310977,
+            2538893
+          ]
+        },
+        {
+          "repair": [
+            9062,
+            1528829
+          ],
+          "from_source": [
+            9062,
+            554563,
+            1528829,
+            2538893
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-7zip",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        1044124,
+        2007035
+      ],
+      "independently_verified_masks": [
+        [
+          158436,
+          588021
+        ],
+        [
+          2315421,
+          3101852
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            158436,
+            588021
+          ],
+          "from_source": [
+            158436,
+            588021,
+            1044124,
+            2007035
+          ]
+        },
+        {
+          "repair": [
+            2315421,
+            3101852
+          ],
+          "from_source": [
+            1044124,
+            2007035,
+            2315421,
+            3101852
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dickens-500k-7zip",
+      "trial": 15,
+      "state": "size-preserving",
+      "damage": [
+        2716985,
+        3258989
+      ],
+      "independently_verified_masks": [
+        [
+          337381,
+          2688289
+        ],
+        [
+          1062333,
+          2795259
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            337381,
+            2688289
+          ],
+          "from_source": [
+            337381,
+            2688289,
+            2716985,
+            3258989
+          ]
+        },
+        {
+          "repair": [
+            1062333,
+            2795259
+          ],
+          "from_source": [
+            1062333,
+            2716985,
+            2795259,
+            3258989
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-zlib",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        73342,
+        172265
+      ],
+      "independently_verified_masks": [
+        [
+          134695,
+          150233
+        ],
+        [
+          179481,
+          226082
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            134695,
+            150233
+          ],
+          "from_source": [
+            73342,
+            134695,
+            150233,
+            172265
+          ]
+        },
+        {
+          "repair": [
+            179481,
+            226082
+          ],
+          "from_source": [
+            73342,
+            172265,
+            179481,
+            226082
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-zlib",
+      "trial": 3,
+      "state": "size-preserving",
+      "damage": [
+        51777,
+        186129
+      ],
+      "independently_verified_masks": [
+        [
+          51777,
+          186129
+        ],
+        [
+          13751,
+          159206
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            13751,
+            159206
+          ],
+          "from_source": [
+            13751,
+            51777,
+            159206,
+            186129
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-zlib",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        72454,
+        83449
+      ],
+      "independently_verified_masks": [
+        [
+          72454,
+          83449
+        ],
+        [
+          20287,
+          177721
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            20287,
+            177721
+          ],
+          "from_source": [
+            20287,
+            72454,
+            83449,
+            177721
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-zlib",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        1903,
+        23594
+      ],
+      "independently_verified_masks": [
+        [
+          1903,
+          23594
+        ],
+        [
+          18954,
+          222626
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            18954,
+            222626
+          ],
+          "from_source": [
+            1903,
+            18954,
+            23594,
+            222626
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-zlib",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        16698,
+        159309
+      ],
+      "independently_verified_masks": [
+        [
+          16698,
+          159309
+        ],
+        [
+          17602,
+          227999
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            17602,
+            227999
+          ],
+          "from_source": [
+            16698,
+            17602,
+            159309,
+            227999
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-zlib",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        72138,
+        237763
+      ],
+      "independently_verified_masks": [
+        [
+          28747,
+          96458
+        ],
+        [
+          72138,
+          237763
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            28747,
+            96458
+          ],
+          "from_source": [
+            28747,
+            72138,
+            96458,
+            237763
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-zlib",
+      "trial": 16,
+      "state": "size-preserving",
+      "damage": [
+        98240,
+        222041
+      ],
+      "independently_verified_masks": [
+        [
+          153603,
+          164983
+        ],
+        [
+          98712,
+          240376
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            153603,
+            164983
+          ],
+          "from_source": [
+            98240,
+            153603,
+            164983,
+            222041
+          ]
+        },
+        {
+          "repair": [
+            98712,
+            240376
+          ],
+          "from_source": [
+            98240,
+            98712,
+            222041,
+            240376
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-7zip",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        68681,
+        217395
+      ],
+      "independently_verified_masks": [
+        [
+          169150,
+          194195
+        ],
+        [
+          68681,
+          217395
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            169150,
+            194195
+          ],
+          "from_source": [
+            68681,
+            169150,
+            194195,
+            217395
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-7zip",
+      "trial": 2,
+      "state": "size-preserving",
+      "damage": [
+        36552,
+        96193
+      ],
+      "independently_verified_masks": [
+        [
+          6183,
+          95957
+        ],
+        [
+          36552,
+          96193
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            6183,
+            95957
+          ],
+          "from_source": [
+            6183,
+            36552,
+            95957,
+            96193
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-7zip",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        84822,
+        155067
+      ],
+      "independently_verified_masks": [
+        [
+          51372,
+          168996
+        ],
+        [
+          73967,
+          174763
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            51372,
+            168996
+          ],
+          "from_source": [
+            51372,
+            84822,
+            155067,
+            168996
+          ]
+        },
+        {
+          "repair": [
+            73967,
+            174763
+          ],
+          "from_source": [
+            73967,
+            84822,
+            155067,
+            174763
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-7zip",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        156881,
+        229191
+      ],
+      "independently_verified_masks": [
+        [
+          156881,
+          229191
+        ],
+        [
+          19875,
+          201441
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            19875,
+            201441
+          ],
+          "from_source": [
+            19875,
+            156881,
+            201441,
+            229191
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-7zip",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        43197,
+        237873
+      ],
+      "independently_verified_masks": [
+        [
+          78621,
+          167578
+        ],
+        [
+          95667,
+          102282
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            78621,
+            167578
+          ],
+          "from_source": [
+            43197,
+            78621,
+            167578,
+            237873
+          ]
+        },
+        {
+          "repair": [
+            95667,
+            102282
+          ],
+          "from_source": [
+            43197,
+            95667,
+            102282,
+            237873
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-7zip",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        205453,
+        234251
+      ],
+      "independently_verified_masks": [
+        [
+          17640,
+          37260
+        ],
+        [
+          25486,
+          139435
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            17640,
+            37260
+          ],
+          "from_source": [
+            17640,
+            37260,
+            205453,
+            234251
+          ]
+        },
+        {
+          "repair": [
+            25486,
+            139435
+          ],
+          "from_source": [
+            25486,
+            139435,
+            205453,
+            234251
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-7zip",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        34017,
+        168954
+      ],
+      "independently_verified_masks": [
+        [
+          34017,
+          168954
+        ],
+        [
+          61407,
+          182060
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            61407,
+            182060
+          ],
+          "from_source": [
+            34017,
+            61407,
+            168954,
+            182060
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-30k-7zip",
+      "trial": 16,
+      "state": "size-preserving",
+      "damage": [
+        141272,
+        216990
+      ],
+      "independently_verified_masks": [
+        [
+          1334,
+          53747
+        ],
+        [
+          7821,
+          182504
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            1334,
+            53747
+          ],
+          "from_source": [
+            1334,
+            53747,
+            141272,
+            216990
+          ]
+        },
+        {
+          "repair": [
+            7821,
+            182504
+          ],
+          "from_source": [
+            7821,
+            141272,
+            182504,
+            216990
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-zlib",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        232831,
+        468867
+      ],
+      "independently_verified_masks": [
+        [
+          67108,
+          104683
+        ],
+        [
+          126988,
+          404597
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            67108,
+            104683
+          ],
+          "from_source": [
+            67108,
+            104683,
+            232831,
+            468867
+          ]
+        },
+        {
+          "repair": [
+            126988,
+            404597
+          ],
+          "from_source": [
+            126988,
+            232831,
+            404597,
+            468867
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-zlib",
+      "trial": 3,
+      "state": "size-preserving",
+      "damage": [
+        457006,
+        475053
+      ],
+      "independently_verified_masks": [
+        [
+          2086,
+          122614
+        ],
+        [
+          202006,
+          211195
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            2086,
+            122614
+          ],
+          "from_source": [
+            2086,
+            122614,
+            457006,
+            475053
+          ]
+        },
+        {
+          "repair": [
+            202006,
+            211195
+          ],
+          "from_source": [
+            202006,
+            211195,
+            457006,
+            475053
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-zlib",
+      "trial": 4,
+      "state": "size-preserving",
+      "damage": [
+        353325,
+        387318
+      ],
+      "independently_verified_masks": [
+        [
+          54344,
+          96723
+        ],
+        [
+          19462,
+          131150
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            54344,
+            96723
+          ],
+          "from_source": [
+            54344,
+            96723,
+            353325,
+            387318
+          ]
+        },
+        {
+          "repair": [
+            19462,
+            131150
+          ],
+          "from_source": [
+            19462,
+            131150,
+            353325,
+            387318
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-zlib",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        410651,
+        467332
+      ],
+      "independently_verified_masks": [
+        [
+          19736,
+          113912
+        ],
+        [
+          157533,
+          224472
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            19736,
+            113912
+          ],
+          "from_source": [
+            19736,
+            113912,
+            410651,
+            467332
+          ]
+        },
+        {
+          "repair": [
+            157533,
+            224472
+          ],
+          "from_source": [
+            157533,
+            224472,
+            410651,
+            467332
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-zlib",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        211409,
+        347212
+      ],
+      "independently_verified_masks": [
+        [
+          6269,
+          80206
+        ],
+        [
+          23159,
+          109701
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            6269,
+            80206
+          ],
+          "from_source": [
+            6269,
+            80206,
+            211409,
+            347212
+          ]
+        },
+        {
+          "repair": [
+            23159,
+            109701
+          ],
+          "from_source": [
+            23159,
+            109701,
+            211409,
+            347212
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-zlib",
+      "trial": 9,
+      "state": "size-preserving",
+      "damage": [
+        372686,
+        379785
+      ],
+      "independently_verified_masks": [
+        [
+          24470,
+          25312
+        ],
+        [
+          163819,
+          272609
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            24470,
+            25312
+          ],
+          "from_source": [
+            24470,
+            25312,
+            372686,
+            379785
+          ]
+        },
+        {
+          "repair": [
+            163819,
+            272609
+          ],
+          "from_source": [
+            163819,
+            272609,
+            372686,
+            379785
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-zlib",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        112141,
+        461635
+      ],
+      "independently_verified_masks": [
+        [
+          28050,
+          213329
+        ],
+        [
+          189590,
+          225932
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            28050,
+            213329
+          ],
+          "from_source": [
+            28050,
+            112141,
+            213329,
+            461635
+          ]
+        },
+        {
+          "repair": [
+            189590,
+            225932
+          ],
+          "from_source": [
+            112141,
+            189590,
+            225932,
+            461635
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-zlib",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        298693,
+        357181
+      ],
+      "independently_verified_masks": [
+        [
+          265127,
+          327671
+        ],
+        [
+          356397,
+          373342
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            265127,
+            327671
+          ],
+          "from_source": [
+            265127,
+            298693,
+            327671,
+            357181
+          ]
+        },
+        {
+          "repair": [
+            356397,
+            373342
+          ],
+          "from_source": [
+            298693,
+            356397,
+            357181,
+            373342
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-zlib",
+      "trial": 15,
+      "state": "size-preserving",
+      "damage": [
+        53017,
+        132664
+      ],
+      "independently_verified_masks": [
+        [
+          8977,
+          147977
+        ],
+        [
+          163430,
+          210102
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            8977,
+            147977
+          ],
+          "from_source": [
+            8977,
+            53017,
+            132664,
+            147977
+          ]
+        },
+        {
+          "repair": [
+            163430,
+            210102
+          ],
+          "from_source": [
+            53017,
+            132664,
+            163430,
+            210102
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-7zip",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        53964,
+        263860
+      ],
+      "independently_verified_masks": [
+        [
+          53964,
+          263860
+        ],
+        [
+          87412,
+          329711
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            87412,
+            329711
+          ],
+          "from_source": [
+            53964,
+            87412,
+            263860,
+            329711
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-7zip",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        10003,
+        432327
+      ],
+      "independently_verified_masks": [
+        [
+          14956,
+          218623
+        ],
+        [
+          134306,
+          265302
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            14956,
+            218623
+          ],
+          "from_source": [
+            10003,
+            14956,
+            218623,
+            432327
+          ]
+        },
+        {
+          "repair": [
+            134306,
+            265302
+          ],
+          "from_source": [
+            10003,
+            134306,
+            265302,
+            432327
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-7zip",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        8217,
+        266789
+      ],
+      "independently_verified_masks": [
+        [
+          190453,
+          235036
+        ],
+        [
+          14395,
+          354204
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            190453,
+            235036
+          ],
+          "from_source": [
+            8217,
+            190453,
+            235036,
+            266789
+          ]
+        },
+        {
+          "repair": [
+            14395,
+            354204
+          ],
+          "from_source": [
+            8217,
+            14395,
+            266789,
+            354204
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-7zip",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        11576,
+        257775
+      ],
+      "independently_verified_masks": [
+        [
+          11576,
+          257775
+        ],
+        [
+          86636,
+          274758
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            86636,
+            274758
+          ],
+          "from_source": [
+            11576,
+            86636,
+            257775,
+            274758
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-7zip",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        292031,
+        382370
+      ],
+      "independently_verified_masks": [
+        [
+          55118,
+          85255
+        ],
+        [
+          39392,
+          198846
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            55118,
+            85255
+          ],
+          "from_source": [
+            55118,
+            85255,
+            292031,
+            382370
+          ]
+        },
+        {
+          "repair": [
+            39392,
+            198846
+          ],
+          "from_source": [
+            39392,
+            198846,
+            292031,
+            382370
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-7zip",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        8269,
+        467833
+      ],
+      "independently_verified_masks": [
+        [
+          48927,
+          53735
+        ],
+        [
+          3817,
+          76776
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            48927,
+            53735
+          ],
+          "from_source": [
+            8269,
+            48927,
+            53735,
+            467833
+          ]
+        },
+        {
+          "repair": [
+            3817,
+            76776
+          ],
+          "from_source": [
+            3817,
+            8269,
+            76776,
+            467833
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-7zip",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        387228,
+        388608
+      ],
+      "independently_verified_masks": [
+        [
+          36175,
+          310911
+        ],
+        [
+          241965,
+          408587
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            36175,
+            310911
+          ],
+          "from_source": [
+            36175,
+            310911,
+            387228,
+            388608
+          ]
+        },
+        {
+          "repair": [
+            241965,
+            408587
+          ],
+          "from_source": [
+            241965,
+            387228,
+            388608,
+            408587
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-7zip",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        55788,
+        410182
+      ],
+      "independently_verified_masks": [
+        [
+          57286,
+          91883
+        ],
+        [
+          225267,
+          264706
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            57286,
+            91883
+          ],
+          "from_source": [
+            55788,
+            57286,
+            91883,
+            410182
+          ]
+        },
+        {
+          "repair": [
+            225267,
+            264706
+          ],
+          "from_source": [
+            55788,
+            225267,
+            264706,
+            410182
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-60k-7zip",
+      "trial": 16,
+      "state": "size-preserving",
+      "damage": [
+        120720,
+        375447
+      ],
+      "independently_verified_masks": [
+        [
+          23668,
+          141937
+        ],
+        [
+          80414,
+          285312
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            23668,
+            141937
+          ],
+          "from_source": [
+            23668,
+            120720,
+            141937,
+            375447
+          ]
+        },
+        {
+          "repair": [
+            80414,
+            285312
+          ],
+          "from_source": [
+            80414,
+            120720,
+            285312,
+            375447
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-zlib",
+      "trial": 4,
+      "state": "size-preserving",
+      "damage": [
+        309918,
+        857932
+      ],
+      "independently_verified_masks": [
+        [
+          100281,
+          163246
+        ],
+        [
+          105088,
+          184292
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            100281,
+            163246
+          ],
+          "from_source": [
+            100281,
+            163246,
+            309918,
+            857932
+          ]
+        },
+        {
+          "repair": [
+            105088,
+            184292
+          ],
+          "from_source": [
+            105088,
+            184292,
+            309918,
+            857932
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-zlib",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        108965,
+        246632
+      ],
+      "independently_verified_masks": [
+        [
+          9938,
+          355967
+        ],
+        [
+          112161,
+          399604
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            9938,
+            355967
+          ],
+          "from_source": [
+            9938,
+            108965,
+            246632,
+            355967
+          ]
+        },
+        {
+          "repair": [
+            112161,
+            399604
+          ],
+          "from_source": [
+            108965,
+            112161,
+            246632,
+            399604
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-zlib",
+      "trial": 10,
+      "state": "size-preserving",
+      "damage": [
+        895394,
+        970413
+      ],
+      "independently_verified_masks": [
+        [
+          80614,
+          322819
+        ],
+        [
+          231192,
+          427371
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            80614,
+            322819
+          ],
+          "from_source": [
+            80614,
+            322819,
+            895394,
+            970413
+          ]
+        },
+        {
+          "repair": [
+            231192,
+            427371
+          ],
+          "from_source": [
+            231192,
+            427371,
+            895394,
+            970413
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-zlib",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        263104,
+        310706
+      ],
+      "independently_verified_masks": [
+        [
+          3234,
+          201649
+        ],
+        [
+          76440,
+          262384
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            3234,
+            201649
+          ],
+          "from_source": [
+            3234,
+            201649,
+            263104,
+            310706
+          ]
+        },
+        {
+          "repair": [
+            76440,
+            262384
+          ],
+          "from_source": [
+            76440,
+            262384,
+            263104,
+            310706
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-7zip",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        744641,
+        780575
+      ],
+      "independently_verified_masks": [
+        [
+          29736,
+          49885
+        ],
+        [
+          120816,
+          134772
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            29736,
+            49885
+          ],
+          "from_source": [
+            29736,
+            49885,
+            744641,
+            780575
+          ]
+        },
+        {
+          "repair": [
+            120816,
+            134772
+          ],
+          "from_source": [
+            120816,
+            134772,
+            744641,
+            780575
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-7zip",
+      "trial": 4,
+      "state": "size-preserving",
+      "damage": [
+        377986,
+        386982
+      ],
+      "independently_verified_masks": [
+        [
+          233798,
+          358052
+        ],
+        [
+          377986,
+          386982
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            233798,
+            358052
+          ],
+          "from_source": [
+            233798,
+            358052,
+            377986,
+            386982
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-7zip",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        603932,
+        789264
+      ],
+      "independently_verified_masks": [
+        [
+          91549,
+          120849
+        ],
+        [
+          56215,
+          162877
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            91549,
+            120849
+          ],
+          "from_source": [
+            91549,
+            120849,
+            603932,
+            789264
+          ]
+        },
+        {
+          "repair": [
+            56215,
+            162877
+          ],
+          "from_source": [
+            56215,
+            162877,
+            603932,
+            789264
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-7zip",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        47273,
+        735052
+      ],
+      "independently_verified_masks": [
+        [
+          12078,
+          39514
+        ],
+        [
+          39901,
+          134955
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            12078,
+            39514
+          ],
+          "from_source": [
+            12078,
+            39514,
+            47273,
+            735052
+          ]
+        },
+        {
+          "repair": [
+            39901,
+            134955
+          ],
+          "from_source": [
+            39901,
+            47273,
+            134955,
+            735052
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-7zip",
+      "trial": 10,
+      "state": "size-preserving",
+      "damage": [
+        63366,
+        719520
+      ],
+      "independently_verified_masks": [
+        [
+          129681,
+          233629
+        ],
+        [
+          4207,
+          464624
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            129681,
+            233629
+          ],
+          "from_source": [
+            63366,
+            129681,
+            233629,
+            719520
+          ]
+        },
+        {
+          "repair": [
+            4207,
+            464624
+          ],
+          "from_source": [
+            4207,
+            63366,
+            464624,
+            719520
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-7zip",
+      "trial": 11,
+      "state": "size-preserving",
+      "damage": [
+        507974,
+        840080
+      ],
+      "independently_verified_masks": [
+        [
+          232485,
+          233694
+        ],
+        [
+          34240,
+          352079
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            232485,
+            233694
+          ],
+          "from_source": [
+            232485,
+            233694,
+            507974,
+            840080
+          ]
+        },
+        {
+          "repair": [
+            34240,
+            352079
+          ],
+          "from_source": [
+            34240,
+            352079,
+            507974,
+            840080
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-7zip",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        90786,
+        614290
+      ],
+      "independently_verified_masks": [
+        [
+          80471,
+          165525
+        ],
+        [
+          178893,
+          227791
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            80471,
+            165525
+          ],
+          "from_source": [
+            80471,
+            90786,
+            165525,
+            614290
+          ]
+        },
+        {
+          "repair": [
+            178893,
+            227791
+          ],
+          "from_source": [
+            90786,
+            178893,
+            227791,
+            614290
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-120k-7zip",
+      "trial": 15,
+      "state": "size-preserving",
+      "damage": [
+        424860,
+        902029
+      ],
+      "independently_verified_masks": [
+        [
+          15230,
+          43086
+        ],
+        [
+          107428,
+          240621
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            15230,
+            43086
+          ],
+          "from_source": [
+            15230,
+            43086,
+            424860,
+            902029
+          ]
+        },
+        {
+          "repair": [
+            107428,
+            240621
+          ],
+          "from_source": [
+            107428,
+            240621,
+            424860,
+            902029
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-zlib",
+      "trial": 3,
+      "state": "size-preserving",
+      "damage": [
+        33124,
+        857196
+      ],
+      "independently_verified_masks": [
+        [
+          93524,
+          245677
+        ],
+        [
+          75176,
+          340253
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            93524,
+            245677
+          ],
+          "from_source": [
+            33124,
+            93524,
+            245677,
+            857196
+          ]
+        },
+        {
+          "repair": [
+            75176,
+            340253
+          ],
+          "from_source": [
+            33124,
+            75176,
+            340253,
+            857196
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-zlib",
+      "trial": 4,
+      "state": "size-preserving",
+      "damage": [
+        823347,
+        1710809
+      ],
+      "independently_verified_masks": [
+        [
+          160659,
+          211523
+        ],
+        [
+          1077,
+          214846
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            160659,
+            211523
+          ],
+          "from_source": [
+            160659,
+            211523,
+            823347,
+            1710809
+          ]
+        },
+        {
+          "repair": [
+            1077,
+            214846
+          ],
+          "from_source": [
+            1077,
+            214846,
+            823347,
+            1710809
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-zlib",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        355102,
+        680386
+      ],
+      "independently_verified_masks": [
+        [
+          54266,
+          481704
+        ],
+        [
+          297072,
+          521983
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            54266,
+            481704
+          ],
+          "from_source": [
+            54266,
+            355102,
+            481704,
+            680386
+          ]
+        },
+        {
+          "repair": [
+            297072,
+            521983
+          ],
+          "from_source": [
+            297072,
+            355102,
+            521983,
+            680386
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-zlib",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        278461,
+        1494770
+      ],
+      "independently_verified_masks": [
+        [
+          43383,
+          88416
+        ],
+        [
+          132278,
+          225101
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            43383,
+            88416
+          ],
+          "from_source": [
+            43383,
+            88416,
+            278461,
+            1494770
+          ]
+        },
+        {
+          "repair": [
+            132278,
+            225101
+          ],
+          "from_source": [
+            132278,
+            225101,
+            278461,
+            1494770
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-zlib",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        134893,
+        1185729
+      ],
+      "independently_verified_masks": [
+        [
+          156603,
+          168767
+        ],
+        [
+          77526,
+          186928
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            156603,
+            168767
+          ],
+          "from_source": [
+            134893,
+            156603,
+            168767,
+            1185729
+          ]
+        },
+        {
+          "repair": [
+            77526,
+            186928
+          ],
+          "from_source": [
+            77526,
+            134893,
+            186928,
+            1185729
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-zlib",
+      "trial": 9,
+      "state": "size-preserving",
+      "damage": [
+        853907,
+        1867936
+      ],
+      "independently_verified_masks": [
+        [
+          126952,
+          236242
+        ],
+        [
+          54216,
+          242835
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            126952,
+            236242
+          ],
+          "from_source": [
+            126952,
+            236242,
+            853907,
+            1867936
+          ]
+        },
+        {
+          "repair": [
+            54216,
+            242835
+          ],
+          "from_source": [
+            54216,
+            242835,
+            853907,
+            1867936
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-zlib",
+      "trial": 11,
+      "state": "size-preserving",
+      "damage": [
+        845285,
+        994075
+      ],
+      "independently_verified_masks": [
+        [
+          73495,
+          90597
+        ],
+        [
+          109295,
+          143800
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            73495,
+            90597
+          ],
+          "from_source": [
+            73495,
+            90597,
+            845285,
+            994075
+          ]
+        },
+        {
+          "repair": [
+            109295,
+            143800
+          ],
+          "from_source": [
+            109295,
+            143800,
+            845285,
+            994075
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-zlib",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        606536,
+        688731
+      ],
+      "independently_verified_masks": [
+        [
+          36482,
+          42079
+        ],
+        [
+          73212,
+          140547
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            36482,
+            42079
+          ],
+          "from_source": [
+            36482,
+            42079,
+            606536,
+            688731
+          ]
+        },
+        {
+          "repair": [
+            73212,
+            140547
+          ],
+          "from_source": [
+            73212,
+            140547,
+            606536,
+            688731
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-zlib",
+      "trial": 15,
+      "state": "size-preserving",
+      "damage": [
+        1600355,
+        1937695
+      ],
+      "independently_verified_masks": [
+        [
+          120814,
+          128303
+        ],
+        [
+          56315,
+          140103
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            120814,
+            128303
+          ],
+          "from_source": [
+            120814,
+            128303,
+            1600355,
+            1937695
+          ]
+        },
+        {
+          "repair": [
+            56315,
+            140103
+          ],
+          "from_source": [
+            56315,
+            140103,
+            1600355,
+            1937695
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-7zip",
+      "trial": 2,
+      "state": "size-preserving",
+      "damage": [
+        1167904,
+        1509129
+      ],
+      "independently_verified_masks": [
+        [
+          63875,
+          256026
+        ],
+        [
+          33328,
+          321402
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            63875,
+            256026
+          ],
+          "from_source": [
+            63875,
+            256026,
+            1167904,
+            1509129
+          ]
+        },
+        {
+          "repair": [
+            33328,
+            321402
+          ],
+          "from_source": [
+            33328,
+            321402,
+            1167904,
+            1509129
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-7zip",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        537097,
+        1324204
+      ],
+      "independently_verified_masks": [
+        [
+          159047,
+          283178
+        ],
+        [
+          18782,
+          308381
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            159047,
+            283178
+          ],
+          "from_source": [
+            159047,
+            283178,
+            537097,
+            1324204
+          ]
+        },
+        {
+          "repair": [
+            18782,
+            308381
+          ],
+          "from_source": [
+            18782,
+            308381,
+            537097,
+            1324204
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-7zip",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        851657,
+        1875713
+      ],
+      "independently_verified_masks": [
+        [
+          7921,
+          187987
+        ],
+        [
+          66336,
+          201165
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            7921,
+            187987
+          ],
+          "from_source": [
+            7921,
+            187987,
+            851657,
+            1875713
+          ]
+        },
+        {
+          "repair": [
+            66336,
+            201165
+          ],
+          "from_source": [
+            66336,
+            201165,
+            851657,
+            1875713
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-7zip",
+      "trial": 7,
+      "state": "size-preserving",
+      "damage": [
+        952467,
+        1413992
+      ],
+      "independently_verified_masks": [
+        [
+          80347,
+          277647
+        ],
+        [
+          252993,
+          290567
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            80347,
+            277647
+          ],
+          "from_source": [
+            80347,
+            277647,
+            952467,
+            1413992
+          ]
+        },
+        {
+          "repair": [
+            252993,
+            290567
+          ],
+          "from_source": [
+            252993,
+            290567,
+            952467,
+            1413992
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-7zip",
+      "trial": 11,
+      "state": "size-preserving",
+      "damage": [
+        802652,
+        1809407
+      ],
+      "independently_verified_masks": [
+        [
+          61819,
+          213336
+        ],
+        [
+          205103,
+          251446
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            61819,
+            213336
+          ],
+          "from_source": [
+            61819,
+            213336,
+            802652,
+            1809407
+          ]
+        },
+        {
+          "repair": [
+            205103,
+            251446
+          ],
+          "from_source": [
+            205103,
+            251446,
+            802652,
+            1809407
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-250k-7zip",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        1954385,
+        2009612
+      ],
+      "independently_verified_masks": [
+        [
+          7421,
+          17167
+        ],
+        [
+          77678,
+          118989
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            7421,
+            17167
+          ],
+          "from_source": [
+            7421,
+            17167,
+            1954385,
+            2009612
+          ]
+        },
+        {
+          "repair": [
+            77678,
+            118989
+          ],
+          "from_source": [
+            77678,
+            118989,
+            1954385,
+            2009612
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-zlib",
+      "trial": 6,
+      "state": "size-preserving",
+      "damage": [
+        2601210,
+        3316092
+      ],
+      "independently_verified_masks": [
+        [
+          6006,
+          9317
+        ],
+        [
+          46263,
+          58944
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            6006,
+            9317
+          ],
+          "from_source": [
+            6006,
+            9317,
+            2601210,
+            3316092
+          ]
+        },
+        {
+          "repair": [
+            46263,
+            58944
+          ],
+          "from_source": [
+            46263,
+            58944,
+            2601210,
+            3316092
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-zlib",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        2029215,
+        3901916
+      ],
+      "independently_verified_masks": [
+        [
+          64009,
+          179094
+        ],
+        [
+          256750,
+          427931
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            64009,
+            179094
+          ],
+          "from_source": [
+            64009,
+            179094,
+            2029215,
+            3901916
+          ]
+        },
+        {
+          "repair": [
+            256750,
+            427931
+          ],
+          "from_source": [
+            256750,
+            427931,
+            2029215,
+            3901916
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-zlib",
+      "trial": 11,
+      "state": "size-preserving",
+      "damage": [
+        3260714,
+        3602520
+      ],
+      "independently_verified_masks": [
+        [
+          83582,
+          167110
+        ],
+        [
+          215542,
+          269647
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            83582,
+            167110
+          ],
+          "from_source": [
+            83582,
+            167110,
+            3260714,
+            3602520
+          ]
+        },
+        {
+          "repair": [
+            215542,
+            269647
+          ],
+          "from_source": [
+            215542,
+            269647,
+            3260714,
+            3602520
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 1,
+      "state": "size-preserving",
+      "damage": [
+        1818191,
+        3597698
+      ],
+      "independently_verified_masks": [
+        [
+          179441,
+          231297
+        ],
+        [
+          49633,
+          302507
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            179441,
+            231297
+          ],
+          "from_source": [
+            179441,
+            231297,
+            1818191,
+            3597698
+          ]
+        },
+        {
+          "repair": [
+            49633,
+            302507
+          ],
+          "from_source": [
+            49633,
+            302507,
+            1818191,
+            3597698
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 2,
+      "state": "size-preserving",
+      "damage": [
+        2564377,
+        2970391
+      ],
+      "independently_verified_masks": [
+        [
+          110536,
+          178575
+        ],
+        [
+          213228,
+          216993
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            110536,
+            178575
+          ],
+          "from_source": [
+            110536,
+            178575,
+            2564377,
+            2970391
+          ]
+        },
+        {
+          "repair": [
+            213228,
+            216993
+          ],
+          "from_source": [
+            213228,
+            216993,
+            2564377,
+            2970391
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 3,
+      "state": "size-preserving",
+      "damage": [
+        1292486,
+        3379246
+      ],
+      "independently_verified_masks": [
+        [
+          119354,
+          150035
+        ],
+        [
+          104072,
+          163812
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            119354,
+            150035
+          ],
+          "from_source": [
+            119354,
+            150035,
+            1292486,
+            3379246
+          ]
+        },
+        {
+          "repair": [
+            104072,
+            163812
+          ],
+          "from_source": [
+            104072,
+            163812,
+            1292486,
+            3379246
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 4,
+      "state": "size-preserving",
+      "damage": [
+        1266638,
+        2461147
+      ],
+      "independently_verified_masks": [
+        [
+          133755,
+          167092
+        ],
+        [
+          122081,
+          196601
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            133755,
+            167092
+          ],
+          "from_source": [
+            133755,
+            167092,
+            1266638,
+            2461147
+          ]
+        },
+        {
+          "repair": [
+            122081,
+            196601
+          ],
+          "from_source": [
+            122081,
+            196601,
+            1266638,
+            2461147
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 5,
+      "state": "size-preserving",
+      "damage": [
+        1395103,
+        2603435
+      ],
+      "independently_verified_masks": [
+        [
+          33873,
+          98036
+        ],
+        [
+          224569,
+          244846
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            33873,
+            98036
+          ],
+          "from_source": [
+            33873,
+            98036,
+            1395103,
+            2603435
+          ]
+        },
+        {
+          "repair": [
+            224569,
+            244846
+          ],
+          "from_source": [
+            224569,
+            244846,
+            1395103,
+            2603435
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 8,
+      "state": "size-preserving",
+      "damage": [
+        2499856,
+        3026749
+      ],
+      "independently_verified_masks": [
+        [
+          146386,
+          159431
+        ],
+        [
+          84833,
+          254597
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            146386,
+            159431
+          ],
+          "from_source": [
+            146386,
+            159431,
+            2499856,
+            3026749
+          ]
+        },
+        {
+          "repair": [
+            84833,
+            254597
+          ],
+          "from_source": [
+            84833,
+            254597,
+            2499856,
+            3026749
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 9,
+      "state": "size-preserving",
+      "damage": [
+        2724228,
+        2862213
+      ],
+      "independently_verified_masks": [
+        [
+          49339,
+          52414
+        ],
+        [
+          53423,
+          109468
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            49339,
+            52414
+          ],
+          "from_source": [
+            49339,
+            52414,
+            2724228,
+            2862213
+          ]
+        },
+        {
+          "repair": [
+            53423,
+            109468
+          ],
+          "from_source": [
+            53423,
+            109468,
+            2724228,
+            2862213
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 10,
+      "state": "size-preserving",
+      "damage": [
+        62104,
+        2617979
+      ],
+      "independently_verified_masks": [
+        [
+          70175,
+          164171
+        ],
+        [
+          80297,
+          333417
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            70175,
+            164171
+          ],
+          "from_source": [
+            62104,
+            70175,
+            164171,
+            2617979
+          ]
+        },
+        {
+          "repair": [
+            80297,
+            333417
+          ],
+          "from_source": [
+            62104,
+            80297,
+            333417,
+            2617979
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 12,
+      "state": "size-preserving",
+      "damage": [
+        192105,
+        2309500
+      ],
+      "independently_verified_masks": [
+        [
+          72063,
+          289372
+        ],
+        [
+          58080,
+          295208
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            72063,
+            289372
+          ],
+          "from_source": [
+            72063,
+            192105,
+            289372,
+            2309500
+          ]
+        },
+        {
+          "repair": [
+            58080,
+            295208
+          ],
+          "from_source": [
+            58080,
+            192105,
+            295208,
+            2309500
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 13,
+      "state": "size-preserving",
+      "damage": [
+        3550380,
+        4006504
+      ],
+      "independently_verified_masks": [
+        [
+          28491,
+          242197
+        ],
+        [
+          235524,
+          264809
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            28491,
+            242197
+          ],
+          "from_source": [
+            28491,
+            242197,
+            3550380,
+            4006504
+          ]
+        },
+        {
+          "repair": [
+            235524,
+            264809
+          ],
+          "from_source": [
+            235524,
+            264809,
+            3550380,
+            4006504
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 14,
+      "state": "size-preserving",
+      "damage": [
+        80825,
+        1067929
+      ],
+      "independently_verified_masks": [
+        [
+          21543,
+          125148
+        ],
+        [
+          55096,
+          200732
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            21543,
+            125148
+          ],
+          "from_source": [
+            21543,
+            80825,
+            125148,
+            1067929
+          ]
+        },
+        {
+          "repair": [
+            55096,
+            200732
+          ],
+          "from_source": [
+            55096,
+            80825,
+            200732,
+            1067929
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sao-500k-7zip",
+      "trial": 16,
+      "state": "size-preserving",
+      "damage": [
+        784914,
+        1877834
+      ],
+      "independently_verified_masks": [
+        [
+          181101,
+          213095
+        ],
+        [
+          8999,
+          330420
+        ]
+      ],
+      "archived_close_support_hit": false,
+      "alternative_endpoints": [
+        {
+          "repair": [
+            181101,
+            213095
+          ],
+          "from_source": [
+            181101,
+            213095,
+            784914,
+            1877834
+          ]
+        },
+        {
+          "repair": [
+            8999,
+            330420
+          ],
+          "from_source": [
+            8999,
+            330420,
+            784914,
+            1877834
+          ]
+        }
+      ]
+    }
+  ]
+}

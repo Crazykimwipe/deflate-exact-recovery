@@ -1,0 +1,677 @@
+{
+  "counts": {
+    "archive_historical": {
+      "total": 175,
+      "known_writer_accepts": 175,
+      "catalogue_accepts": 175,
+      "verified_against_full_zlib": 175
+    },
+    "archive_alternative": {
+      "total": 320,
+      "known_writer_accepts": 47,
+      "catalogue_accepts": 47,
+      "verified_against_full_zlib": 53
+    },
+    "pdf_alternative": {
+      "total": 719,
+      "known_writer_accepts": 692,
+      "catalogue_accepts": 692,
+      "verified_against_full_zlib": 692
+    },
+    "pdf_three_inspectors_alternative": {
+      "total": 515,
+      "known_writer_accepts": 509,
+      "catalogue_accepts": 509,
+      "verified_against_full_zlib": 509
+    },
+    "pdf_historical": {
+      "total": 1,
+      "known_writer_accepts": 1,
+      "catalogue_accepts": 1,
+      "verified_against_full_zlib": 1
+    },
+    "dickens-midpoint_historical": {
+      "total": 1,
+      "known_writer_accepts": 1,
+      "catalogue_accepts": 1,
+      "verified_against_full_zlib": 1
+    },
+    "dickens-midpoint_alternative": {
+      "total": 1,
+      "known_writer_accepts": 0,
+      "catalogue_accepts": 0,
+      "verified_against_full_zlib": 0
+    },
+    "clean_historical": {
+      "total": 55,
+      "known_writer_accepts": 55,
+      "catalogue_accepts": 55,
+      "verified_against_full_zlib": 55
+    },
+    "clean_alternative": {
+      "total": 4240,
+      "known_writer_accepts": 773,
+      "catalogue_accepts": 773,
+      "verified_against_full_zlib": 849
+    },
+    "clean_distinct_plaintext_per_encoding": {
+      "total": 4223,
+      "known_writer_accepts": 773,
+      "catalogue_accepts": 773,
+      "verified_against_full_zlib": 849
+    },
+    "calgary_historical": {
+      "total": 7,
+      "known_writer_accepts": 7,
+      "catalogue_accepts": 7,
+      "verified_against_full_zlib": 7
+    },
+    "calgary_alternative": {
+      "total": 9,
+      "known_writer_accepts": 0,
+      "catalogue_accepts": 0,
+      "verified_against_full_zlib": 0
+    }
+  },
+  "observations": {
+    "archive": {
+      "observations": 175,
+      "known_writer_retains_an_alternative": 29,
+      "catalogue_retains_an_alternative": 29,
+      "original_among_returned_two": 30,
+      "neither_returned_passes_known_writer": 117
+    },
+    "calgary": {
+      "observations": 7,
+      "known_writer_retains_an_alternative": 0,
+      "catalogue_retains_an_alternative": 0,
+      "original_among_returned_two": 5,
+      "neither_returned_passes_known_writer": 2
+    }
+  },
+  "clean_known_writer_sources": [
+    "alice29.txt-whole-7zip",
+    "alice29.txt-whole-zlib",
+    "asyoulik.txt-whole-7zip",
+    "dickens-120k-7zip",
+    "dickens-120k-zlib",
+    "dickens-250k-7zip",
+    "dickens-250k-zlib",
+    "dickens-500k-7zip",
+    "dickens-500k-zlib",
+    "dickens-60k-zlib",
+    "kennedy.xls-whole-7zip",
+    "kennedy.xls-whole-zlib",
+    "lcet10.txt-whole-7zip",
+    "plrabn12.txt-whole-7zip",
+    "plrabn12.txt-whole-zlib",
+    "ptt5-whole-zlib",
+    "sao-120k-7zip",
+    "sao-120k-zlib",
+    "sao-250k-7zip",
+    "sao-250k-zlib",
+    "sao-30k-7zip",
+    "sao-30k-zlib",
+    "sao-500k-7zip",
+    "sao-500k-zlib",
+    "sao-60k-7zip",
+    "sao-60k-zlib",
+    "sum-whole-7zip"
+  ],
+  "alternative_with_different_reencoding_mask": {},
+  "examples": [
+    {
+      "cohort": "archive",
+      "key": "sao-30k-7zip",
+      "trial": 6,
+      "producer": "7zip-5",
+      "known_writer": "7zip-5",
+      "damage": [
+        84822,
+        155067
+      ],
+      "alternative_mask": [
+        51372,
+        168996
+      ],
+      "supplied_repair_mask": [
+        51372,
+        168996
+      ],
+      "crc32": "bae17035",
+      "expanded": 40132,
+      "compressed": 30420,
+      "differing_plaintext_bytes": 90,
+      "compressed_distance_from_clean": 4,
+      "structure": {
+        "clean_block_types": [
+          2,
+          2,
+          2
+        ],
+        "alternate_block_types": [
+          2,
+          2,
+          2
+        ],
+        "identical_block_boundaries": true,
+        "identical_huffman_tables": true,
+        "equal_per_block_literal_histograms": false,
+        "literal_substitutions": [
+          {
+            "offset_bits": 51367,
+            "code_width": 8,
+            "original_byte": 174,
+            "alternative_byte": 169
+          },
+          {
+            "offset_bits": 155060,
+            "code_width": 8,
+            "original_byte": 226,
+            "alternative_byte": 223
+          },
+          {
+            "offset_bits": 168991,
+            "code_width": 9,
+            "original_byte": 33,
+            "alternative_byte": 45
+          }
+        ],
+        "literal_substitution_count": 3,
+        "other_changed_tokens": 1,
+        "changed_nonliteral_or_shifted_tokens": [
+          {
+            "original": [
+              84809,
+              84827,
+              "copy",
+              6,
+              952
+            ],
+            "alternative": [
+              84809,
+              84827,
+              "copy",
+              6,
+              960
+            ]
+          }
+        ],
+        "unmatched_tokens": 0,
+        "identical_copy_schedule": false,
+        "changed_regions": [
+          {
+            "bit": 51372,
+            "field": "literal"
+          },
+          {
+            "bit": 84822,
+            "field": "copy"
+          },
+          {
+            "bit": 155067,
+            "field": "literal"
+          },
+          {
+            "bit": 168996,
+            "field": "literal"
+          }
+        ]
+      },
+      "archives": {
+        "original": {
+          "file": "archive-7zip-5-original.zip",
+          "sha256": "26dc09d92d37c2685abcc57f6c281800f1bc6b6053042a9b577edeb24a8b39ee"
+        },
+        "received": {
+          "file": "archive-7zip-5-received.zip",
+          "sha256": "5396ed2278c8f31d7ae75e501aeb982abf563b7ebe543bb3db09a0b29152f2c8"
+        },
+        "alternative": {
+          "file": "archive-7zip-5-alternative.zip",
+          "sha256": "22e97920530fb3c71a0aff1fd10058e03082411f7fa0df7e085f7a1d5ae48f07"
+        }
+      }
+    },
+    {
+      "cohort": "archive",
+      "key": "sao-30k-zlib",
+      "trial": 1,
+      "producer": "zlib-6",
+      "known_writer": "zlib-6",
+      "damage": [
+        73342,
+        172265
+      ],
+      "alternative_mask": [
+        134695,
+        150233
+      ],
+      "supplied_repair_mask": [
+        134695,
+        150233
+      ],
+      "crc32": "bae17035",
+      "expanded": 40132,
+      "compressed": 30719,
+      "differing_plaintext_bytes": 19,
+      "compressed_distance_from_clean": 4,
+      "structure": {
+        "clean_block_types": [
+          2,
+          2
+        ],
+        "alternate_block_types": [
+          2,
+          2
+        ],
+        "identical_block_boundaries": true,
+        "identical_huffman_tables": true,
+        "equal_per_block_literal_histograms": false,
+        "literal_substitutions": [
+          {
+            "offset_bits": 73338,
+            "code_width": 9,
+            "original_byte": 60,
+            "alternative_byte": 87
+          },
+          {
+            "offset_bits": 134689,
+            "code_width": 8,
+            "original_byte": 2,
+            "alternative_byte": 7
+          },
+          {
+            "offset_bits": 150231,
+            "code_width": 8,
+            "original_byte": 51,
+            "alternative_byte": 131
+          }
+        ],
+        "literal_substitution_count": 3,
+        "other_changed_tokens": 1,
+        "changed_nonliteral_or_shifted_tokens": [
+          {
+            "original": [
+              172249,
+              172266,
+              "copy",
+              4,
+              784
+            ],
+            "alternative": [
+              172249,
+              172266,
+              "copy",
+              4,
+              912
+            ]
+          }
+        ],
+        "unmatched_tokens": 0,
+        "identical_copy_schedule": false,
+        "changed_regions": [
+          {
+            "bit": 73342,
+            "field": "literal"
+          },
+          {
+            "bit": 134695,
+            "field": "literal"
+          },
+          {
+            "bit": 150233,
+            "field": "literal"
+          },
+          {
+            "bit": 172265,
+            "field": "copy"
+          }
+        ]
+      },
+      "archives": {
+        "original": {
+          "file": "archive-zlib-6-original.zip",
+          "sha256": "c432abc4187ee778cc7a58991f6a5c2cab8d82d56ef7d78a4f41a0cad64215c0"
+        },
+        "received": {
+          "file": "archive-zlib-6-received.zip",
+          "sha256": "4909cca468f63aafca25d479fb50ac7414f8435f4d47002ea45557332bd26e2e"
+        },
+        "alternative": {
+          "file": "archive-zlib-6-alternative.zip",
+          "sha256": "a938c172fb3802e7f20b3d6d9ab29dc82dfc2f63d01f4ab49549c64a1daedad5"
+        }
+      }
+    },
+    {
+      "cohort": "clean",
+      "key": "sum-whole-7zip",
+      "trial": 1,
+      "producer": "7zip-5",
+      "known_writer": "7zip-5",
+      "damage": [],
+      "alternative_mask": [
+        14995,
+        41749
+      ],
+      "supplied_repair_mask": [
+        14995,
+        41749
+      ],
+      "crc32": "37aa0cbb",
+      "expanded": 38240,
+      "compressed": 12412,
+      "differing_plaintext_bytes": 9,
+      "compressed_distance_from_clean": 2,
+      "structure": {
+        "clean_block_types": [
+          2
+        ],
+        "alternate_block_types": [
+          2
+        ],
+        "identical_block_boundaries": true,
+        "identical_huffman_tables": true,
+        "equal_per_block_literal_histograms": false,
+        "literal_substitutions": [],
+        "literal_substitution_count": 0,
+        "other_changed_tokens": 3,
+        "changed_nonliteral_or_shifted_tokens": [
+          {
+            "original": [
+              14993,
+              15002,
+              "literal",
+              35,
+              0
+            ],
+            "alternative": [
+              14993,
+              15003,
+              "literal",
+              129,
+              0
+            ]
+          },
+          {
+            "original": [
+              15002,
+              15010,
+              "literal",
+              255,
+              0
+            ],
+            "alternative": [
+              15003,
+              15010,
+              "literal",
+              97,
+              0
+            ]
+          },
+          {
+            "original": [
+              41739,
+              41754,
+              "copy",
+              7,
+              211
+            ],
+            "alternative": [
+              41739,
+              41754,
+              "copy",
+              7,
+              209
+            ]
+          }
+        ],
+        "unmatched_tokens": 0,
+        "identical_copy_schedule": false,
+        "changed_regions": [
+          {
+            "bit": 14995,
+            "field": "literal"
+          },
+          {
+            "bit": 41749,
+            "field": "copy"
+          }
+        ]
+      },
+      "archives": {
+        "original": {
+          "file": "clean-7zip-5-original.zip",
+          "sha256": "3b7706ac7fae1679ce119aa1e87b81ac26fb4fd252d5f5fe6767b708c13963cd"
+        },
+        "received": {
+          "file": "clean-7zip-5-received.zip",
+          "sha256": "3b7706ac7fae1679ce119aa1e87b81ac26fb4fd252d5f5fe6767b708c13963cd"
+        },
+        "alternative": {
+          "file": "clean-7zip-5-alternative.zip",
+          "sha256": "33ca5d8f1d22b1bbdaaad2d36335596aeea1e116f1745c8a3dd21cac4a7cfd89"
+        }
+      }
+    },
+    {
+      "cohort": "clean",
+      "key": "sao-30k-zlib",
+      "trial": 1,
+      "producer": "zlib-6",
+      "known_writer": "zlib-6",
+      "damage": [],
+      "alternative_mask": [
+        43254,
+        218150
+      ],
+      "supplied_repair_mask": [
+        43254,
+        218150
+      ],
+      "crc32": "bae17035",
+      "expanded": 40132,
+      "compressed": 30719,
+      "differing_plaintext_bytes": 9,
+      "compressed_distance_from_clean": 2,
+      "structure": {
+        "clean_block_types": [
+          2,
+          2
+        ],
+        "alternate_block_types": [
+          2,
+          2
+        ],
+        "identical_block_boundaries": true,
+        "identical_huffman_tables": true,
+        "equal_per_block_literal_histograms": false,
+        "literal_substitutions": [
+          {
+            "offset_bits": 43251,
+            "code_width": 8,
+            "original_byte": 239,
+            "alternative_byte": 222
+          }
+        ],
+        "literal_substitution_count": 1,
+        "other_changed_tokens": 1,
+        "changed_nonliteral_or_shifted_tokens": [
+          {
+            "original": [
+              218142,
+              218159,
+              "copy",
+              4,
+              1232
+            ],
+            "alternative": [
+              218142,
+              218159,
+              "copy",
+              4,
+              1231
+            ]
+          }
+        ],
+        "unmatched_tokens": 0,
+        "identical_copy_schedule": false,
+        "changed_regions": [
+          {
+            "bit": 43254,
+            "field": "literal"
+          },
+          {
+            "bit": 218150,
+            "field": "copy"
+          }
+        ]
+      },
+      "archives": {
+        "original": {
+          "file": "clean-zlib-6-original.zip",
+          "sha256": "c432abc4187ee778cc7a58991f6a5c2cab8d82d56ef7d78a4f41a0cad64215c0"
+        },
+        "received": {
+          "file": "clean-zlib-6-received.zip",
+          "sha256": "c432abc4187ee778cc7a58991f6a5c2cab8d82d56ef7d78a4f41a0cad64215c0"
+        },
+        "alternative": {
+          "file": "clean-zlib-6-alternative.zip",
+          "sha256": "9d71a240bc91bf573f720eb7e5fa8a72bef88bdc0736fd794169014363b0af4c"
+        }
+      }
+    },
+    {
+      "cohort": "pdf",
+      "key": "zipfile-pdf",
+      "trial": 1,
+      "producer": "zlib-6",
+      "known_writer": "zlib-6",
+      "damage": [
+        54980,
+        905721
+      ],
+      "alternative_mask": [
+        1668,
+        2003075
+      ],
+      "supplied_repair_mask": [
+        1668,
+        2003075
+      ],
+      "crc32": "18b9bcc3",
+      "expanded": 328757,
+      "compressed": 323175,
+      "differing_plaintext_bytes": 4,
+      "compressed_distance_from_clean": 4,
+      "structure": {
+        "clean_block_types": [
+          2,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          2,
+          0,
+          2,
+          2,
+          2,
+          0,
+          2,
+          0,
+          2,
+          2
+        ],
+        "alternate_block_types": [
+          2,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          2,
+          0,
+          2,
+          2,
+          2,
+          0,
+          2,
+          0,
+          2,
+          2
+        ],
+        "identical_block_boundaries": true,
+        "identical_huffman_tables": true,
+        "equal_per_block_literal_histograms": false,
+        "literal_substitutions": [
+          {
+            "offset_bits": 1662,
+            "code_width": 8,
+            "original_byte": 161,
+            "alternative_byte": 163
+          },
+          {
+            "offset_bits": 54979,
+            "code_width": 8,
+            "original_byte": 87,
+            "alternative_byte": 21
+          },
+          {
+            "offset_bits": 905719,
+            "code_width": 8,
+            "original_byte": 96,
+            "alternative_byte": 64
+          }
+        ],
+        "literal_substitution_count": 3,
+        "other_changed_tokens": 0,
+        "changed_nonliteral_or_shifted_tokens": [],
+        "unmatched_tokens": 0,
+        "identical_copy_schedule": true,
+        "changed_regions": [
+          {
+            "bit": 1668,
+            "field": "literal"
+          },
+          {
+            "bit": 54980,
+            "field": "literal"
+          },
+          {
+            "bit": 905721,
+            "field": "literal"
+          },
+          {
+            "bit": 2003075,
+            "field": "stored"
+          }
+        ]
+      },
+      "archives": {
+        "original": {
+          "file": "pdf-zlib-6-original.zip",
+          "sha256": "9af5e4a6a652207e0fdcd4f6efce3b64e5be3514d9e39f970985706417762ce5"
+        },
+        "received": {
+          "file": "pdf-zlib-6-received.zip",
+          "sha256": "792d1cb46c74315d04061fb826e43b8b7b60ececfa27e9a9caecff1f60dc434f"
+        },
+        "alternative": {
+          "file": "pdf-zlib-6-alternative.zip",
+          "sha256": "a4e777e85fcbfaeda2c94735f17cf5031edd229bf9178a2a16e91a240bee9ef0"
+        }
+      }
+    }
+  ]
+}

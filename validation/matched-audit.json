@@ -1,0 +1,4212 @@
+{
+  "counts": {
+    "either": {
+      "all": {
+        "ambiguous": 175,
+        "incomplete": 499,
+        "unique": 206
+      },
+      "framing-error": {
+        "incomplete": 1,
+        "unique": 10
+      },
+      "size-preserving": {
+        "ambiguous": 175,
+        "incomplete": 63,
+        "unique": 52
+      },
+      "syntax-error": {
+        "incomplete": 59,
+        "unique": 111
+      },
+      "wrong-length": {
+        "incomplete": 376,
+        "unique": 33
+      }
+    },
+    "long": {
+      "all": {
+        "ambiguous": 175,
+        "incomplete": 499,
+        "unique": 206
+      },
+      "framing-error": {
+        "incomplete": 1,
+        "unique": 10
+      },
+      "size-preserving": {
+        "ambiguous": 175,
+        "incomplete": 63,
+        "unique": 52
+      },
+      "syntax-error": {
+        "incomplete": 59,
+        "unique": 111
+      },
+      "wrong-length": {
+        "incomplete": 376,
+        "unique": 33
+      }
+    },
+    "short": {
+      "all": {
+        "ambiguous": 94,
+        "incomplete": 653,
+        "unique": 133
+      },
+      "framing-error": {
+        "incomplete": 2,
+        "unique": 9
+      },
+      "size-preserving": {
+        "ambiguous": 94,
+        "incomplete": 174,
+        "unique": 22
+      },
+      "syntax-error": {
+        "incomplete": 78,
+        "unique": 92
+      },
+      "wrong-length": {
+        "incomplete": 399,
+        "unique": 10
+      }
+    }
+  },
+  "entry_matched_sensitivity": {
+    "bounds": [
+      {
+        "fraction": "-379/2460",
+        "points": -15.40650406504065
+      },
+      {
+        "fraction": "30/41",
+        "points": 73.17073170731707
+      }
+    ],
+    "entries": 41
+  },
+  "file_matched_bounds": [
+    {
+      "fraction": "-15739369/1127441700",
+      "points": -1.3960250893682573
+    },
+    {
+      "fraction": "3719/5236",
+      "points": 71.02750190985485
+    }
+  ],
+  "files": {
+    "alice29.txt": {
+      "bounds": [
+        {
+          "fraction": "1/6",
+          "points": 16.666666666666668
+        },
+        {
+          "fraction": "1/2",
+          "points": 50.0
+        }
+      ],
+      "counts": {
+        "size-preserving": {
+          "ambiguous": 6,
+          "unique": 6
+        },
+        "syntax-error": {
+          "incomplete": 5,
+          "unique": 10
+        },
+        "wrong-length": {
+          "incomplete": 21
+        }
+      },
+      "width_contribution": {
+        "fraction": "1/33",
+        "points": 3.0303030303030303
+      }
+    },
+    "asyoulik.txt": {
+      "bounds": [
+        {
+          "fraction": "0",
+          "points": 0.0
+        },
+        {
+          "fraction": "1",
+          "points": 100.0
+        }
+      ],
+      "counts": {
+        "framing-error": {
+          "incomplete": 1
+        },
+        "size-preserving": {
+          "ambiguous": 11
+        },
+        "syntax-error": {
+          "incomplete": 4
+        },
+        "wrong-length": {
+          "incomplete": 16
+        }
+      },
+      "width_contribution": {
+        "fraction": "1/11",
+        "points": 9.090909090909092
+      }
+    },
+    "cp.html": {
+      "bounds": [
+        {
+          "fraction": "-8/25",
+          "points": -32.0
+        },
+        {
+          "fraction": "1/3",
+          "points": 33.333333333333336
+        }
+      ],
+      "counts": {
+        "framing-error": {
+          "unique": 2
+        },
+        "size-preserving": {
+          "incomplete": 4,
+          "unique": 8
+        },
+        "syntax-error": {
+          "incomplete": 8,
+          "unique": 17
+        },
+        "wrong-length": {
+          "incomplete": 9
+        }
+      },
+      "width_contribution": {
+        "fraction": "49/825",
+        "points": 5.9393939393939394
+      }
+    },
+    "dickens": {
+      "bounds": [
+        {
+          "fraction": "-100/2233",
+          "points": -4.478280340349306
+        },
+        {
+          "fraction": "6/7",
+          "points": 85.71428571428571
+        }
+      ],
+      "counts": {
+        "size-preserving": {
+          "ambiguous": 47,
+          "incomplete": 19,
+          "unique": 11
+        },
+        "syntax-error": {
+          "incomplete": 19,
+          "unique": 10
+        },
+        "wrong-length": {
+          "incomplete": 110,
+          "unique": 8
+        }
+      },
+      "width_contribution": {
+        "fraction": "2014/24563",
+        "points": 8.199324186785002
+      }
+    },
+    "fields.c": {
+      "bounds": [
+        {
+          "fraction": "0",
+          "points": 0.0
+        },
+        {
+          "fraction": "7/10",
+          "points": 70.0
+        }
+      ],
+      "counts": {
+        "framing-error": {
+          "unique": 1
+        },
+        "size-preserving": {
+          "incomplete": 7,
+          "unique": 3
+        },
+        "syntax-error": {
+          "unique": 23
+        },
+        "wrong-length": {
+          "incomplete": 12,
+          "unique": 2
+        }
+      },
+      "width_contribution": {
+        "fraction": "7/110",
+        "points": 6.363636363636363
+      }
+    },
+    "grammar.lsp": {
+      "bounds": [
+        {
+          "fraction": "0",
+          "points": 0.0
+        },
+        {
+          "fraction": "0",
+          "points": 0.0
+        }
+      ],
+      "counts": {
+        "framing-error": {
+          "unique": 1
+        },
+        "size-preserving": {
+          "unique": 6
+        },
+        "syntax-error": {
+          "unique": 10
+        },
+        "wrong-length": {
+          "incomplete": 4,
+          "unique": 11
+        }
+      },
+      "width_contribution": {
+        "fraction": "0",
+        "points": 0.0
+      }
+    },
+    "lcet10.txt": {
+      "bounds": [
+        {
+          "fraction": "0",
+          "points": 0.0
+        },
+        {
+          "fraction": "1",
+          "points": 100.0
+        }
+      ],
+      "counts": {
+        "size-preserving": {
+          "ambiguous": 8
+        },
+        "syntax-error": {
+          "incomplete": 1
+        },
+        "wrong-length": {
+          "incomplete": 23
+        }
+      },
+      "width_contribution": {
+        "fraction": "1/11",
+        "points": 9.090909090909092
+      }
+    },
+    "ptt5": {
+      "bounds": [
+        {
+          "fraction": "26/45",
+          "points": 57.77777777777778
+        },
+        {
+          "fraction": "4/5",
+          "points": 80.0
+        }
+      ],
+      "counts": {
+        "framing-error": {
+          "unique": 4
+        },
+        "size-preserving": {
+          "ambiguous": 8,
+          "unique": 2
+        },
+        "syntax-error": {
+          "incomplete": 2,
+          "unique": 7
+        },
+        "wrong-length": {
+          "incomplete": 22,
+          "unique": 3
+        }
+      },
+      "width_contribution": {
+        "fraction": "2/99",
+        "points": 2.0202020202020203
+      }
+    },
+    "sao": {
+      "bounds": [
+        {
+          "fraction": "199/918",
+          "points": 21.67755991285403
+        },
+        {
+          "fraction": "89/102",
+          "points": 87.25490196078431
+        }
+      ],
+      "counts": {
+        "size-preserving": {
+          "ambiguous": 75,
+          "incomplete": 14,
+          "unique": 13
+        },
+        "syntax-error": {
+          "incomplete": 14,
+          "unique": 13
+        },
+        "wrong-length": {
+          "incomplete": 92,
+          "unique": 3
+        }
+      },
+      "width_contribution": {
+        "fraction": "301/5049",
+        "points": 5.961576549811844
+      }
+    },
+    "sum": {
+      "bounds": [
+        {
+          "fraction": "-3/4",
+          "points": -75.0
+        },
+        {
+          "fraction": "1",
+          "points": 100.0
+        }
+      ],
+      "counts": {
+        "size-preserving": {
+          "incomplete": 10
+        },
+        "syntax-error": {
+          "incomplete": 6,
+          "unique": 2
+        },
+        "wrong-length": {
+          "incomplete": 14
+        }
+      },
+      "width_contribution": {
+        "fraction": "7/44",
+        "points": 15.909090909090908
+      }
+    },
+    "xargs.1": {
+      "bounds": [
+        {
+          "fraction": "0",
+          "points": 0.0
+        },
+        {
+          "fraction": "3/4",
+          "points": 75.0
+        }
+      ],
+      "counts": {
+        "framing-error": {
+          "unique": 2
+        },
+        "size-preserving": {
+          "incomplete": 9,
+          "unique": 3
+        },
+        "syntax-error": {
+          "unique": 19
+        },
+        "wrong-length": {
+          "incomplete": 9,
+          "unique": 6
+        }
+      },
+      "width_contribution": {
+        "fraction": "3/44",
+        "points": 6.818181818181818
+      }
+    }
+  },
+  "further_decisions": {
+    "all_880": {
+      "ambiguous": 175,
+      "incomplete": 480,
+      "unique": 225
+    },
+    "attempted": 122,
+    "by_file": {
+      "alice29.txt": [
+        {
+          "fraction": "1/6",
+          "points": 16.666666666666668
+        },
+        {
+          "fraction": "1/2",
+          "points": 50.0
+        }
+      ],
+      "asyoulik.txt": [
+        {
+          "fraction": "0",
+          "points": 0.0
+        },
+        {
+          "fraction": "1",
+          "points": 100.0
+        }
+      ],
+      "cp.html": [
+        {
+          "fraction": "-1/25",
+          "points": -4.0
+        },
+        {
+          "fraction": "1/3",
+          "points": 33.333333333333336
+        }
+      ],
+      "dickens": [
+        {
+          "fraction": "54/2233",
+          "points": 2.418271383788625
+        },
+        {
+          "fraction": "6/7",
+          "points": 85.71428571428571
+        }
+      ],
+      "fields.c": [
+        {
+          "fraction": "0",
+          "points": 0.0
+        },
+        {
+          "fraction": "7/10",
+          "points": 70.0
+        }
+      ],
+      "grammar.lsp": [
+        {
+          "fraction": "0",
+          "points": 0.0
+        },
+        {
+          "fraction": "0",
+          "points": 0.0
+        }
+      ],
+      "lcet10.txt": [
+        {
+          "fraction": "0",
+          "points": 0.0
+        },
+        {
+          "fraction": "1",
+          "points": 100.0
+        }
+      ],
+      "ptt5": [
+        {
+          "fraction": "26/45",
+          "points": 57.77777777777778
+        },
+        {
+          "fraction": "4/5",
+          "points": 80.0
+        }
+      ],
+      "sao": [
+        {
+          "fraction": "233/918",
+          "points": 25.381263616557735
+        },
+        {
+          "fraction": "89/102",
+          "points": 87.25490196078431
+        }
+      ],
+      "sum": [
+        {
+          "fraction": "-3/4",
+          "points": -75.0
+        },
+        {
+          "fraction": "1",
+          "points": 100.0
+        }
+      ],
+      "xargs.1": [
+        {
+          "fraction": "0",
+          "points": 0.0
+        },
+        {
+          "fraction": "0",
+          "points": 0.0
+        }
+      ]
+    },
+    "entry_matched_bounds": [
+      {
+        "fraction": "-194/1845",
+        "points": -10.51490514905149
+      },
+      {
+        "fraction": "28/41",
+        "points": 68.29268292682927
+      }
+    ],
+    "file_matched_bounds": [
+      {
+        "fraction": "23823847/1127441700",
+        "points": 2.113089040435528
+      },
+      {
+        "fraction": "1681/2618",
+        "points": 64.20932009167304
+      }
+    ],
+    "statuses": {
+      "incomplete": 103,
+      "unique": 19
+    },
+    "unresolved_cases": [
+      {
+        "compressed": 138561,
+        "damage": [
+          14834,
+          630131
+        ],
+        "file": "lcet10.txt",
+        "key": "lcet10.txt-whole-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 13,
+        "width_contribution": {
+          "fraction": "1/11",
+          "points": 9.090909090909092
+        }
+      },
+      {
+        "compressed": 47075,
+        "damage": [
+          7417,
+          7689
+        ],
+        "file": "asyoulik.txt",
+        "key": "asyoulik.txt-whole-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 7,
+        "width_contribution": {
+          "fraction": "1/44",
+          "points": 2.272727272727273
+        }
+      },
+      {
+        "compressed": 47075,
+        "damage": [
+          12937,
+          68561
+        ],
+        "file": "asyoulik.txt",
+        "key": "asyoulik.txt-whole-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/44",
+          "points": 2.272727272727273
+        }
+      },
+      {
+        "compressed": 48891,
+        "damage": [
+          54399,
+          145931
+        ],
+        "file": "asyoulik.txt",
+        "key": "asyoulik.txt-whole-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/44",
+          "points": 2.272727272727273
+        }
+      },
+      {
+        "compressed": 48891,
+        "damage": [
+          75939,
+          131116
+        ],
+        "file": "asyoulik.txt",
+        "key": "asyoulik.txt-whole-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 11,
+        "width_contribution": {
+          "fraction": "1/44",
+          "points": 2.272727272727273
+        }
+      },
+      {
+        "compressed": 12412,
+        "damage": [
+          3375,
+          17428
+        ],
+        "file": "sum",
+        "key": "sum-whole-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/88",
+          "points": 1.1363636363636365
+        }
+      },
+      {
+        "compressed": 12412,
+        "damage": [
+          10760,
+          25749
+        ],
+        "file": "sum",
+        "key": "sum-whole-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 15,
+        "width_contribution": {
+          "fraction": "1/88",
+          "points": 1.1363636363636365
+        }
+      },
+      {
+        "compressed": 12984,
+        "damage": [
+          43091,
+          88112
+        ],
+        "file": "sum",
+        "key": "sum-whole-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 1,
+        "width_contribution": {
+          "fraction": "1/88",
+          "points": 1.1363636363636365
+        }
+      },
+      {
+        "compressed": 12984,
+        "damage": [
+          44023,
+          54963
+        ],
+        "file": "sum",
+        "key": "sum-whole-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 2,
+        "width_contribution": {
+          "fraction": "1/88",
+          "points": 1.1363636363636365
+        }
+      },
+      {
+        "compressed": 12984,
+        "damage": [
+          28840,
+          41003
+        ],
+        "file": "sum",
+        "key": "sum-whole-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/88",
+          "points": 1.1363636363636365
+        }
+      },
+      {
+        "compressed": 12984,
+        "damage": [
+          51908,
+          76849
+        ],
+        "file": "sum",
+        "key": "sum-whole-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 13,
+        "width_contribution": {
+          "fraction": "1/88",
+          "points": 1.1363636363636365
+        }
+      },
+      {
+        "compressed": 52555,
+        "damage": [
+          68774,
+          418447
+        ],
+        "file": "ptt5",
+        "key": "ptt5-whole-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 6,
+        "width_contribution": {
+          "fraction": "1/99",
+          "points": 1.0101010101010102
+        }
+      },
+      {
+        "compressed": 56459,
+        "damage": [
+          172404,
+          333683
+        ],
+        "file": "ptt5",
+        "key": "ptt5-whole-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 7,
+        "width_contribution": {
+          "fraction": "1/99",
+          "points": 1.0101010101010102
+        }
+      },
+      {
+        "compressed": 3045,
+        "damage": [
+          13312,
+          13772
+        ],
+        "file": "fields.c",
+        "key": "fields.c-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 7,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 3045,
+        "damage": [
+          13104,
+          23625
+        ],
+        "file": "fields.c",
+        "key": "fields.c-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 3045,
+        "damage": [
+          7471,
+          16179
+        ],
+        "file": "fields.c",
+        "key": "fields.c-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 11,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 3045,
+        "damage": [
+          11789,
+          21679
+        ],
+        "file": "fields.c",
+        "key": "fields.c-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 3116,
+        "damage": [
+          12114,
+          13088
+        ],
+        "file": "fields.c",
+        "key": "fields.c-whole-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 5,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 3116,
+        "damage": [
+          10821,
+          24754
+        ],
+        "file": "fields.c",
+        "key": "fields.c-whole-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 7,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 3116,
+        "damage": [
+          10637,
+          24373
+        ],
+        "file": "fields.c",
+        "key": "fields.c-whole-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 11,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 12412,
+        "damage": [
+          11520,
+          46607
+        ],
+        "file": "sum",
+        "key": "sum-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 7,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 12412,
+        "damage": [
+          82141,
+          82905
+        ],
+        "file": "sum",
+        "key": "sum-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 8,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 12412,
+        "damage": [
+          59437,
+          60049
+        ],
+        "file": "sum",
+        "key": "sum-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 9,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 12412,
+        "damage": [
+          28346,
+          75483
+        ],
+        "file": "sum",
+        "key": "sum-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 11,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 12412,
+        "damage": [
+          6446,
+          93966
+        ],
+        "file": "sum",
+        "key": "sum-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 12,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 12412,
+        "damage": [
+          57964,
+          94764
+        ],
+        "file": "sum",
+        "key": "sum-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 13,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 12412,
+        "damage": [
+          37143,
+          71272
+        ],
+        "file": "sum",
+        "key": "sum-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 12984,
+        "damage": [
+          59377,
+          100100
+        ],
+        "file": "sum",
+        "key": "sum-whole-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 3,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 12984,
+        "damage": [
+          60070,
+          79378
+        ],
+        "file": "sum",
+        "key": "sum-whole-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 14,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 12984,
+        "damage": [
+          39269,
+          42574
+        ],
+        "file": "sum",
+        "key": "sum-whole-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/110",
+          "points": 0.9090909090909091
+        }
+      },
+      {
+        "compressed": 7827,
+        "damage": [
+          9995,
+          46773
+        ],
+        "file": "cp.html",
+        "key": "cp.html-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 1,
+        "width_contribution": {
+          "fraction": "1/132",
+          "points": 0.7575757575757576
+        }
+      },
+      {
+        "compressed": 7827,
+        "damage": [
+          35567,
+          55780
+        ],
+        "file": "cp.html",
+        "key": "cp.html-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 7,
+        "width_contribution": {
+          "fraction": "1/132",
+          "points": 0.7575757575757576
+        }
+      },
+      {
+        "compressed": 7827,
+        "damage": [
+          13846,
+          51120
+        ],
+        "file": "cp.html",
+        "key": "cp.html-whole-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 15,
+        "width_contribution": {
+          "fraction": "1/132",
+          "points": 0.7575757575757576
+        }
+      },
+      {
+        "compressed": 7955,
+        "damage": [
+          15686,
+          36266
+        ],
+        "file": "cp.html",
+        "key": "cp.html-whole-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 12,
+        "width_contribution": {
+          "fraction": "1/132",
+          "points": 0.7575757575757576
+        }
+      },
+      {
+        "compressed": 52169,
+        "damage": [
+          3228,
+          270044
+        ],
+        "file": "alice29.txt",
+        "key": "alice29.txt-whole-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 7,
+        "width_contribution": {
+          "fraction": "1/165",
+          "points": 0.6060606060606061
+        }
+      },
+      {
+        "compressed": 52169,
+        "damage": [
+          2187,
+          346712
+        ],
+        "file": "alice29.txt",
+        "key": "alice29.txt-whole-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/165",
+          "points": 0.6060606060606061
+        }
+      },
+      {
+        "compressed": 52169,
+        "damage": [
+          7853,
+          32960
+        ],
+        "file": "alice29.txt",
+        "key": "alice29.txt-whole-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 13,
+        "width_contribution": {
+          "fraction": "1/165",
+          "points": 0.6060606060606061
+        }
+      },
+      {
+        "compressed": 52169,
+        "damage": [
+          160320,
+          390942
+        ],
+        "file": "alice29.txt",
+        "key": "alice29.txt-whole-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/165",
+          "points": 0.6060606060606061
+        }
+      },
+      {
+        "compressed": 54398,
+        "damage": [
+          76231,
+          418717
+        ],
+        "file": "alice29.txt",
+        "key": "alice29.txt-whole-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 1,
+        "width_contribution": {
+          "fraction": "1/165",
+          "points": 0.6060606060606061
+        }
+      },
+      {
+        "compressed": 7955,
+        "damage": [
+          241,
+          28782
+        ],
+        "file": "cp.html",
+        "key": "cp.html-whole-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 8,
+        "width_contribution": {
+          "fraction": "1/275",
+          "points": 0.36363636363636365
+        }
+      },
+      {
+        "compressed": 10187,
+        "damage": [
+          42618,
+          61626
+        ],
+        "file": "sao",
+        "key": "sao-10k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 6,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 10187,
+        "damage": [
+          4054,
+          10248
+        ],
+        "file": "sao",
+        "key": "sao-10k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 15,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          29901,
+          29998
+        ],
+        "file": "sao",
+        "key": "sao-10k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 2,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          5467,
+          48375
+        ],
+        "file": "sao",
+        "key": "sao-10k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 4,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          15683,
+          60095
+        ],
+        "file": "sao",
+        "key": "sao-10k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 256000,
+        "damage": [
+          644362,
+          886969
+        ],
+        "file": "sao",
+        "key": "sao-250k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 1,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 30420,
+        "damage": [
+          7103,
+          24371
+        ],
+        "file": "sao",
+        "key": "sao-30k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 30420,
+        "damage": [
+          7512,
+          74408
+        ],
+        "file": "sao",
+        "key": "sao-30k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 15,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 30719,
+        "damage": [
+          33675,
+          126914
+        ],
+        "file": "sao",
+        "key": "sao-30k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 12,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 30719,
+        "damage": [
+          6292,
+          241937
+        ],
+        "file": "sao",
+        "key": "sao-30k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 15,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 60539,
+        "damage": [
+          264807,
+          379128
+        ],
+        "file": "sao",
+        "key": "sao-60k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 11,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 60539,
+        "damage": [
+          135061,
+          259655
+        ],
+        "file": "sao",
+        "key": "sao-60k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 15,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 61439,
+        "damage": [
+          82544,
+          393082
+        ],
+        "file": "sao",
+        "key": "sao-60k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 6,
+        "width_contribution": {
+          "fraction": "1/297",
+          "points": 0.3367003367003367
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          4563,
+          27186
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 3,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          13128,
+          57817
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 12,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          1261,
+          30863
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 14,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 122880,
+        "damage": [
+          71743,
+          799980
+        ],
+        "file": "dickens",
+        "key": "dickens-120k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 8,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 122880,
+        "damage": [
+          227666,
+          710889
+        ],
+        "file": "dickens",
+        "key": "dickens-120k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 122880,
+        "damage": [
+          13193,
+          535622
+        ],
+        "file": "dickens",
+        "key": "dickens-120k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 15,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 256000,
+        "damage": [
+          65612,
+          121314
+        ],
+        "file": "dickens",
+        "key": "dickens-250k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 3,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 256000,
+        "damage": [
+          95089,
+          1513536
+        ],
+        "file": "dickens",
+        "key": "dickens-250k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 13,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 29530,
+        "damage": [
+          6179,
+          149270
+        ],
+        "file": "dickens",
+        "key": "dickens-30k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 4,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 29530,
+        "damage": [
+          11412,
+          210895
+        ],
+        "file": "dickens",
+        "key": "dickens-30k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 7,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 30720,
+        "damage": [
+          26224,
+          48505
+        ],
+        "file": "dickens",
+        "key": "dickens-30k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 2,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 30720,
+        "damage": [
+          47422,
+          222094
+        ],
+        "file": "dickens",
+        "key": "dickens-30k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 30720,
+        "damage": [
+          2686,
+          35929
+        ],
+        "file": "dickens",
+        "key": "dickens-30k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 58712,
+        "damage": [
+          12733,
+          80820
+        ],
+        "file": "dickens",
+        "key": "dickens-60k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 9,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 58712,
+        "damage": [
+          41302,
+          222022
+        ],
+        "file": "dickens",
+        "key": "dickens-60k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 12,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 58712,
+        "damage": [
+          87797,
+          289355
+        ],
+        "file": "dickens",
+        "key": "dickens-60k-7zip",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 13,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 61440,
+        "damage": [
+          52435,
+          239168
+        ],
+        "file": "dickens",
+        "key": "dickens-60k-zlib",
+        "state": "syntax-error",
+        "status_that_raises_lower_bound": "unique",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/319",
+          "points": 0.31347962382445144
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          71310,
+          75770
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 4,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          11474,
+          25336
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 6,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          39695,
+          67960
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 7,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          19373,
+          52064
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 8,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          5538,
+          52311
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          53806,
+          75651
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 11,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          14553,
+          42163
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 13,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          59383,
+          60810
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 15,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10010,
+        "damage": [
+          62827,
+          79655
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          21813,
+          72654
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 1,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          39841,
+          65267
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 7,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          16107,
+          25214
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 8,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          2383,
+          2829
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 11,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          2786,
+          20073
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 13,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          60828,
+          76264
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 15,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          15340,
+          22822
+        ],
+        "file": "dickens",
+        "key": "dickens-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 29530,
+        "damage": [
+          68806,
+          167848
+        ],
+        "file": "dickens",
+        "key": "dickens-30k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 29530,
+        "damage": [
+          34391,
+          212771
+        ],
+        "file": "dickens",
+        "key": "dickens-30k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 30720,
+        "damage": [
+          115412,
+          159163
+        ],
+        "file": "dickens",
+        "key": "dickens-30k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 1,
+        "width_contribution": {
+          "fraction": "1/847",
+          "points": 0.1180637544273908
+        }
+      },
+      {
+        "compressed": 10187,
+        "damage": [
+          59239,
+          70094
+        ],
+        "file": "sao",
+        "key": "sao-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 1,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10187,
+        "damage": [
+          4301,
+          14752
+        ],
+        "file": "sao",
+        "key": "sao-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 4,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10187,
+        "damage": [
+          47491,
+          56842
+        ],
+        "file": "sao",
+        "key": "sao-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 5,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10187,
+        "damage": [
+          3562,
+          75486
+        ],
+        "file": "sao",
+        "key": "sao-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 10,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10187,
+        "damage": [
+          71711,
+          73480
+        ],
+        "file": "sao",
+        "key": "sao-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 11,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10187,
+        "damage": [
+          8187,
+          11994
+        ],
+        "file": "sao",
+        "key": "sao-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 12,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10187,
+        "damage": [
+          9215,
+          22990
+        ],
+        "file": "sao",
+        "key": "sao-10k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 13,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          53357,
+          73411
+        ],
+        "file": "sao",
+        "key": "sao-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 1,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          6110,
+          69594
+        ],
+        "file": "sao",
+        "key": "sao-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 6,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          58602,
+          74146
+        ],
+        "file": "sao",
+        "key": "sao-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 8,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          61762,
+          66138
+        ],
+        "file": "sao",
+        "key": "sao-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 12,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          7162,
+          24679
+        ],
+        "file": "sao",
+        "key": "sao-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 13,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 10240,
+        "damage": [
+          52372,
+          55248
+        ],
+        "file": "sao",
+        "key": "sao-10k-zlib",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 16,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      },
+      {
+        "compressed": 30420,
+        "damage": [
+          122635,
+          178369
+        ],
+        "file": "sao",
+        "key": "sao-30k-7zip",
+        "state": "size-preserving",
+        "status_that_raises_lower_bound": "ambiguous",
+        "trial": 3,
+        "width_contribution": {
+          "fraction": "1/1122",
+          "points": 0.08912655971479501
+        }
+      }
+    ]
+  },
+  "pooled_bounds": [
+    {
+      "fraction": "632/2465",
+      "points": 25.63894523326572
+    },
+    {
+      "fraction": "119/145",
+      "points": 82.06896551724138
+    }
+  ],
+  "transitions": {
+    "ambiguous to ambiguous": 94,
+    "incomplete to ambiguous": 81,
+    "incomplete to incomplete": 499,
+    "incomplete to unique": 73,
+    "unique to unique": 133
+  },
+  "unresolved_cases": [
+    {
+      "compressed": 138561,
+      "damage": [
+        14834,
+        630131
+      ],
+      "file": "lcet10.txt",
+      "key": "lcet10.txt-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/11",
+        "points": 9.090909090909092
+      }
+    },
+    {
+      "compressed": 47075,
+      "damage": [
+        7417,
+        7689
+      ],
+      "file": "asyoulik.txt",
+      "key": "asyoulik.txt-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 7,
+      "width_contribution": {
+        "fraction": "1/44",
+        "points": 2.272727272727273
+      }
+    },
+    {
+      "compressed": 47075,
+      "damage": [
+        12937,
+        68561
+      ],
+      "file": "asyoulik.txt",
+      "key": "asyoulik.txt-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/44",
+        "points": 2.272727272727273
+      }
+    },
+    {
+      "compressed": 48891,
+      "damage": [
+        54399,
+        145931
+      ],
+      "file": "asyoulik.txt",
+      "key": "asyoulik.txt-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/44",
+        "points": 2.272727272727273
+      }
+    },
+    {
+      "compressed": 48891,
+      "damage": [
+        75939,
+        131116
+      ],
+      "file": "asyoulik.txt",
+      "key": "asyoulik.txt-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 11,
+      "width_contribution": {
+        "fraction": "1/44",
+        "points": 2.272727272727273
+      }
+    },
+    {
+      "compressed": 12412,
+      "damage": [
+        3375,
+        17428
+      ],
+      "file": "sum",
+      "key": "sum-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/88",
+        "points": 1.1363636363636365
+      }
+    },
+    {
+      "compressed": 12412,
+      "damage": [
+        10760,
+        25749
+      ],
+      "file": "sum",
+      "key": "sum-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 15,
+      "width_contribution": {
+        "fraction": "1/88",
+        "points": 1.1363636363636365
+      }
+    },
+    {
+      "compressed": 12984,
+      "damage": [
+        43091,
+        88112
+      ],
+      "file": "sum",
+      "key": "sum-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 1,
+      "width_contribution": {
+        "fraction": "1/88",
+        "points": 1.1363636363636365
+      }
+    },
+    {
+      "compressed": 12984,
+      "damage": [
+        44023,
+        54963
+      ],
+      "file": "sum",
+      "key": "sum-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 2,
+      "width_contribution": {
+        "fraction": "1/88",
+        "points": 1.1363636363636365
+      }
+    },
+    {
+      "compressed": 12984,
+      "damage": [
+        28840,
+        41003
+      ],
+      "file": "sum",
+      "key": "sum-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/88",
+        "points": 1.1363636363636365
+      }
+    },
+    {
+      "compressed": 12984,
+      "damage": [
+        51908,
+        76849
+      ],
+      "file": "sum",
+      "key": "sum-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/88",
+        "points": 1.1363636363636365
+      }
+    },
+    {
+      "compressed": 52555,
+      "damage": [
+        68774,
+        418447
+      ],
+      "file": "ptt5",
+      "key": "ptt5-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 6,
+      "width_contribution": {
+        "fraction": "1/99",
+        "points": 1.0101010101010102
+      }
+    },
+    {
+      "compressed": 56459,
+      "damage": [
+        172404,
+        333683
+      ],
+      "file": "ptt5",
+      "key": "ptt5-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 7,
+      "width_contribution": {
+        "fraction": "1/99",
+        "points": 1.0101010101010102
+      }
+    },
+    {
+      "compressed": 3045,
+      "damage": [
+        13312,
+        13772
+      ],
+      "file": "fields.c",
+      "key": "fields.c-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 7,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 3045,
+      "damage": [
+        13104,
+        23625
+      ],
+      "file": "fields.c",
+      "key": "fields.c-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 3045,
+      "damage": [
+        7471,
+        16179
+      ],
+      "file": "fields.c",
+      "key": "fields.c-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 11,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 3045,
+      "damage": [
+        11789,
+        21679
+      ],
+      "file": "fields.c",
+      "key": "fields.c-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 3116,
+      "damage": [
+        12114,
+        13088
+      ],
+      "file": "fields.c",
+      "key": "fields.c-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 5,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 3116,
+      "damage": [
+        10821,
+        24754
+      ],
+      "file": "fields.c",
+      "key": "fields.c-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 7,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 3116,
+      "damage": [
+        10637,
+        24373
+      ],
+      "file": "fields.c",
+      "key": "fields.c-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 11,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 12412,
+      "damage": [
+        11520,
+        46607
+      ],
+      "file": "sum",
+      "key": "sum-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 7,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 12412,
+      "damage": [
+        82141,
+        82905
+      ],
+      "file": "sum",
+      "key": "sum-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 8,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 12412,
+      "damage": [
+        59437,
+        60049
+      ],
+      "file": "sum",
+      "key": "sum-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 9,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 12412,
+      "damage": [
+        28346,
+        75483
+      ],
+      "file": "sum",
+      "key": "sum-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 11,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 12412,
+      "damage": [
+        6446,
+        93966
+      ],
+      "file": "sum",
+      "key": "sum-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 12,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 12412,
+      "damage": [
+        57964,
+        94764
+      ],
+      "file": "sum",
+      "key": "sum-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 12412,
+      "damage": [
+        37143,
+        71272
+      ],
+      "file": "sum",
+      "key": "sum-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 12984,
+      "damage": [
+        59377,
+        100100
+      ],
+      "file": "sum",
+      "key": "sum-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 3,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 12984,
+      "damage": [
+        60070,
+        79378
+      ],
+      "file": "sum",
+      "key": "sum-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 14,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 12984,
+      "damage": [
+        39269,
+        42574
+      ],
+      "file": "sum",
+      "key": "sum-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/110",
+        "points": 0.9090909090909091
+      }
+    },
+    {
+      "compressed": 7827,
+      "damage": [
+        9995,
+        46773
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 1,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 7827,
+      "damage": [
+        35567,
+        55780
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 7,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 7827,
+      "damage": [
+        13846,
+        51120
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 15,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 7955,
+      "damage": [
+        15686,
+        36266
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 12,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 1705,
+      "damage": [
+        2850,
+        13453
+      ],
+      "file": "xargs.1",
+      "key": "xargs.1-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 2,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 1705,
+      "damage": [
+        10178,
+        11383
+      ],
+      "file": "xargs.1",
+      "key": "xargs.1-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 12,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 1705,
+      "damage": [
+        4307,
+        10061
+      ],
+      "file": "xargs.1",
+      "key": "xargs.1-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 1705,
+      "damage": [
+        2429,
+        11559
+      ],
+      "file": "xargs.1",
+      "key": "xargs.1-whole-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 14,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 1730,
+      "damage": [
+        6603,
+        12272
+      ],
+      "file": "xargs.1",
+      "key": "xargs.1-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 2,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 1730,
+      "damage": [
+        5567,
+        6080
+      ],
+      "file": "xargs.1",
+      "key": "xargs.1-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 5,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 1730,
+      "damage": [
+        5044,
+        9450
+      ],
+      "file": "xargs.1",
+      "key": "xargs.1-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 9,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 1730,
+      "damage": [
+        3872,
+        9352
+      ],
+      "file": "xargs.1",
+      "key": "xargs.1-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 1730,
+      "damage": [
+        7821,
+        9732
+      ],
+      "file": "xargs.1",
+      "key": "xargs.1-whole-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 14,
+      "width_contribution": {
+        "fraction": "1/132",
+        "points": 0.7575757575757576
+      }
+    },
+    {
+      "compressed": 52169,
+      "damage": [
+        3228,
+        270044
+      ],
+      "file": "alice29.txt",
+      "key": "alice29.txt-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 7,
+      "width_contribution": {
+        "fraction": "1/165",
+        "points": 0.6060606060606061
+      }
+    },
+    {
+      "compressed": 52169,
+      "damage": [
+        2187,
+        346712
+      ],
+      "file": "alice29.txt",
+      "key": "alice29.txt-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/165",
+        "points": 0.6060606060606061
+      }
+    },
+    {
+      "compressed": 52169,
+      "damage": [
+        7853,
+        32960
+      ],
+      "file": "alice29.txt",
+      "key": "alice29.txt-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/165",
+        "points": 0.6060606060606061
+      }
+    },
+    {
+      "compressed": 52169,
+      "damage": [
+        160320,
+        390942
+      ],
+      "file": "alice29.txt",
+      "key": "alice29.txt-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/165",
+        "points": 0.6060606060606061
+      }
+    },
+    {
+      "compressed": 54398,
+      "damage": [
+        76231,
+        418717
+      ],
+      "file": "alice29.txt",
+      "key": "alice29.txt-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 1,
+      "width_contribution": {
+        "fraction": "1/165",
+        "points": 0.6060606060606061
+      }
+    },
+    {
+      "compressed": 7827,
+      "damage": [
+        12762,
+        34092
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 3,
+      "width_contribution": {
+        "fraction": "1/275",
+        "points": 0.36363636363636365
+      }
+    },
+    {
+      "compressed": 7827,
+      "damage": [
+        1599,
+        35823
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 5,
+      "width_contribution": {
+        "fraction": "1/275",
+        "points": 0.36363636363636365
+      }
+    },
+    {
+      "compressed": 7827,
+      "damage": [
+        9234,
+        47778
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 8,
+      "width_contribution": {
+        "fraction": "1/275",
+        "points": 0.36363636363636365
+      }
+    },
+    {
+      "compressed": 7827,
+      "damage": [
+        17417,
+        47831
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 9,
+      "width_contribution": {
+        "fraction": "1/275",
+        "points": 0.36363636363636365
+      }
+    },
+    {
+      "compressed": 7827,
+      "damage": [
+        6370,
+        14663
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 12,
+      "width_contribution": {
+        "fraction": "1/275",
+        "points": 0.36363636363636365
+      }
+    },
+    {
+      "compressed": 7955,
+      "damage": [
+        241,
+        28782
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 8,
+      "width_contribution": {
+        "fraction": "1/275",
+        "points": 0.36363636363636365
+      }
+    },
+    {
+      "compressed": 7955,
+      "damage": [
+        26112,
+        49623
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/275",
+        "points": 0.36363636363636365
+      }
+    },
+    {
+      "compressed": 7955,
+      "damage": [
+        13361,
+        57707
+      ],
+      "file": "cp.html",
+      "key": "cp.html-whole-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/275",
+        "points": 0.36363636363636365
+      }
+    },
+    {
+      "compressed": 10187,
+      "damage": [
+        42618,
+        61626
+      ],
+      "file": "sao",
+      "key": "sao-10k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 6,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 10187,
+      "damage": [
+        7249,
+        77770
+      ],
+      "file": "sao",
+      "key": "sao-10k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 9,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 10187,
+      "damage": [
+        4054,
+        10248
+      ],
+      "file": "sao",
+      "key": "sao-10k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 15,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        29901,
+        29998
+      ],
+      "file": "sao",
+      "key": "sao-10k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 2,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        5467,
+        48375
+      ],
+      "file": "sao",
+      "key": "sao-10k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 4,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        15683,
+        60095
+      ],
+      "file": "sao",
+      "key": "sao-10k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 256000,
+      "damage": [
+        644362,
+        886969
+      ],
+      "file": "sao",
+      "key": "sao-250k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 1,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 30420,
+      "damage": [
+        7103,
+        24371
+      ],
+      "file": "sao",
+      "key": "sao-30k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 30420,
+      "damage": [
+        7512,
+        74408
+      ],
+      "file": "sao",
+      "key": "sao-30k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 15,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 30719,
+      "damage": [
+        33675,
+        126914
+      ],
+      "file": "sao",
+      "key": "sao-30k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 12,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 30719,
+      "damage": [
+        6292,
+        241937
+      ],
+      "file": "sao",
+      "key": "sao-30k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 15,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 60539,
+      "damage": [
+        264807,
+        379128
+      ],
+      "file": "sao",
+      "key": "sao-60k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 11,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 60539,
+      "damage": [
+        135061,
+        259655
+      ],
+      "file": "sao",
+      "key": "sao-60k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 15,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 61439,
+      "damage": [
+        82544,
+        393082
+      ],
+      "file": "sao",
+      "key": "sao-60k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 6,
+      "width_contribution": {
+        "fraction": "1/297",
+        "points": 0.3367003367003367
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        4563,
+        27186
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 3,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        13128,
+        57817
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 12,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        1261,
+        30863
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 14,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        13848,
+        23150
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 4,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        28066,
+        34605
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 122880,
+      "damage": [
+        71743,
+        799980
+      ],
+      "file": "dickens",
+      "key": "dickens-120k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 8,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 122880,
+      "damage": [
+        227666,
+        710889
+      ],
+      "file": "dickens",
+      "key": "dickens-120k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 122880,
+      "damage": [
+        13193,
+        535622
+      ],
+      "file": "dickens",
+      "key": "dickens-120k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 15,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 256000,
+      "damage": [
+        65612,
+        121314
+      ],
+      "file": "dickens",
+      "key": "dickens-250k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 3,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 256000,
+      "damage": [
+        95089,
+        1513536
+      ],
+      "file": "dickens",
+      "key": "dickens-250k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 29530,
+      "damage": [
+        6179,
+        149270
+      ],
+      "file": "dickens",
+      "key": "dickens-30k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 4,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 29530,
+      "damage": [
+        11412,
+        210895
+      ],
+      "file": "dickens",
+      "key": "dickens-30k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 7,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 30720,
+      "damage": [
+        26224,
+        48505
+      ],
+      "file": "dickens",
+      "key": "dickens-30k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 2,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 30720,
+      "damage": [
+        47422,
+        222094
+      ],
+      "file": "dickens",
+      "key": "dickens-30k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 30720,
+      "damage": [
+        2686,
+        35929
+      ],
+      "file": "dickens",
+      "key": "dickens-30k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 58712,
+      "damage": [
+        12733,
+        80820
+      ],
+      "file": "dickens",
+      "key": "dickens-60k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 9,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 58712,
+      "damage": [
+        41302,
+        222022
+      ],
+      "file": "dickens",
+      "key": "dickens-60k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 12,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 58712,
+      "damage": [
+        87797,
+        289355
+      ],
+      "file": "dickens",
+      "key": "dickens-60k-7zip",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 61440,
+      "damage": [
+        52435,
+        239168
+      ],
+      "file": "dickens",
+      "key": "dickens-60k-zlib",
+      "state": "syntax-error",
+      "status_that_raises_lower_bound": "unique",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/319",
+        "points": 0.31347962382445144
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        71310,
+        75770
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 4,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        11474,
+        25336
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 6,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        39695,
+        67960
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 7,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        19373,
+        52064
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 8,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        5538,
+        52311
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        53806,
+        75651
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 11,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        14553,
+        42163
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        59383,
+        60810
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 15,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10010,
+      "damage": [
+        62827,
+        79655
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        21813,
+        72654
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 1,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        39841,
+        65267
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 7,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        16107,
+        25214
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 8,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        2383,
+        2829
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 11,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        2786,
+        20073
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        60828,
+        76264
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 15,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        15340,
+        22822
+      ],
+      "file": "dickens",
+      "key": "dickens-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 29530,
+      "damage": [
+        68806,
+        167848
+      ],
+      "file": "dickens",
+      "key": "dickens-30k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 29530,
+      "damage": [
+        34391,
+        212771
+      ],
+      "file": "dickens",
+      "key": "dickens-30k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 30720,
+      "damage": [
+        115412,
+        159163
+      ],
+      "file": "dickens",
+      "key": "dickens-30k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 1,
+      "width_contribution": {
+        "fraction": "1/847",
+        "points": 0.1180637544273908
+      }
+    },
+    {
+      "compressed": 10187,
+      "damage": [
+        59239,
+        70094
+      ],
+      "file": "sao",
+      "key": "sao-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 1,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10187,
+      "damage": [
+        4301,
+        14752
+      ],
+      "file": "sao",
+      "key": "sao-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 4,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10187,
+      "damage": [
+        47491,
+        56842
+      ],
+      "file": "sao",
+      "key": "sao-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 5,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10187,
+      "damage": [
+        3562,
+        75486
+      ],
+      "file": "sao",
+      "key": "sao-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 10,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10187,
+      "damage": [
+        71711,
+        73480
+      ],
+      "file": "sao",
+      "key": "sao-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 11,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10187,
+      "damage": [
+        8187,
+        11994
+      ],
+      "file": "sao",
+      "key": "sao-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 12,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10187,
+      "damage": [
+        9215,
+        22990
+      ],
+      "file": "sao",
+      "key": "sao-10k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        53357,
+        73411
+      ],
+      "file": "sao",
+      "key": "sao-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 1,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        6110,
+        69594
+      ],
+      "file": "sao",
+      "key": "sao-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 6,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        58602,
+        74146
+      ],
+      "file": "sao",
+      "key": "sao-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 8,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        61762,
+        66138
+      ],
+      "file": "sao",
+      "key": "sao-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 12,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        7162,
+        24679
+      ],
+      "file": "sao",
+      "key": "sao-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 13,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 10240,
+      "damage": [
+        52372,
+        55248
+      ],
+      "file": "sao",
+      "key": "sao-10k-zlib",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 16,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    },
+    {
+      "compressed": 30420,
+      "damage": [
+        122635,
+        178369
+      ],
+      "file": "sao",
+      "key": "sao-30k-7zip",
+      "state": "size-preserving",
+      "status_that_raises_lower_bound": "ambiguous",
+      "trial": 3,
+      "width_contribution": {
+        "fraction": "1/1122",
+        "points": 0.08912655971479501
+      }
+    }
+  ],
+  "width_by_state": {
+    "size-preserving": {
+      "fraction": "82921/287980",
+      "points": 28.794013473157857
+    },
+    "syntax-error": {
+      "fraction": "375781/861300",
+      "points": 43.62951352606525
+    }
+  }
+}

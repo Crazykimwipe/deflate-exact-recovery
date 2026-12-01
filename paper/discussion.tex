@@ -3,15 +3,49 @@ There are two ways to ask whether a repair is correct. A source-specific guarant
 
 The syndrome of a compressed-bit flip depends on what the decoder reads and copies. Two flips with the same individual syndrome can therefore change the joint checksum. Equal-syndrome joins supply candidates for verification. A length-preserving pair with a nonzero four-way difference establishes failure of additivity; attributing that difference to a particular copy edge requires the local hypotheses of the interaction theorem. Changes in Huffman tokenization can also alter the output. The census counts the checksum effects for every joined pair but does not trace their individual causes.
 
-In the pooled five-second trials, every assignment of the remaining cases gives a higher ambiguity fraction after length-preserving damage than after syntax failure. The comparison need not hold for an equally weighted source file. The 880 observations share thirteen source files. Repeated prefixes and two writers give controlled comparisons within files, and the selected midpoint controls deliberately oversample ambiguous locations. Neither design estimates the frequency of storage failures in deployment. Parser acceptance adds evidence about document structure; the forensic question of which bytes were archived still depends on the assumed source model. An independently stored digest would supply additional information. Appendix~\ref{sec:placement} quantifies how the location of additional check bits changes a universal recovery guarantee.
+The same 880 observations give a positive lower bound with equal file
+weights after the follow-up. The equal-encoding and Calgary intervals show
+how this conclusion depends on the observed files, the weighting and the
+available decisions. The intended estimand concerns uniformly chosen
+two-bit damage, and the selected midpoint controls deliberately oversample
+ambiguous locations. The bounds do not model storage failures in deployment.
+Parser acceptance adds evidence about document structure. Identification of
+the historical bytes still depends on the assumed source model.
+Appendix~\ref{sec:placement} quantifies how the location of additional check
+bits changes a universal recovery guarantee.
 
-The algorithms assume intact entry boundaries and metadata and at most two payload flips. General two-bit searches can still require quadratic enumeration. Insertions, erased sectors, encryption and damaged directories fall outside the model. The third-shell pilot measures admission by length only. A proof of uniqueness relies on the implementation covering the full search; an ambiguity claim can be checked by replaying two witnesses.
+Recovery of a legacy entry assumes intact bounds and metadata and at most two payload flips. General two-bit searches can still require quadratic enumeration. Insertions, erased sectors, encryption and damaged directories fall outside that recovery model. The whole-file writing profile can protect directory bits when the file extent is known. The third-shell pilot measures admission by length only. A proof of uniqueness relies on the implementation covering the full search; an ambiguity claim can be checked by replaying two witnesses.
 
 \section{Conclusion}
-For 33 of 55 ordinary corpus representations, a different plaintext satisfying the same ZIP checks lies exactly two compressed bits away. Six smaller representations instead guarantee correction of every single flip. In the 20-block PDF entry, the first two repairs both passed the checks and both differed from the historical original. Reporting whether any other plaintext remains possible makes these recovery outcomes distinguishable.
+A writer that knows the file is intact can sometimes use the otherwise
+unused tails of its DEFLATE members to protect every physical ZIP bit.
+The binary rank test determines whether the specified changes suffice.
+It produced a two-error-correcting file of exactly the original length
+for all four pilot packages and 22 of 24 subsequent releases using only
+end-of-member bits. A targeted extension to equal-width copy choices
+protected the two remaining releases. The decoder
+can restore a damaged central directory without first reading it.
+For archives already written without such a convention, correctness
+depends on which other plaintexts are consistent with the observation.
+
+For 33 of 55 ordinary corpus representations, a different plaintext
+satisfying the same ZIP checks lies exactly two compressed bits away.
+Six smaller representations guarantee correction of every single flip.
+For every certified two-flip ambiguity in both random-damage cohorts,
+an alternative required two repair bits disjoint from the planted errors.
+The exact writer test substantially reduced the disclosed alternatives
+for the archival text and binary workload. In the 20-block PDF entry,
+nearly all disclosed alternatives could still be produced by the
+historical writer within two flips of the received payload.
+A replayable pair certifies ambiguity. Identification within the error
+model requires full coverage and a single surviving plaintext.
 
 \paragraph{Code and data availability.}
-The \href{https://github.com/Crazykimwipe/deflate-exact-recovery/tree/expanded-validation}{project repository} provides the measurement rows, replayable witnesses, independent decoders and plotting code. Appendix~\ref{app:reproduce} gives the reproduction procedure.
+The research artifact accompanying this manuscript contains the
+measurement rows, replayable witnesses, independent decoders and
+plotting code. The earlier legacy-entry work is available in the
+\href{https://github.com/Crazykimwipe/deflate-exact-recovery/tree/expanded-validation}{project repository}.
+Appendix~\ref{app:reproduce} gives the reproduction procedure.
 
 \paragraph{Acknowledgments.}
 OpenAI Codex assisted in the algorithms, constructions, proofs, implementation, literature search, experiments and manuscript. Anthropic Claude Opus reviewed the study plan, the local CRC index, the one-bit examples and the corpus distance argument. Its comments led to mixed-registration mutation tests, separate certificates for lower distance bounds, and a distinction between overlapping-copy propagation and prescribed local changes. Experimental values were obtained by executing the archived programs.

@@ -1,0 +1,86 @@
+{
+  "cohort": "archive",
+  "variants": [
+    "zlib-1",
+    "zlib-2",
+    "zlib-3",
+    "zlib-4",
+    "zlib-5",
+    "zlib-6",
+    "zlib-7",
+    "zlib-8",
+    "zlib-9",
+    "7zip-5"
+  ],
+  "summary": {
+    "archive_historical": {
+      "total": 175,
+      "known_writer_accepts": 175,
+      "catalogue_accepts": 175,
+      "verified_against_full_zlib": 175
+    },
+    "archive_alternative": {
+      "total": 320,
+      "known_writer_accepts": 47,
+      "catalogue_accepts": 47,
+      "verified_against_full_zlib": 53
+    },
+    "pdf_alternative": {
+      "total": 719,
+      "known_writer_accepts": 692,
+      "catalogue_accepts": 692,
+      "verified_against_full_zlib": 692
+    },
+    "pdf_three_inspectors_alternative": {
+      "total": 515,
+      "known_writer_accepts": 509,
+      "catalogue_accepts": 509,
+      "verified_against_full_zlib": 509
+    },
+    "pdf_historical": {
+      "total": 1,
+      "known_writer_accepts": 1,
+      "catalogue_accepts": 1,
+      "verified_against_full_zlib": 1
+    },
+    "dickens-midpoint_historical": {
+      "total": 1,
+      "known_writer_accepts": 1,
+      "catalogue_accepts": 1,
+      "verified_against_full_zlib": 1
+    },
+    "dickens-midpoint_alternative": {
+      "total": 1,
+      "known_writer_accepts": 0,
+      "catalogue_accepts": 0,
+      "verified_against_full_zlib": 0
+    },
+    "clean_historical": {
+      "total": 55,
+      "known_writer_accepts": 55,
+      "catalogue_accepts": 55,
+      "verified_against_full_zlib": 55
+    },
+    "clean_alternative": {
+      "total": 4240,
+      "known_writer_accepts": 773,
+      "catalogue_accepts": 773,
+      "verified_against_full_zlib": 849
+    },
+    "clean_distinct_plaintext_per_encoding": {
+      "total": 4223,
+      "known_writer_accepts": 773,
+      "catalogue_accepts": 773,
+      "verified_against_full_zlib": 849
+    }
+  },
+  "rows": 5512,
+  "zlib": "1.2.11",
+  "sevenzip": "7-Zip [64] 16.02 : Copyright (c) 1999-2016 Igor Pavlov : 2016-05-21",
+  "python": "3.10.12",
+  "plan_sha256": "7e737c2d3cb5970d2eee2753782771c0f489a774acdf6db7ed927a1a6e4d2ca9",
+  "workers": 6,
+  "resumed_rows": 956,
+  "prefix_helper": "7a6d37e0b62d6c2b5851af67eb0efc7853d0badd2d39f04183949142d816da78",
+  "wall_seconds_this_process": 413.676071738
+}

@@ -75,6 +75,74 @@ python3 validation/review_summary.py --tex > paper/corpus-deadlines.tex
 python3 validation/phase_verify.py "$cache" --trials validation/phase-five.jsonl
 ~~~
 
+## Within-file analysis and Calgary replication
+
+The [frozen analysis and baseline](MATCHED-PLAN.md) lists the initial HEAD and input hashes, estimand, selection rules and budgets. [The audit](matched-audit.json) derives both published deadline tables independently from the trial logs. It records the exact bounds and every unresolved row's contribution before and after the [122 additional runs](matched-followup.jsonl). The [Calgary rows](calgary-matched.jsonl) come from different files and stay separate. The [Calgary manifest and summary](calgary-matched.json) identify the exact prefixes, payloads and tool versions. The maintainer tarball includes four retired files (paper3 through paper6). The frozen experiment uses the 14 files in the current corpus listing.
+
+Use fresh output paths for the time-limited runs. The original Windows run used Python 3.13.5. On a different writer version compare the manifest before treating the compressed bit positions as identical. Both time-limited studies used CPU-only workers started from fresh processes and a separate scorer. On Linux, the coverage and endpoint checks need g++, the zlib development headers and the libdeflate shared library.
+
+~~~sh
+python3 validation/matched_audit.py --followup validation/matched-followup.jsonl
+python3 validation/matched_trials.py frozen "$cache" "$cache/matched-followup.jsonl"
+curl -fL https://corpus.canterbury.ac.nz/resources/calgary.tar.gz -o "$cache/calgary.tar.gz"
+python3 validation/matched_trials.py calgary "$cache/calgary.tar.gz" "$cache/calgary-matched.jsonl"
+python3 validation/matched_coverage.py "$cache/matched-coverage.json"
+python3 validation/matched_geometry.py "$cache" --followup validation/matched-followup.jsonl --output "$cache/matched-geometry.json"
+python3 validation/matched_distance.py "$cache" "$cache/matched-distance.jsonl" --geometry "$cache/matched-geometry.json"
+python3 validation/matched_distance.py "$cache" "$cache/matched-distance-oracle.jsonl" --geometry "$cache/matched-geometry.json" --oracle-control
+python3 validation/matched_distance.py "$cache" "$cache/matched-distance-oracle-full.jsonl" --geometry "$cache/matched-geometry.json" --extended-oracle-control
+~~~
+
+[The coverage record](matched-coverage.json) contains all tested input bytes, branch omissions and affected plaintexts. [The endpoint audit](matched-geometry.json) includes the independently replayed witnesses and the finite checks of the shell formula. The [supplementary distance check](MATCHED-DISTANCE.md) takes the audited ambiguous cases and uses three complete radius-one searches to exclude closer alternatives for a given observation. This calculation uses the planted damage locations only on the scoring side. The [525 decisions](matched-distance.jsonl) and the [independent control budget](MATCHED-DISTANCE-CONTROL.md) are recorded separately.
+
+## Disjoint repairs and writer consistency
+
+[The follow-up plan](FOLLOWUP-PLAN.md) specifies the disjoint-pair sampling
+seed, settings catalogue, scoring separation and targeted budget.
+[The priority record](priority-results.json) gives before and after
+intervals and the remaining cases with their compressed sizes, failure
+positions and contribution to width. [The disjoint-pair archive
+rows](disjoint-archive.jsonl) and [Calgary rows](disjoint-calgary.jsonl)
+include the structural pass count, CRC matches and the exact ceiling
+implied by the certified fatal prefix. The ceiling is a property of a
+fixed received payload. The measured differences across strata are
+descriptive.
+
+Run these from the repository root. Use the archived Windows Python
+and zlib 1.3.1 for the Calgary payloads and the two priority cohorts.
+The latter expects the frozen raw files under the cache's `entries`
+directory. Use fresh output paths or a separate checkout.
+
+~~~sh
+python validation/disjoint_pairs.py archive "$cache" "$cache/disjoint-archive.jsonl"
+python validation/disjoint_pairs.py calgary "$cache/calgary.tar.gz" "$cache/disjoint-calgary.jsonl"
+python validation/prioritize_syntax.py "$cache" "$cache/calgary.tar.gz" "$cache"
+python validation/matched_distance.py "$cache/calgary.tar.gz" "$cache/calgary-distance.jsonl" --calgary --additional "$cache/priority-calgary.jsonl"
+python validation/writer_consistency.py calgary "$cache/calgary.tar.gz" "$cache/writer-calgary.jsonl" --seven "$sevenzip" --additional "$cache/priority-calgary.jsonl"
+~~~
+
+Run the archival writer study on Ubuntu 22.04 with the exact zlib and
+p7zip versions identified in the plan. Without the optional helper the
+writer script uses full one-shot zlib output throughout.
+
+~~~sh
+cc -O3 -shared -fPIC validation/writer_prefix.c -o "$cache/writer-prefix.so" -lz
+python3 validation/writer_prefix_checks.py "$cache/writer-prefix.so" "$cache/writer-prefix-checks.json"
+python3 validation/writer_consistency.py archive "$cache" "$cache/writer-archive.jsonl" --helper "$cache/writer-prefix.so"
+~~~
+
+The [archive](writer-archive.jsonl) and [Calgary](writer-calgary.jsonl)
+writer tables retain every tested candidate and acceptance mask. To
+rebuild the representative ZIPs, place both writer JSONL files under
+`validation` in a separate checkout and run the following with
+Windows Python and the original Calgary writer version. The scorer
+supplies only the candidate, received bytes, length and CRC to each
+writer worker.
+
+~~~sh
+python validation/writer_witnesses.py "$cache" "$cache/calgary.tar.gz" "$cache/writer-witnesses"
+~~~
+
 ## Published comparators
 
 Barral and colleagues published a SquashFS repair utility using a zlib wrapper and Adler-32. Their release identifies the original flash dump by digest. We ran their program on our ten damaged, wrapped small fragments, and independently enumerated the same wrapper-inclusive masks. ZIP evidence is checked with the separate ZIP comparator. Each execution uses a fresh working directory.
@@ -105,3 +173,5 @@ python3 certify.py validation/witnesses/dickens-received.zip --radius 1
 python3 certify.py validation/witnesses/dickens-received.zip --replay 127076
 python3 certify.py validation/witnesses/dickens-received.zip --replay 222054
 ~~~
+The write-time experiment, its fixed release cohorts, and the whole-file
+two-bit code are described in [REPRESENTATION.md](REPRESENTATION.md).
