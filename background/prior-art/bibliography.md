@@ -1,5 +1,10 @@
 # 引用用書誌
 
+- H. Barral, G.-A. Jaloyan, F. Thomas-Brans, M. Regnery, R. Géraud-Stewart, T. Heckmann, T. Souvignet, D. Naccache (2022). “A forensic analysis of the Google Home: repairing compressed data without error correction.” *Forensic Science International: Digital Investigation* 42–43, 301437. [DOI](https://doi.org/10.1016/j.fsidi.2022.301437)
+- G. Wang, H. Peng, Y. Tang (2019). “Repair and Restoration of Corrupted LZSS Files.” *IEEE Access* 7, 9558–9565. 符号化時の自由度を使ったLZSS修復。 [DOI](https://doi.org/10.1109/ACCESS.2019.2891764)
+- R. Arnold and T. Bell (1997). “A corpus for the evaluation of lossless compression algorithms.” *Data Compression Conference*, 201–210. [DOI](https://doi.org/10.1109/DCC.1997.582019)
+- S. Deorowicz (2003). *Silesia Compression Corpus*. DickensとSAOの公表サイズ・MD5を含むデータ配布元。 [一次資料](https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia)
+
 取得・版照合日 2026-12-01 JST。PDF のページは刊行版の刷りページ。ローカルの行位置は [調査地図](map.md) を参照。
 
 ## 文献・仕様

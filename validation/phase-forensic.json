@@ -1,0 +1,17 @@
+{
+  "historical_sha256": "b04179e9a83245641c7b1eee79a96c20c40696016666565c877223b12be25953",
+  "alternative_sha256": "625239230ccff3709280425c4bae97f07a31bd188c3d1f143b75e11c9c0d836a",
+  "comparator_sha256": "625239230ccff3709280425c4bae97f07a31bd188c3d1f143b75e11c9c0d836a",
+  "exit": 0,
+  "crc32": "158302b5",
+  "file_size": 77324,
+  "verified_masks": [
+    [
+      127076
+    ],
+    [
+      222054
+    ]
+  ],
+  "classifier": "ambiguous"
+}

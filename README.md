@@ -1,8 +1,20 @@
-# Exact plaintext recovery from two bit flips in a ZIP entry
+# How many compressed bit errors can a ZIP entry correct?
 
-[Read the research manuscript (PDF)](paper/paper.pdf) · [日本語の使い方](README.ja.md) · [Download the tested Windows/Linux kit](downloads/deflate-exact-recovery.zip)
+[Research paper (PDF)](paper/paper.pdf) · [Corpus results and reproduction](validation/PHASE.md) · [日本語](README.ja.md)
+
+Python's ordinary ZIP writer compressed 77,324 bytes of Dickens into a 30,720-byte payload. Two different one-bit repairs of the same damaged entry pass the original size and CRC-32 checks. A conventional repair tool returned the alternate text. The original, observation and alternative are available for byte-for-byte comparison. [Independent replay](validation/phase-forensic.json)
+
+On an archived 323,175-byte multiblock PDF payload, **720 different outputs** pass the ZIP checks at exactly two flips. The retained original is one of them. Every listed repair can be checked directly on the received ZIP. [720 witnesses](validation/pdf-witnesses.csv) · [Offline verifier](validation/pdf_replay.py)
+
+Across 55 Canterbury and Silesia entries, complete searches classified every clean entry and every randomly one-bit-damaged entry as unique at radius one. For **33 of the 55 original encodings**, two other facts settle their worst-case guarantee: no different plaintext lies one bit away, and one lies exactly two bits away. Each therefore has some one-bit observation for which the original cannot be identified. Six smaller encodings guarantee recovery after any single flip and have an ambiguous two-bit observation. The classification of a particular received file depends on its actual bits. [Per-source bounds](validation/phase-radius.csv)
 
 Given one unencrypted method-8 ZIP entry with intact boundaries, sizes and original CRC-32, this tool determines whether **all repairs within two unknown payload bit flips give the same plaintext**. It can start from a stream that fails to inflate. It takes no original, external hash or compressor settings.
+
+~~~sh
+python certify.py validation/witnesses/dickens-received.zip --radius 1
+~~~
+
+The two returned bit indices are 127076 and 222054, relative to the compressed payload. The second recovers the historical bytes. A full one-bit traversal supports multiple blocks and received data that expands to a different size. At two bits the large-entry finder can prove ambiguity with two witnesses while whole-ball searches may time out. Of 880 uniformly two-bit-damaged corpus entries at 0.5 seconds each, 133 were certified unique, 94 ambiguous and 653 unresolved. [Per-observation results](validation/phase-two.jsonl)
 
 A [179-byte ZIP made by the standard Python writer](validation/witnesses/stock-dynamic-a.zip) passes the ordinary CRC check. Even if exactly one bit changed and the writer is known, three different originals remain. The [expanded study and reproduction instructions](validation/README.md) include all three repairs, a 117-byte seven-plaintext example, an independent bit-serial enumerator, and 567 measured method/archive runs. Under a two-second limit the classifier finished 46 of 81 cases, versus 19 by unpruned search.
 
@@ -19,7 +31,7 @@ With the unmodified one-shot default ZIP writer, a [3,858-byte archive](validati
 
 Computing trusted check bits before or after compression leads to different zero-error guarantees. For 32,769-byte plaintexts in the constructed family, arbitrary legal encodings require at least 10,891 additional plaintext-derived bits beyond the ordinary CRC, whereas 19 compressed-payload check bits suffice for any single flip at the same length. With a specified restartable zlib writer, a [2,790-byte ZIP](validation/witnesses/restart-list.zip) has at least 4,561 compatible originals within two flips. [Proof and assumptions](paper/side-information.tex) · [Re-encoding results and no-flush control](validation/restart_records.json)
 
-Twenty of 21 primary cases were classified within eight seconds on one CPU process, compared with ten by unpruned enumeration. On a uniformly corrupted 1,214-byte payload, both methods established uniqueness, in 0.2165 and 90.3433 seconds. Results vary with error location. A different 2,134-byte payload remained unresolved after 60 seconds, and a 323,175-byte multiblock PDF remained unresolved after eight seconds. [Per-case measurements](bench/comparison.csv) · [Full evaluation](RESULTS.md)
+In the earlier benchmark, the classifier completed 20 of 21 primary cases within eight seconds on one CPU process. Unpruned enumeration completed ten. On a uniformly corrupted 1,214-byte payload the two methods established uniqueness in 0.2165 and 90.3433 seconds. A different 2,134-byte payload remained unresolved after 60 seconds. The earlier eight-second timeout on the multiblock PDF motivated the cross-block search that now demonstrates its ambiguity. [Earlier measurements](bench/comparison.csv) · [Full evaluation](RESULTS.md)
 
 CRC-assisted list decoding and DEFLATE repair both have precedents. The specific research question here is complete classification at a compressed-bit radius using a checksum of the expanded bytes. The method combines a suffix-length index with a CRC correction for interactions through LZ copies. In the [22-byte regression example](examples/copy-interaction.zip), omitting the interaction would discard the unique answer. The literature search and the comparison with the pinned upstream repair tool support this narrower claim. [Coverage argument](PROOF.md) · [Prior-art assessment](background/prior-art/assessment.md) · [Bibliography](background/prior-art/bibliography.md)
 

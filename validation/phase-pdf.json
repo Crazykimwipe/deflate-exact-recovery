@@ -1,0 +1,28 @@
+{
+  "source": "zipfile-pdf",
+  "received_sha256": "ba8cfcc7b0e46b2eedd0d11d61d46e645dfb87005bb1fef15bbecaead4ac3b23",
+  "blocks": 20,
+  "compressed": 323175,
+  "size": 328757,
+  "cross_block_copy_bytes": 1920,
+  "literal_edits": 2525607,
+  "all_verified_distinct_literal_pairs": 720,
+  "original_in_literal_list": true,
+  "distinct_lower": 720,
+  "original_mask": [
+    54980,
+    905721
+  ],
+  "first_two": [
+    [
+      46728,
+      49689
+    ],
+    [
+      86135,
+      91597
+    ]
+  ],
+  "time_to_ambiguity_s": 0.11694523700000037,
+  "certificate_sha256": "906a99dbe44221f1f7528c0522757e2dfd2b8744cf8d96f8419bd1409a5ef428"
+}

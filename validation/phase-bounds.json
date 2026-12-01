@@ -1,0 +1,155 @@
+[
+  {
+    "key": "alice29.txt-pilot160-zlib",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 0.009114993999901344,
+    "bit_masks": [
+      []
+    ]
+  },
+  {
+    "key": "cp.html-pilot160-zlib",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 0.007421333000024788,
+    "bit_masks": [
+      []
+    ]
+  },
+  {
+    "key": "fields.c-pilot160-zlib",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 0.04901992700001756,
+    "bit_masks": [
+      []
+    ]
+  },
+  {
+    "key": "grammar.lsp-whole-zlib",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 3.3586391830000366,
+    "bit_masks": [
+      []
+    ]
+  },
+  {
+    "key": "grammar.lsp-whole-7zip",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 3.0342313329999797,
+    "bit_masks": [
+      []
+    ]
+  },
+  {
+    "key": "ptt5-pilot160-zlib",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 0.003311776000032296,
+    "bit_masks": [
+      []
+    ]
+  },
+  {
+    "key": "ptt5-pilot160-zlib",
+    "radius": 4,
+    "method": "bit-serial exhaustive",
+    "shells": [
+      {
+        "k": 0,
+        "masks": 1,
+        "changed": 0,
+        "aliases": 1,
+        "other_matching_crc": []
+      },
+      {
+        "k": 1,
+        "masks": 48,
+        "changed": 12,
+        "aliases": 5,
+        "other_matching_crc": []
+      },
+      {
+        "k": 2,
+        "masks": 1128,
+        "changed": 132,
+        "aliases": 10,
+        "other_matching_crc": []
+      },
+      {
+        "k": 3,
+        "masks": 17296,
+        "changed": 764,
+        "aliases": 10,
+        "other_matching_crc": []
+      },
+      {
+        "k": 4,
+        "masks": 194580,
+        "changed": 3074,
+        "aliases": 5,
+        "other_matching_crc": []
+      }
+    ],
+    "seconds": 25.208382854999968
+  },
+  {
+    "key": "xargs.1-pilot160-zlib",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 0.04079181600002357,
+    "bit_masks": [
+      []
+    ]
+  },
+  {
+    "key": "dickens-1k-zlib",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 2.2182719859999906,
+    "bit_masks": [
+      []
+    ]
+  },
+  {
+    "key": "dickens-1k-7zip",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 1.8490266009999914,
+    "bit_masks": [
+      []
+    ]
+  },
+  {
+    "key": "sao-1k-zlib",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 2.0446139069999845,
+    "bit_masks": [
+      []
+    ]
+  },
+  {
+    "key": "sao-1k-7zip",
+    "radius": 2,
+    "budget": 45,
+    "status": "unique",
+    "seconds": 2.4204659219999485,
+    "bit_masks": [
+      []
+    ]
+  }
+]

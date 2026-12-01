@@ -1,5 +1,7 @@
 # 探索記録
 
+2026-12-01追補。二系統で、圧縮列の最小距離・CRCシンドロームの用語と、Brown・ZipRec・Canterburyを起点に引用・公開実装を探索した。両系統がBarralら（2022）に到達した。本文、付録、実装、データ取得条件を照合し、実装を取得して10件で再現した。Wangら、Arnold・Bell、Barralらの題名・著者・巻頁はDOI登録情報と照合した。出版社側の前方引用一覧の全件、非公開実装、元ダンプにおける再実験は調査範囲外。世界初の主張は置かない。詳細は[比較評価](assessment.md)に追記した。
+
 ## 0周目
 
 - 論文の用語から “DEFLATE corrupted file recovery”, “CRC syndrome multiple bit correction”, “CRC aided variable length list decoding” を検索。Brown 2011/2013、Boussard 2020、Hedayat–Nosratinia 2005、Malinowski et al. 2007 を起点とした。

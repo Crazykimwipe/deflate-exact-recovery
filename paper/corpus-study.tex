@@ -1,0 +1,223 @@
+\section{Standard ZIPs from two compression corpora}\label{sec:corpus}
+\subsection{Inputs, denominators and budgets}
+We used all eleven complete Canterbury files~\cite{canterbury}, and prefixes of
+the Silesia Dickens text and SAO binary star catalogue~\cite{silesia}.
+For each Silesia source we selected seven prefix lengths targeting
+1, 10, 30, 60, 120, 250 and 500\,KiB of default zlib output, before searching
+for checksum collisions. Both writers received the same bytes. Actual sizes
+are recorded per archive. We used Python 3.10.12 with zlib 1.2.11 and
+p7zip 16.02, Deflate at level 5 with one compression thread. Five
+160-byte Canterbury prefixes compressed with the Python writer supply
+controls for exhaustive small-shell counts. The resulting 55 representations
+come from 13 underlying files; 32 representations have multiple blocks.
+The largest payload is 512,000 bytes. This design intentionally repeats
+sources and uses nested prefixes.
+
+For each source we classify its clean entry and one uniform single-bit
+observation at $k=1$ (12 seconds each). At $k=2$ we classify the clean entry,
+16 independent uniform two-position draws (0.5 seconds per draw), and
+separate positive controls (2 seconds). The clean $k=2$ budget is 2 seconds,
+with a specified 45-second supplementary search for the five tiny prefixes,
+four 1\,KiB archives and both whole Canterbury Lisp archives. Trials use
+distinct physical positions within an error mask, including headers and
+padding. Ground truth and file digests are confined to generation and scoring.
+The received-entry classifier never receives the planted mask. Measurements
+used a Core i5-12400 CPU under Ubuntu 22.04 on WSL2. Timings include the
+scheduler load of the experiment host. Files, seeds, producer versions,
+counters and per-run durations are archived.
+
+\paragraph{Two different collision experiments.}
+For a clean source let $L_{\rm eff}$ count all single-bit edits giving a
+different $N$-byte plaintext, before testing its CRC. The one-bit procedure
+computes each such edit's CRC difference $\sigma_i$. We replay every pair
+with $\sigma_i=\sigma_j$, retaining a silent endpoint only when the
+joint edit really changes the plaintext and preserves both length and CRC.
+The joined family need not contain every silent pair. Separately we select
+up to 768 distinct literal roots, one physical bit per root, with a fixed
+seed. Equal syndromes of pairs in that compatible family certify individual
+ambiguous weight-two observations by Lemma~\ref{lem:count} and the
+construction in Section~\ref{sec:multiblock}. Each disclosed endpoint and
+each disclosed midpoint repair was read as a ZIP entry, strictly inflated
+with zlib, and independently expanded with libdeflate. Distinctness
+was checked by comparing bytes.
+
+\subsection{Where the source radius is settled}
+All 110 radius-one decisions completed as unique, including the 55 randomly
+damaged entries. The longest took 5.15 seconds. Among the clean sources,
+33 admit a different plaintext exactly two bits away and none admits one
+at distance one. For each of those 33, $\delta=2$ exactly. Their guaranteed
+radius is zero even though the sampled one-bit observation of each of
+these same sources was uniquely recovered. For six further sources the complete clean $k=2$ search
+proves $\delta\ge3$ and a four-bit endpoint proves $\delta\le4$. Their
+guaranteed radius is exactly one. These are the four approximately 1\,KiB
+Silesia payloads and both whole Canterbury Lisp payloads.
+
+For the 160-byte prefix of the Canterbury fax, the payload is just six bytes.
+The independent bit-serial decoder tried all 213,053 masks through weight
+four. In the fourth shell alone 3,074 masks changed the output while
+preserving length; none gave the original CRC. This proves $g\ge2$ for this
+specific all-zero prefix. It supplies no two-bit guarantee for the complete
+fax image. Four other tiny prefixes have $g\ge1$ with unresolved upper
+bounds. Ten further sources have $0\le g\le1$, and one has only the
+trivial lower bound. These intervals and certified ambiguity probabilities
+appear for all 55 sources in \code{phase-radius.csv}.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrrrl}\toprule
+Target & \multicolumn{2}{c}{Dickens} & \multicolumn{2}{c}{SAO} & iid probability\\
+KiB & zlib & 7-Zip & zlib & 7-Zip & range across four\\\midrule
+\CorpusSizeRows\bottomrule\end{tabular}
+\caption{Replayed, distinct two-bit masks yielding silent changes to the clean
+source. A zero is a negative result for the scanned joins. The final column
+is a source-level probability under an independent-syndrome model.}\label{tab:phase-size}
+\end{table}
+
+\subsection{Why the birthday curve has limited predictive value}
+The full one-bit census found 26,927,605 content-changing, length-preserving
+edits across the 55 sources. Individual fractions $L_{\rm eff}/B$ ranged
+from 0.250 to 0.713. If the single-edit syndromes were independent uniform
+32-bit words, the birthday approximation for seeing an equal pair would be
+$1-\exp[-L_{\rm eff}^2/2^{33}]$. Summing that probability suggests 33.45
+positive archives; our search produced silent endpoints on 33. This numerical
+agreement concerns a coarse aggregate over related archives. The two events
+are different even within one file.
+
+Of the 130,123 equal-syndrome pairs, 355 failed framing or length, 23 returned
+the unchanged bytes, 125,505 returned changed bytes with a different CRC,
+and 4,240 returned changed bytes with the target CRC. For the 125,505 the
+four-way CRC XOR was necessarily nonzero. On the whole Canterbury fax
+compressed by zlib, only 15 of 69,934 equal-syndrome pairs survived.
+The smallest positive payload in this study was 12,412 bytes, the 7-Zip
+encoding of the Canterbury SPARC file. Table~\ref{tab:phase-size} gives both
+writers on the Silesia size series. The observed sizes bracket witnesses in
+this workload; no universal transition size follows.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig/phase-map.pdf}
+\caption{Observed classification and source collisions. Panels (a,b) use
+the same 880 uniformly damaged entries grouped by size and effective edits.
+Panel (c) compares the iid approximation with the fraction of sources with a
+replayed silent endpoint in each bin. Panel (d) conditions the observed
+two-bit decisions on the received parse. An incomplete search has an unknown
+true list size.}\label{fig:phase}\end{figure}
+
+\subsection{Random damaged entries and constructive controls}
+Of the 880 uniform two-bit observations, 133 were certified unique, 94
+ambiguous and 653 unresolved. Under the tested time limit, 92 of 170
+observations that raised a syntax error were certified unique, compared with
+22 of 290 that still expanded to the declared length
+(Table~\ref{tab:strata}). All 94 witnessed ambiguities occurred in the
+latter stratum. Treating each unresolved observation as either class gives
+bounds on the observed ambiguity fractions of $[0,78/170]$ for syntax
+errors and $[94/290,268/290]$ for size-preserving observations. These
+intervals overlap. The evidence shows a difference in \emph{certified}
+uniqueness rates at the same budget. It leaves the ordering of the true
+conditional ambiguity rates open.
+
+On the 512 uniform observations from multiblock sources we certified 94
+ambiguities and no singletons at this budget. Resampling the 13 source
+files as clusters, retaining all their prefixes, writers and draws, gives
+a 2.5--97.5 percentile range of 0.30--0.63 for the difference in certified
+uniqueness fractions (syntax failure minus size-preserving). This describes
+sensitivity to source composition within the benchmark.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Received state & Entries & Unique & Ambiguous & Unresolved\\\midrule
+\CorpusStateRows\midrule
+\CorpusBlockRows\bottomrule\end{tabular}
+\caption{Top: uniform two-bit observations, classified by actual inflation.
+Framing errors include failure to end at the declared payload boundary.
+Bottom: clean and uniformly damaged radius-two entries by the original
+block count. The two groupings overlap.}\label{tab:strata}
+\end{table}
+
+There is also a distribution-free count for an individual source. For the
+250\,KiB Dickens zlib prefix, 182 silent endpoints cover 364 distinct bit
+positions. Every weight-two mask meeting this set is ambiguous, certifying
+at least 745,405,570 such observations, or 0.0355\% of all two-bit masks.
+This bound includes cases where the other damaged bit invalidates the parse.
+The compatible literal-root subset separately supplied 966 recorded
+midpoints. The classifier found two outputs for the selected midpoint on
+all 48 sources where this subset yielded one. It also found both outputs
+in all 15 controls that forced a reserved first block type and retained a
+second possible original. These constructed controls concern ordinary
+source files, but their damage locations were chosen with knowledge of a
+witness. They are excluded from the 880 uniform trials.
+
+\paragraph{An earlier unresolved PDF.}
+The previous benchmark included a 323,175-byte, 20-block DEFLATE entry
+holding a mathematical paper. Its two uniformly placed errors left the
+radius-two search unresolved after eight seconds. On the identical archived
+input the multiblock finder returned two repairs in 0.117\,s. Enumerating
+the entire distinct-literal-root join at the received stream's CRC residual
+gave \textbf{720 different 328,757-byte outputs}, each at exactly two
+compressed flips and each with ZIP CRC \code{18b9bcc3}. All 720 were
+independently inflated and compared with their individual recorded digests.
+The retained original occurs in the list and neither of the first two
+witnesses equals it. The figure 720 is a lower bound over arbitrary edits.
+Membership requires the specified DEFLATE and ZIP conditions; the count
+does not impose a PDF parser or a document-content prior.
+
+\paragraph{Third-shell pilot.}
+On five prespecified 160-byte prefixes we enumerated every two-bit mask
+and drew 25,000 uniform three-bit masks per source with replacement. For
+the Canterbury Alice prefix, for example, 153,816 of
+294,528 two-bit masks yielded full consumption and the declared length.
+Of the three-bit draws, 9,483 met these conditions, estimating 28.53
+million admissible masks in the whole shell (95\% Hoeffding bounds
+27.88--29.17 million). All five rows and intervals are archived. These are
+zlib length-admission counts, including aliases. Counting draws or dividing
+that count by $2^{32}$ cannot establish a recovery radius.
+
+\subsection{Independent checks, comparators and costs}
+The multiblock one-bit procedure agreed with a separate bit-serial decoder
+on 5,369 full plaintext sets over 129 received streams, including wrong
+sizes, damaged headers, truncated endings and cross-block copies. All 5,127
+entries in the 61 testable clean spectra agreed, including their individual
+syndromes. On a three-part emission (a stored prefix, an overlapping copy
+in the next block, and a subsequent copy), each of 64 cross-block edit
+pairs had a nonzero mixed term. All 64 target repairs were recovered by
+the interaction-aware path. The earlier mixed-registration and decoder
+disagreement tests appear in Section~\ref{sec:validation}.
+
+We ran Barral et al.'s unmodified \code{repairchunk} binary at its published
+revision, using its native zlib wrapper and Adler-32 on the same five small
+payloads. For each prefix one received fragment had a single error and a
+second had two. The candidate counts agreed with independent, wrapper-inclusive
+enumeration in all ten cases. This reproduces the method on matched payloads.
+The original flash dump is identified by hash in their artifact; the dump
+itself was unavailable there. The ZIP experiments use a different checksum,
+exact expanded length, and damage restricted to the raw payload.
+
+On the 30\,KiB Dickens observation, flipping bit 222,054 recovers the
+historical file. Flipping bit 127,076 instead recovers the alternate file.
+At the pinned revision Weinberg's tool returned the latter bytes as a
+complete result. Both repairs pass ordinary ZIP integrity checks and have the
+same one-bit cost. This selected example demonstrates the evidential
+difference between a valid candidate and an identified original. It does
+not estimate the tool's error rate in deployment. Timeouts and returned
+outputs for the full comparator workload are archived.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Variant & Decided / 15 & Whole-entry verifies & Solver s & Max MiB\\\midrule
+\CorpusAblationRows\bottomrule\end{tabular}
+\caption{Paired ablation on 15 prespecified corpus entries, one second per
+method and entry. Times are sums of elapsed solver time; memory is fresh
+process peak RSS. Verification calls exclude locally resolved masks.}
+\end{table}
+The prefix variant uses the failure frontier. Successive variants add suffix
+lengths, a history barrier and local CRC registration. The replay variant
+fully decodes potentially interacting registered pairs; the interaction
+variant evaluates their mixed term. The final variant enables the multiblock
+searches. Completion is sensitive to initialization cost at a short deadline.
+On this matrix the interaction-only variant completed one fewer decision
+than the replay variant; the multiblock variant completed nine and unpruned
+enumeration five. This workload complements the earlier 81-archive ablation.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig/phase-scaling.pdf}
+\caption{One uniformly located bit flip on each of fourteen Silesia zlib
+entries, five-second solver budget. Hollow downward triangles denote
+unresolved searches at the cap. CPU traversal completed all 14 and native
+enumeration four. Peak RSS includes a new Python process.}\label{fig:phase-scale}
+\end{figure}

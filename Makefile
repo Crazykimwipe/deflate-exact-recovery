@@ -1,6 +1,6 @@
 CXX ?= g++
 CXXFLAGS ?= -O3 -std=c++17
-SOURCES = zipcert.cpp deflate_tokens.hpp layout_crc.inc
+SOURCES = zipcert.cpp deflate_tokens.hpp layout_crc.inc literal_roots.hpp single_edit.inc
 
 zipcert.so: $(SOURCES)
 	$(CXX) $(CXXFLAGS) -fPIC -shared zipcert.cpp -lz -o $@
@@ -12,5 +12,7 @@ zipcert.dll: $(SOURCES)
 test: zipcert.so
 	python3 check.py --deep
 	python3 check_archive.py
+	python3 validation/dickens_check.py
+	python3 validation/cross_block.py
 
 .PHONY: test

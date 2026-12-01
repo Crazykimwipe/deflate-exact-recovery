@@ -11,7 +11,7 @@ from mixed import ROOT, replace
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        for f in ("zipcert.cpp","deflate_tokens.hpp","layout_crc.inc","certify.py","extra_distance.py"):
+        for f in ("zipcert.cpp","deflate_tokens.hpp","layout_crc.inc","literal_roots.hpp","single_edit.inc","certify.py","extra_distance.py"):
             shutil.copyfile(ROOT/f,work/f)
         path=work/"zipcert.cpp"
         saved="first_out.assign(out.begin(),out.begin()+size);"

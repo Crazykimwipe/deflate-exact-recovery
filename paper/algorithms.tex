@@ -49,13 +49,17 @@ Injecting the difference at a node propagates it to all its descendants along ba
 
 For disjoint registered regions $A$ then $C$, let $\delta_A(s)$ be the change at an input byte of $C$ due to $A$ alone, zero on literal constants. Let $o_j,n_j$ be the old and new source expressions at each byte $j$ of $C$. Let $\sigma_A,\sigma_C$ denote the CRC differences of the respective single edits.
 
-\begin{lemma}[Two-edit interaction]\label{lem:cross}
-The CRC difference of both edits equals $\sigma_A\xor\sigma_C$ plus the weighted injection of
+\begin{theorem}[Bilinear interaction for a linear checksum on a copy DAG]\label{lem:cross}
+Consider two disjoint edits with the same incoming and outgoing bit and output boundaries as their baseline regions. Assume all four choices of the edit switches $a,b\in\F$ are legal, and the intervening and subsequent copy instructions agree. Let $H$ be any affine checksum at this fixed output length, with the weights of its linear part propagated on the baseline copy DAG. If $\sigma_A,\sigma_C$ are its single-edit differences, then
+\[
+ H(x_{ab})=H(x_{00})\xor a\sigma_A\xor b\sigma_C\xor ab\,J.
+\]
+To obtain $J$, express each old and new source in $C$ as an incoming history position or a literal constant by resolving all internal copies. Apply the weighted injection of
 \[
                      I_j=\delta_A(o_j)\xor\delta_A(n_j)
 \]
 on $C$, using Lemma~\ref{lem:inject}.
-\end{lemma}
+\end{theorem}
 \begin{proof}
 XOR the four expansions obtained with neither edit, each edit separately, and both. Before $C$ every contribution occurs twice. At $j$ the two evaluations of the old expression differ by $\delta_A(o_j)$, and the two evaluations of the new expression differ by $\delta_A(n_j)$. After the rejoin all four paths again follow the same baseline instructions. Applying Lemma~\ref{lem:inject} to their four-way difference proves the assertion.
 \end{proof}

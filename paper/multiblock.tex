@@ -1,0 +1,102 @@
+\section{A complete one-bit search across blocks}\label{sec:multiblock}
+A single edited token often reaches a later token boundary of the received
+parse. When inflation changes length, the two parses can arrive at that same
+bit with different output offsets. This case is common enough to determine
+whether a large entry can be certified. The checksum can still be tested
+locally by aligning the ends of the two outputs.
+
+Let $x$ be a complete baseline expansion of length $M$, possibly different
+from $N$, and let $d=N-M$. Over the target coordinates $0\le k<N$ define a
+reference $v_k=x_{k-d}$ where the subscript exists and zero elsewhere.
+Translate each baseline copy edge by $d$, retaining an edge only when both
+endpoints lie in these coordinates. Its parent map is $\rho$.
+Calculate weights $W_k$ on this translated DAG by the reverse traversal of
+Lemma~\ref{lem:inject}. A missing edge leaves the reference value constant.
+
+\begin{theorem}[CRC after rejoining with a length shift]\label{thm:shift}
+Suppose an edited parse rejoins the original token stream in the same
+block and tables, or rejoins at an identical next-block header. Let $u$ and
+$b$ denote the numbers of candidate and baseline bytes already emitted.
+A legal suffix of total size $N$ requires $u-b=d$. Under this equality
+it is legal precisely when every future copied byte has a nonnegative
+translated source. If $z_0,\ldots,z_{u-1}$ are the actual prefix bytes,
+write $e_k=z_k\xor v_k$. The candidate's CRC differs from $\crc(v)$ by
+\[
+             \bigoplus_{k<u} W_k(e_k\xor e_{\rho(k)}),
+             \qquad e_{\rho(k)}=0\ \text{for a missing edge}.
+\]
+\end{theorem}
+\begin{proof}
+Token lengths in the common suffix are fixed by the input bits and their
+tables. A copy still reads the same distance backwards, so its source
+coordinate is translated by exactly $d$. Overlapping copies read earlier
+positions in this order. Every future literal is unchanged, and every future
+copy inherits its parent's difference. On the already emitted prefix the
+displayed innovations impose the actual differences by induction. Reverse
+propagation to the end of the entry accounts for all later copies and the
+positional CRC contributions. A translated negative source violates the
+history requirement and invalidates the candidate independently of its CRC.
+\end{proof}
+
+Before a changed token, the candidate prefix equals the received parse's
+prefix. Its contribution to the displayed sum is precomputed at every
+possible starting offset. Only the emitted local region then needs to be
+visited. A suffix minimum checks the translated source condition. The
+algorithm records every header and token interval. Each eligible token bit
+is flipped and parsed from the known start. If a branch does not rejoin
+locally, a raw inflater can restart at the block header with the exact
+previous window and the remaining bits of its first byte. Its EOB supplies
+another possible rejoin. Changes to headers and EOB symbols are included.
+The decoder checks final-block status and whole-byte consumption at the end.
+
+If the received parse fails, reaching the same token with the same history
+\emph{length} suffices to repeat its later syntax failure because token
+validity is independent of the byte values. A structurally impossible
+header or code remains impossible at any rejoined history length. A change
+of length can cure a backward distance or a size overrun, so these branches
+receive further decoding. A guard on traced output likewise retains this
+fallback. Unknown or extended-header cases go to the whole-stream verifier.
+Stored-data bits cannot repair a syntax or length failure. Their checksum
+contributions at matching length include copies in subsequent blocks.
+Together these cases partition all zero- and one-bit changes. Implemented
+work limits on a local reparse and index allocation select exact fallback
+paths. Expiration of the shared deadline returns an incomplete decision.
+
+\paragraph{Finding two witnesses without exhausting a large ball.}
+Each stored bit and each Huffman bit that substitutes another literal of the
+same width changes exactly one literal root. All its descendants may lie in
+later blocks. XORing the positional CRC columns over these descendants gives
+a one-bit syndrome. Two edits at distinct roots have disjoint sets of changed
+output positions. A hash lookup for the complement of the current syndrome
+therefore finds matching pairs in expected $O(L+H)$ lookup time for $L$
+such edits and $H$ visited hits, after tracing and computing the weights.
+Whole-stream confirmation costs extra. Choosing at most one physical bit
+per root also makes \emph{every} subset compatible. If two distinct pairs
+$P,Q$ in this selection have equal syndromes, $s\xor P\xor Q$ is a different
+original with the trusted metadata. Both repairs of $s\xor P$ have exactly
+two bits, including when $P$ and $Q$ share one position. The first surviving
+changed root supplies a byte at which the plaintexts differ.
+
+The general one-bit spectrum includes changes to token boundaries and copy
+sources. An equal-syndrome join over this larger list proposes a pair;
+separate inflation determines its validity. A second search tests a
+literal in an earlier block together with a later same-span copy-distance
+change. For a copy of unchanged length $\ell$ and original distance $a$,
+the coefficient for a prescribed change at its $j$th byte is $W_j$ XOR
+$W_{j+a}$ if that child is internal, and $W_j$ otherwise. Collect these
+coefficients at the old and new incoming literal roots. Contracting the
+result with the earlier byte edit evaluates Theorem~\ref{lem:cross}'s
+mixed term, including an overlapping copy. This sparse step costs work
+proportional to the lengths of tested copy edits and the susceptible roots.
+A complementary-syndrome miss from either index excludes no general repair.
+The radius-two procedure returns ambiguity only after strict replay of two
+different outputs. If fewer are found, the exhaustive partition continues
+on the same clock. When one flag edit makes an invalid first header legal,
+the remaining one-bit conditional search also uses the multiblock routine.
+
+The one-bit arrays require $O(B+N+M)$ space within the implementation's
+trace limit. A distribution-free bound still allows $B$ separate inflations
+of cost $O(B+N)$; the rejoin optimization changes actual work on measured
+inputs. For two bits the number of masks can remain quadratic. All
+complexities refer to compressed payload bits $B$ and uncompressed bytes
+$N$ as defined in Section~\ref{sec:radius}.

@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,array,microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={When can a ZIP entry be uniquely recovered? Exact two-bit DEFLATE repair and one-bit checksum ambiguity},
+\hypersetup{pdftitle={How many compressed bit errors can a ZIP entry correct? Source-specific bounds for DEFLATE and CRC-32},
  pdfauthor={Naoki Yoshida},pdfsubject={Bounded-distance recovery in DEFLATE},
  pdfkeywords={DEFLATE, ZIP, CRC-32, list decoding, error correction}}
 \renewcommand{\topfraction}{.9}
@@ -17,27 +17,32 @@
 \newcommand{\wt}{\operatorname{wt}}
 \newcommand{\xor}{\mathbin{\oplus}}
 \newcommand{\code}[1]{\texttt{#1}}
-\title{When can a ZIP entry be uniquely recovered?\\[2pt]\large Exact two-bit DEFLATE repair and one-bit checksum ambiguity}
+\input{corpus-size}
+\input{corpus-states}
+\input{corpus-blocks}
+\input{corpus-ablation}
+\title{How many compressed bit errors can a ZIP entry correct?\\[3pt]\large Source-specific bounds for DEFLATE and CRC-32}
 \author{Naoki Yoshida\\\small Independent researcher}
 \date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A 3,858-byte ZIP produced by Python's default DEFLATE writer passes its CRC check yet admits at least 14,399 distinct originals when the writer is known and exactly two compressed bits changed. Every original re-encodes to its corresponding edited ZIP. A 179-byte archive gives three possibilities at exactly one flip. At fixed radius $k$, a sequence of $B$-bit payloads admits $\Theta(B^k)$ compatible plaintexts, including for a specified restartable writer. If additional metadata can be stored in advance, its placement matters. For a family of 32,769-byte plaintexts, guaranteed one-bit recovery across all legal encodings needs at least 10,891 extra plaintext-derived bits beyond the ZIP CRC. A 19-bit syndrome of the compressed payload suffices at the same lengths. We also give a budgeted exact classifier for up to two flips using a suffix-length index and a correction for interacting LZ77 copies. The optimized and bit-serial searches agreed on plaintext sets in 5,466 tests. On 81 archives with two seconds each, the classifier completed 46 decisions against 19 by native enumeration.
+Can an intact ZIP checksum identify a file after a few compressed bits change? We measure the distance from an ordinary DEFLATE representation to the nearest accepted representation of a different plaintext. Across 55 ZIP entries made from Canterbury and Silesia data, all 55 clean entries and all 55 randomly one-bit-damaged entries gave unique radius-one decisions. Yet 33 clean entries had a verified different plaintext exactly two compressed bits away with the same expanded size and CRC-32. Each of those sources therefore has worst-case guaranteed correction radius zero. Six smaller sources have guaranteed radius exactly one. We enumerate the complete one-bit spectrum across block boundaries, including when the received expansion has the wrong length, and derive a bilinear checksum correction for edits that redirect LZ77 copies. Of 130,123 equal-syndrome pairs, 4,240 gave a different CRC-valid plaintext on replay. On a previously unresolved 20-block PDF entry, 720 different outputs, including the original, pass all ZIP checks at exactly two flips. The results give per-source bounds and conditional rates for uniformly located errors.
 \end{abstract}
 
 \section{Introduction}
 A damaged archive may give a decompression error, a checksum error, or no error at all. A repair program can try small changes until decompression succeeds and the ZIP CRC agrees. That procedure can return a useful file. Would a different repair, equally consistent with the metadata and the damage model, have returned different bytes?
 
-The distinction matters even when the payload received from storage passes an ordinary integrity check. The CRC is calculated on the bytes \emph{after} decompression. One flipped bit in a literal may change a byte that is subsequently copied many times. The changed plaintext positions can form a nonzero vector in the kernel of the CRC. Section~\ref{sec:collision} gives an explicit file for which this happens and a construction showing that the effect extends to a family of checksums. The construction needs neither chance collisions nor damage to ZIP metadata.
+A concrete example starts with an unmodified 77,324-byte prefix of the Silesia Dickens text. Python's default ZIP writer produced a 30,720-byte payload. Changing bits 127,076 and 222,054 produces different text of the same length and CRC. Info-ZIP accepts both archives. An observation halfway between them has two one-bit repairs. The original was selected from an existing corpus and compressed before any search for collisions. A competing encoding need only be legal under the recovery model.
 
-The algorithm approaches the inverse question. Given the bytes actually received, it searches the radius-two Hamming ball for admissible compressed streams and identifies their distinct expansions. For many candidate edits a token's output length is known before any of its output bytes are known. An index uses this information to exclude impossible repairs. For edits that rejoin the original parse, the algorithm additionally exploits the linearity of CRC differences. A second edit can change which earlier bytes it reads. Ignoring that interaction would discard valid plaintexts.
+There are two experimental units here. One is an archived source and the worst damage pattern that can make its history ambiguous. The other is a received archive drawn under a specified error distribution. We can settle the former with one distance-two witness and an exhaustive radius-one negative result. The latter requires sampled observations with individual decisions. Both measurements use the same trusted entry metadata and compare expanded bytes.
 
-Our experiments address three questions. Does selective registration in the CRC index leave a gap in the search? Do the predicted CRC differences agree with independent decoding for individual pairs? How often does the classifier finish under a common wall-clock budget? For the first two, small inputs permit testing more stringent properties than agreement on the final classification. For the third, we count unresolved cases and score a tool that returns a candidate according to its own output contract.
+The main experiment starts with every whole Canterbury file and two Silesia files at seven prefix sizes. It measures exactly which single compressed-bit edits preserve expanded length while changing content. Reusing an unchanged suffix requires tracking the history it reads, even across blocks. When the damaged stream expands to a different length, aligning the two outputs at their ends gives a checksum test for this case. The two-edit problem additionally requires tracking changes to the copy sources themselves.
 
 The constructive ambiguities also answer a design question. A writer that can save additional trusted metadata may calculate it before or after compression. Section~\ref{sec:placement} proves a lower bound for the former even with nonlinear labels and gives an explicit comparison at equal payload and output lengths. The result applies to universal recovery across legal encodings. Section~\ref{sec:collision} separately investigates what survives when the writer is specified.
 
 \section{Related work}
+Barral et al.\ already searched for one- and two-bit repairs of naturally corrupted DEFLATE fragments from a SquashFS flash image and reported multiple possible outputs~\cite{barral}. They test the zlib Adler-32, a 128\,KiB expansion limit and filesystem-specific constraints. Their two-bit study concerns 29 fragments with no one-bit candidate. Section~\ref{sec:corpus} reproduces their published program on matched content in its native wrapper. We measure distances from clean source representations and frequencies under uniform compressed-bit errors, with the ZIP CRC and exact expanded length. Wang, Peng and Tang used Canterbury and Calgary files to test a modified LZSS encoding that can embed recovery information at write time~\cite{wanglz}.
 Brown recovers data from damaged DEFLATE streams by finding resynchronization points and reconstructing unknown history, with applications to partial text recovery~\cite{brown11,brown13}. Knespel and Brunst use candidate block boundaries and deferred resolution of references for parallel gzip decoding~\cite{rapid}. These works motivate reasoning about syntax before literal history is available. Here an accepted suffix must also belong to a stream reachable within the bit budget, meet the global length constraint, and survive whole-entry checksum verification.
 
 Practical ZIP repair includes central-directory reconstruction, file carving, and search over local edits. Jung, Han and Lee examine recovery of damaged ZIP archives~\cite{jung}. The method described in CN112667583B uses block analysis and local mutation, including bit changes, to recover useful output~\cite{patent}. Weinberg's implementation tries prospective payload repairs and uses the ZIP checksum to identify a complete candidate~\cite{weinberg}. We run it on the same archives as our exact methods. Its success condition permits stopping at the first complete candidate, an outcome also compatible with a second, different plaintext.
@@ -63,9 +68,12 @@ An undefined expansion fails membership. Two different masks may represent one e
 
 \begin{figure}[htbp]\centering\includegraphics[width=.89\linewidth]{fig/framework.pdf}
 \caption{Recovery, damage and the length filter. In panel (c) the unedited continuation from $v$ reaches $u$. Only the suffix starting with the second changed token must reach a valid final EOB.}\label{fig:framework}\end{figure}
+\input{source-radius}
 \input{algorithms}
+\input{multiblock}
+\input{corpus-study}
+\input{evaluation}
 \input{witness}
 \input{side-information}
-\input{evaluation}
 \input{references}
 \end{document}

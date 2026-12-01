@@ -45,7 +45,7 @@ def workload():
 
 def build(folder,mode):
     folder.mkdir()
-    for f in ("zipcert.cpp","deflate_tokens.hpp","layout_crc.inc","certify.py","extra_distance.py"):
+    for f in ("zipcert.cpp","deflate_tokens.hpp","layout_crc.inc","literal_roots.hpp","single_edit.inc","certify.py","extra_distance.py"):
         shutil.copyfile(ROOT/f,folder/f)
     path=folder/"zipcert.cpp";s=path.read_text()
     s=replace(s,"void save(Mask mask) {",'''void save(Mask mask) {

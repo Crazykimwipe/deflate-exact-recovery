@@ -1,5 +1,7 @@
 # Reproducing the expanded study
 
+The [standard-corpus study](PHASE.md) covers source-specific correction radii, shifted-length multiblock search, all one-bit spectra, blind two-bit trials and the Dickens witness. The procedures below reproduce the previous expanded study and its regression controls.
+
 Run from the repository root on Linux. The native solver needs a C++17 compiler and zlib headers. The independent library comparison uses libdeflate (measured with Ubuntu package libdeflate0 1.10-2). The recorded environment used CPython 3.10.12 and zlib 1.2.11. Plotting also needs Matplotlib. The 81-archive timing experiment runs one process at a time.
 
 ## A default ZIP writer with three possible originals

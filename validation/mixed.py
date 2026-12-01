@@ -50,7 +50,9 @@ extern "C" void configure(Observer f,int p,int m){observer=f;policy=p;mutant=m;r
                     }
                     if (!mutant || mutant!=route) verify(mask.add(bit).add(j));
                     route=0;''')
-    for name,data in (("zipcert.cpp",src),("layout_crc.inc",layout),("deflate_tokens.hpp",(ROOT/"deflate_tokens.hpp").read_text())):
+    for name in ("deflate_tokens.hpp","literal_roots.hpp","single_edit.inc"):
+        (folder/name).write_bytes((ROOT/name).read_bytes())
+    for name,data in (("zipcert.cpp",src),("layout_crc.inc",layout)):
         (folder/name).write_text(data)
     subprocess.run(["g++","-O2","-std=c++17","-fPIC","-shared","zipcert.cpp","-lz","-o","audit.so"],cwd=folder,check=True)
     return C.CDLL(str(folder/"audit.so"))

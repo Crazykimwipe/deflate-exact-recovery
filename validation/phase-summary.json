@@ -1,0 +1,150 @@
+{
+  "sources": 55,
+  "source_files": 13,
+  "multiblock_sources": 32,
+  "L_eff_total": 26927605,
+  "silent_pairs": 4240,
+  "sources_with_silent": 33,
+  "equal_pairs": 130123,
+  "wrong_crc": 125505,
+  "invalid_equal_pairs": 355,
+  "unchanged": 23,
+  "radius_bounds": {
+    "(0, 0)": 33,
+    "(1, None)": 4,
+    "(0, 1)": 10,
+    "(0, None)": 1,
+    "(1, 1)": 6,
+    "(2, None)": 1
+  },
+  "one": {
+    "unique": 110
+  },
+  "one_max_seconds": 5.148655923999968,
+  "two": {
+    "clean": {
+      "ambiguous": 31,
+      "unique": 5,
+      "incomplete": 19
+    },
+    "reserved-with-alternative": {
+      "ambiguous": 15
+    },
+    "selected-midpoint": {
+      "ambiguous": 48
+    },
+    "uniform": {
+      "incomplete": 653,
+      "unique": 133,
+      "ambiguous": 94
+    }
+  },
+  "conditional_states": {
+    "size-preserving": {
+      "incomplete": 174,
+      "unique": 22,
+      "ambiguous": 94
+    },
+    "wrong-length": {
+      "incomplete": 399,
+      "unique": 10
+    },
+    "syntax-error": {
+      "incomplete": 78,
+      "unique": 92
+    },
+    "framing-error": {
+      "incomplete": 2,
+      "unique": 9
+    },
+    "output-cap": {}
+  },
+  "block_groups": {
+    "one block, clean": {
+      "unique": 5,
+      "incomplete": 18
+    },
+    "one block, uniform": {
+      "unique": 133,
+      "incomplete": 235
+    },
+    "multiple blocks, clean": {
+      "ambiguous": 31,
+      "incomplete": 1
+    },
+    "multiple blocks, uniform": {
+      "incomplete": 418,
+      "ambiguous": 94
+    }
+  },
+  "pilots": [
+    {
+      "key": "alice29.txt-pilot160-zlib",
+      "A2": 153816,
+      "A2_masks": 294528,
+      "A3_estimate": 28525932,
+      "A3_Hoeffding95": [
+        27879985,
+        29171879
+      ]
+    },
+    {
+      "key": "cp.html-pilot160-zlib",
+      "A2": 221620,
+      "A2_masks": 437580,
+      "A3_estimate": 49043966,
+      "A3_Hoeffding95": [
+        47873806,
+        50214127
+      ]
+    },
+    {
+      "key": "fields.c-pilot160-zlib",
+      "A2": 112100,
+      "A2_masks": 540280,
+      "A3_estimate": 18230085,
+      "A3_Hoeffding95": [
+        16624411,
+        19835758
+      ]
+    },
+    {
+      "key": "ptt5-pilot160-zlib",
+      "A2": 142,
+      "A2_masks": 1128,
+      "A3_estimate": 796,
+      "A3_Hoeffding95": [
+        647,
+        945
+      ]
+    },
+    {
+      "key": "xargs.1-pilot160-zlib",
+      "A2": 120593,
+      "A2_masks": 591328,
+      "A3_estimate": 20858078,
+      "A3_Hoeffding95": [
+        19019427,
+        22696729
+      ]
+    }
+  ],
+  "cluster_resampling": {
+    "seed": 122605,
+    "draws": 10000,
+    "completion_contrast_percentiles": [
+      0.30208053777869526,
+      0.6280204026569407
+    ]
+  },
+  "comparator_crc_valid_alternatives": 1,
+  "scaling": {
+    "fast": {
+      "unique": 14
+    },
+    "brute": {
+      "unique": 4,
+      "incomplete": 10
+    }
+  }
+}

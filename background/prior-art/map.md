@@ -1,5 +1,11 @@
 # 調査地図
 
+| 追跡した問い | 原典 |
+|---|---|
+| 実際のDEFLATE破損で候補が複数になった先例 | [Barralらの付録Bと本文](https://arxiv.org/html/2210.00856v1#A2) |
+| 既存方式をどのデータで比較できるか | [著者の探索コード](https://github.com/enssec/squashfs_bitflip_repair/blob/9a67366516a377f70402050c1684a0e2d30de8cb/repairchunk/repairchunk.cpp) |
+| 通常の圧縮コーパス | [Canterbury](https://corpus.canterbury.ac.nz/descriptions/) · [Silesia](https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia) |
+
 元データ・外部ダイジェストなしで、位置未知の複数ビット反転を受け、DEFLATE 構文が無効になった ZIP エントリについて、いつ元データの完全復元・曖昧性を証明できるか。
 
 ## 要る主張

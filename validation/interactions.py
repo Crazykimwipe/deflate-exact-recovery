@@ -33,7 +33,7 @@ def main():
     result={}; truth={}
     with tempfile.TemporaryDirectory() as td:
         w=Path(td)
-        for name in ("certify.py","extra_distance.py","deflate_tokens.hpp","zipcert.cpp"):
+        for name in ("certify.py","extra_distance.py","deflate_tokens.hpp","literal_roots.hpp","single_edit.inc","zipcert.cpp"):
             shutil.copyfile(ROOT/name,w/name)
         p=w/"zipcert.cpp";p.write_text("#include <cstdio>\n"+p.read_text())
         code=(ROOT/"layout_crc.inc").read_text()

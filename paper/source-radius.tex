@@ -1,0 +1,62 @@
+\section{What an intact source can guarantee}\label{sec:radius}
+Fix the compressed length $B$, the expanded length $N$ and the trusted CRC $c$.
+The fiber $F_x=\{s:D(s)=x\}$ consists of all legal $B$-bit representations of
+one $N$-byte plaintext with checksum $c$. A pad-bit change, a different choice
+of copy distance, or different block boundaries can give two nearby points in
+the same fiber. For a particular stored representation $s\in F_x$, put
+\[
+ \delta(s)=\min_{u\ne x}\min_{t\in F_u} d_H(s,t).
+\]
+An empty minimum is infinite. A writer-independent statement about a plaintext
+$x$ would take another minimum over $s\in F_x$. Our corpus calculations fix
+the representation that its writer actually produced. Compression is used only
+to create the source. Every legal representation competes at decoding time.
+
+\begin{theorem}[Detection and recovery for a fixed source]\label{thm:radius}
+Every change of at most $h$ compressed bits that yields an accepted, different
+plaintext is excluded exactly when $h<\delta(s)$. Every observation within $k$
+of $s$ admits only plaintext $x$ at decoding radius $k$ exactly when
+$2k<\delta(s)$. For finite $\delta(s)$ the largest guaranteed correction
+radius is $g(s)=\lfloor(\delta(s)-1)/2\rfloor$.
+\end{theorem}
+\begin{proof}
+Any accepted change of content supplies a member of another fiber, proving
+the first statement. If $y$ is within $k$ of both $s$ and a member of another
+fiber, the triangle inequality gives $\delta(s)\le 2k$. Conversely choose a
+closest such member $t$. Split the differing positions into two subsets of
+sizes $\lfloor\delta/2\rfloor$ and $\lceil\delta/2\rceil$ and switch just the
+first subset in $s$. The resulting word is within $k$ of both. This word
+need not parse. The argument uses the ambient Hamming metric on
+representations and requires no triangle inequality on the set of fibers.
+\end{proof}
+Thus a complete radius-one search around a clean source only establishes
+$\delta(s)\ge2$ when it returns a singleton. One silent two-bit change then
+settles $\delta(s)=2$ and $g(s)=0$. Likewise a clean radius-two singleton
+and a distance-four witness settle $g(s)=1$ without enumerating the entire
+fourth shell. At a specified damaged observation it remains possible to
+identify a single plaintext even if the source has $g(s)=0$.
+
+\paragraph{Failure location and observed syntax.}
+Suppose decoding the first $f$ physical bits already proves an immutable
+syntax error. Every successful repair hits this prefix. At exact weight two
+there are at most $\binom B2-\binom{B-f}2$ possible repairs. A parseable
+wrong-CRC stream need not supply such a prefix. This explains a possible
+search advantage for an early error and gives no ordering of uniqueness
+probabilities across the two classes. Indeed, consider an admissible endpoint
+$t$ two bits from $s$. Flipping one of these bits together with an unrelated
+block-type bit that makes BTYPE reserved gives an undecodable observation
+within two of both endpoints. Observed syntax, available search time and
+the true list size are recorded separately.
+
+\begin{lemma}[Counting guaranteed ambiguous observations]\label{lem:count}
+Let $V$ be the union of supports of verified silent changes of weight one or
+two around $s$. At least $\binom B2-\binom{B-|V|}2$ distinct weight-two errors
+give an observation with two compatible plaintexts. Additional certified
+weight-two observations whose supports miss $V$ can be counted individually.
+\end{lemma}
+\begin{proof}
+For a two-set $P$ meeting the support $E$ of one such change,
+$|P\mathbin{\triangle}E|=2+|E|-2|P\cap E|\le2$. Therefore $s$ and $s\xor E$
+both lie in the required ball about $s\xor P$. Counting all pairs that meet
+$V$ counts each observation exactly once.
+\end{proof}

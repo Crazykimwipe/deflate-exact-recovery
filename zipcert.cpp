@@ -1,5 +1,6 @@
 // Bounded-distance list decoding for a ZIP method-8 payload.
 #include "deflate_tokens.hpp"
+#include "literal_roots.hpp"
 #include <zlib.h>
 #include <chrono>
 #include <cstring>
@@ -47,6 +48,15 @@ struct Stream {
 struct Deadline {};
 struct Ambiguous {};
 
+struct SingleSpectrum {
+    std::vector<std::pair<int,uint32_t>> changed;
+    uint32_t baseline_crc=0;
+    const std::vector<uint8_t>* baseline=nullptr;
+    void record(int bit,uint32_t syndrome,bool different) {
+        if (different) changed.emplace_back(bit,syndrome);
+    }
+};
+
 struct Solver {
     typedef std::chrono::steady_clock Clock;
     std::vector<uint8_t> raw, out, first_out;
@@ -56,9 +66,10 @@ struct Solver {
     Bits input;
     double seconds;
     Clock::time_point start;
-    int poll_count=0, found=0;
+    int poll_count=0, found=0, fixed_flag_bit=-1;
     Mask masks[2];
     uint64_t* stats;
+    SingleSpectrum* spectrum=nullptr;
 
     Solver(const uint8_t* data, int n, int s, uint32_t crc, double budget, uint64_t* counts)
         : raw(size_t(n)+4), out(size_t(s)+1), bytes(n), bits(8*n), size(s), target(crc),
@@ -74,6 +85,10 @@ struct Solver {
         if (++poll_count == 256) { poll_count=0; check_time(); }
     }
     void save(Mask mask) {
+        if (fixed_flag_bit>=0) {
+            if (mask.first>=0 && mask.first<3) return;
+            mask={fixed_flag_bit,mask.first};
+        }
         if (found && std::equal(first_out.begin(),first_out.end(),out.begin())) return;
         masks[found++] = mask;
         if (found == 2) throw Ambiguous{};
@@ -83,6 +98,14 @@ struct Solver {
     bool extended_header_error(int ret) const {
         return ret==Z_DATA_ERROR && decoder.z.msg &&
                std::strcmp(decoder.z.msg,"too many length or distance symbols")==0;
+    }
+
+    void consider(Mask mask) {
+        uint32_t value=uint32_t(crc32(0,out.data(),size));
+        if (spectrum) {
+            if (mask.first>=0) spectrum->record(mask.first,value^spectrum->baseline_crc,
+                !std::equal(spectrum->baseline->begin(),spectrum->baseline->end(),out.begin()));
+        } else if (value==target) save(mask);
     }
 
     // RFC 1951 3.2.7 permits 31 or 32 declared distance code lengths.
@@ -114,8 +137,7 @@ struct Solver {
                 }
             }
             if (flags&1) {
-                if ((p+7)/8==bytes && written==size && crc32(0,out.data(),size)==target)
-                    save(mask);
+                if ((p+7)/8==bytes && written==size) consider(mask);
                 break;
             }
         }
@@ -130,8 +152,7 @@ struct Solver {
         int ret=decoder.run(raw.data(),bytes,out.data(),size+1,Z_FINISH);
         if (extended_header_error(ret)) return extended_verify(mask);
         if (ret == Z_STREAM_END && decoder.z.avail_in == 0 &&
-            int(decoder.z.total_out) == size && crc32(0,out.data(),size) == target)
-            save(mask);
+            int(decoder.z.total_out) == size) consider(mask);
         if (frontier && decoder.z.avail_in > 0) {
             int prefix=int(decoder.z.total_in);
             ++stats[5];
@@ -207,6 +228,7 @@ struct Solver {
     }
 
     void final_body(const Tables&, int, Mask, int);
+    bool single_edit(const LiteralRoots* cross=nullptr);
 
     // All earlier header changes have already been applied, in increasing
     // order. One untouched-header branch plus one branch per next header edit.
@@ -244,8 +266,62 @@ struct Solver {
         }
     }
 
+    // On a parseable received stream, distinct literal roots can be changed
+    // independently. Hits are replayed; an empty index proves nothing.
+    void literal_witnesses(int radius) {
+        check_time();
+        int ret = decoder.run(raw.data(),bytes,out.data(),size+1,Z_FINISH);
+        if (ret != Z_STREAM_END || decoder.z.avail_in || int(decoder.z.total_out)!=size) return;
+        const uint32_t diff = uint32_t(crc32(0,out.data(),size)) ^ target;
+        if (!diff) save({});
+        LiteralRoots trace;
+        if (!trace.build(input,size,[&] { poll(); })) return;
+        std::unordered_multimap<uint32_t,int> previous;
+        for (int i=0; i<int(trace.edits.size()); ++i) {
+            poll();
+            const auto& e = trace.edits[i];
+            if (e.syndrome == diff) { Flip change(raw,e.bit); verify({e.bit,-1}); }
+            if (radius < 2) continue;
+            auto hits = previous.equal_range(diff ^ e.syndrome);
+            for (auto it=hits.first; it!=hits.second; ++it) {
+                poll();
+                const auto& earlier = trace.edits[it->second];
+                if (earlier.root == e.root) continue;
+                Flip a(raw,earlier.bit), b(raw,e.bit);
+                verify({earlier.bit,e.bit});
+            }
+            previous.emplace(e.syndrome,i);
+        }
+        if (radius==2 && !(raw[0]&1) && seconds>=1.0) {
+            SingleSpectrum all;
+            spectrum=&all;
+            bool valid=single_edit(&trace);
+            spectrum=nullptr;
+            if (!valid) return;
+            previous.clear();
+            for (auto [bit,s]:all.changed) {
+                poll();
+                auto matches=previous.equal_range(diff ^ s);
+                for (auto it=matches.first;it!=matches.second;++it) {
+                    Flip a(raw,it->second), b(raw,bit);
+                    verify({it->second,bit});
+                }
+                previous.emplace(s,bit);
+            }
+        }
+    }
+
     void fast(int radius) {
         if (!bytes || !radius) { verify({}); return; }
+#ifndef ZIPCERT_DISABLE_SINGLE_TRACE
+        if (radius==1 && bytes<=640*1024 && size<=4*1024*1024) {
+            single_edit(); return;
+        }
+#endif
+#ifndef ZIPCERT_DISABLE_LITERAL_PROBE
+        if ((!(raw[0]&1) || bytes>=4096) && bytes<=640*1024 && size<=4*1024*1024)
+            literal_witnesses(radius);
+#endif
         // Enumerate the three flag bits independently. Padding in a stored
         // header is ignored. Header values 6 and 7 are reserved.
         const int original=raw[0]&7;
@@ -257,6 +333,13 @@ struct Solver {
             for (int b=0;b<3;++b) if (delta&(1<<b)) mask=mask.add(b);
             const int left=radius-cost;
             if (!left) verify(mask);
+            else if (!(type&1) && left==1 && mask.first>=0 &&
+                     bytes<=640*1024 && size<=4*1024*1024) {
+                fixed_flag_bit=mask.first;
+                literal_witnesses(1);
+                single_edit();
+                fixed_flag_bit=-1;
+            }
             else if (!(type&1)) generic(3,left,mask,true);
             else if (type==1) stored(mask,left);
             else if (type==3) {
@@ -270,6 +353,7 @@ struct Solver {
 };
 
 #include "layout_crc.inc"
+#include "single_edit.inc"
 
 struct FirstEdit { int node, bit; int64_t key; bool same_layout; };
 

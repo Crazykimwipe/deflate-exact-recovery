@@ -7,18 +7,34 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Check the distributed manuscript, data and executables
+        run: sha256sum --strict --quiet -c SHA256SUMS.txt
       - name: Build from source
         run: make -B zipcert.so
       - name: Compare against exhaustive search
         run: python3 check.py --deep --fuzz 150
       - name: Verify ZIP handling and witnesses
         run: python3 check_archive.py
+      - name: Check cross-block checksum interactions
+        run: |
+          python3 validation/cross_block.py > "$RUNNER_TEMP/cross.json"
+          diff -u validation/cross-block.json "$RUNNER_TEMP/cross.json"
   published-witnesses:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - name: Install the independent inflater
-        run: sudo apt-get install -y libdeflate0
+        run: sudo apt-get install -y libdeflate0 python3-numpy
+      - name: Independently audit the complete one-bit search
+        run: |
+          /usr/bin/python3 validation/phase_audit.py > "$RUNNER_TEMP/audit.json"
+          diff -u validation/phase-audit.json "$RUNNER_TEMP/audit.json"
+      - name: Replay both Dickens originals
+        run: |
+          make -B zipcert.so
+          /usr/bin/python3 validation/dickens_check.py
+      - name: Independently decode every PDF witness
+        run: /usr/bin/python3 validation/pdf_replay.py
       - name: Replay every default-writer witness
         run: |
           /usr/bin/python3 validation/verify_swap_certificate.py > "$RUNNER_TEMP/swap.json"
