@@ -2,6 +2,15 @@
 
 **A Word document can stop opening because just two bits in its ZIP directory changed.** In our 38,116-byte DOCX example, preparing the intact file for recovery changed 22 unused bits and added zero bytes. After we damaged two directory signatures, Python could no longer open the file. The recovery tool restored the prepared document byte for byte, and both 7-Zip and Info-ZIP verified it. [Replay the DOCX experiment](validation/representation-demo.json) [DOI 10.5281/zenodo.24725090](https://doi.org/10.5281/zenodo.24725090)
 
+## Try it on your own ZIP
+
+[Download protected-zip.pyz](https://raw.githubusercontent.com/Crazykimwipe/deflate-exact-recovery/main/downloads/protected-zip.pyz). With Python 3.10 or later, run the first command while your ZIP is intact. If enrollment succeeds, keep the resulting file. After at most two bit flips, run the second command on the damaged copy. Use new output filenames.
+
+~~~sh
+python protected-zip.pyz enroll input.zip protected.zip --whole-file
+python protected-zip.pyz correct damaged.zip repaired.zip --whole-file
+~~~
+
 Use this when you control how an archive is written and want to recover it after any two bit flips, even in its directory. The receiver must know the protection profile and the file length. For an **already damaged, ordinary ZIP**, the project also checks whether the evidence identifies one possible original or admits several. [Prepare an archive](validation/REPRESENTATION.md) · [Check an existing entry](validation/PHASE.md)
 
 [Research paper (PDF)](paper/paper.pdf) · [Corpus results and reproduction](validation/PHASE.md) · [日本語](README.ja.md)

@@ -2,6 +2,15 @@
 
 **Word文書は、中身が無傷でも、ZIPの目次が2ビット壊れただけで開けなくなることがあります。** 実験では、38,116バイトのDOCXを保存するときに、使われていない22ビットを書き替えました。ファイルサイズはそのままです。その後、目次と終端を示す印を1ビットずつ壊すと、Pythonは文書をZIPとして開けなくなりました。訂正ツールは保護時の文書を全バイト一致で取り戻し、7-ZipとInfo-ZIPの検査にも通りました。[実演記録](validation/representation-demo.json) [DOI 10.5281/zenodo.24725090](https://doi.org/10.5281/zenodo.24725090)
 
+## 手元のZIPで試す
+
+[protected-zip.pyz をダウンロード](https://raw.githubusercontent.com/Crazykimwipe/deflate-exact-recovery/main/downloads/protected-zip.pyz)し、Python 3.10以上で使います。1行目は破損前に実行し、成功したら protected.zip を保存してください。2行目はそのファイルが高々2ビット破損したときの訂正です。出力先には新しい名前を指定します。
+
+~~~sh
+python protected-zip.pyz enroll input.zip protected.zip --whole-file
+python protected-zip.pyz correct damaged.zip repaired.zip --whole-file
+~~~
+
 文書やソフトウェアの配布前に保護処理を施せる場合、受け手はファイルの長さと方式を知っていれば、どの位置の2ビットが反転しても直せます。すでに壊れた普通のZIPについては、別のツールで「検算に通る原文が一つに決まるか」を調べられます。[保護と復元の手順](validation/REPRESENTATION.md)
 
 各エントリのDEFLATE終端で読み飛ばされるビットだけを書き替え、ファイル全体を2ビット訂正符号にできる場合がある。成立したZIPは、中央ディレクトリやCRC欄が壊れても、ZIPを開く前に訂正できる。配布物4件の予備実験と、別に固定した24件中22件で成立した。不成立2件には、そのファイルの末尾ビットをどう選んでも目標に届かないことの証明書がある。この2件も、同じ幅で同じバイトをコピーできる別の参照先を許すと保護できた。[論文PDF](paper/paper.pdf) · [再現手順と全行](validation/REPRESENTATION.md)
