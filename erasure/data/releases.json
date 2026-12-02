@@ -1,0 +1,232 @@
+[
+  {
+    "split": "development",
+    "archive": "lang.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar",
+    "sha256": "7b96bf3ee68949abb5bc465559ac270e0551596fa34523fddf890ec418dde13c",
+    "eligible": 84,
+    "selected": 4
+  },
+  {
+    "split": "development",
+    "archive": "pip.whl",
+    "url": "https://files.pythonhosted.org/packages/8a/6a/19e9fe04fca059ccf770861c7d5721ab4c2aebc539889e97c7977528a53b/pip-24.0-py3-none-any.whl",
+    "release_sha256": "ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc",
+    "member": null,
+    "sha256": "ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc",
+    "eligible": 251,
+    "selected": 4
+  },
+  {
+    "split": "development",
+    "archive": "template.docx",
+    "url": "https://files.pythonhosted.org/packages/3e/3d/330d9efbdb816d3f60bf2ad92f05e1708e4a1b9abe80461ac3444c83f749/python_docx-1.1.2-py3-none-any.whl",
+    "release_sha256": "08c20d6058916fb19853fcf080f7f42b6270d89eac9fa5f8c15f691c0017fabe",
+    "member": "docx/templates/default.docx",
+    "sha256": "2094b5bddffe9cf973d61fe03388413804f034160718494a65db7e98da40d35d",
+    "eligible": 1,
+    "selected": 1
+  },
+  {
+    "split": "development",
+    "archive": "template.pptx",
+    "url": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl",
+    "release_sha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+    "member": "pptx/templates/default.pptx",
+    "sha256": "e10cc9e120961f6bd4074a373c9c80d2a06c497157e8f4972977b7bea83a8f34",
+    "eligible": 2,
+    "selected": 2
+  },
+  {
+    "split": "primary",
+    "archive": "Jinja2-3.1.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/30/6d/6de6be2d02603ab56e72997708809e8a5b0fbfee080735109b40a3564843/Jinja2-3.1.3-py3-none-any.whl",
+    "sha256": "7d6d50dd97d52cbc355597bd845fabfbac3f551e1f99619e39a35ce8c370b5fa",
+    "eligible": 16,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "apiguardian-api-1.1.2.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
+    "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38",
+    "eligible": 1,
+    "selected": 1
+  },
+  {
+    "split": "primary",
+    "archive": "attrs-23.2.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/e0/44/827b2a91a5816512fcaf3cc4ebc465ccd5d598c45cefa6703fcf4a79018f/attrs-23.2.0-py3-none-any.whl",
+    "sha256": "99b87a485a5820b23b879f04c2305b44b951b502fd64be915879d77a7e8fc6f1",
+    "eligible": 6,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "certifi-2024.2.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/ba/06/a07f096c664aeb9f01624f858c3add0a4e913d6c96257acb4fce61e7de14/certifi-2024.2.2-py3-none-any.whl",
+    "sha256": "dc383c07b76109f368f6106eee2b593b04a011ea4d55f652c6ca24a754d1cdd1",
+    "eligible": 0,
+    "selected": 0
+  },
+  {
+    "split": "primary",
+    "archive": "charset_normalizer-3.3.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/28/76/e6222113b83e3622caa4bb41032d0b1bf785250607392e1b778aca0b8a7d/charset_normalizer-3.3.2-py3-none-any.whl",
+    "sha256": "3e4d1f6587322d2788836a99c69062fbb091331ec940e02d12d179c1d53e25fc",
+    "eligible": 8,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "click-8.1.7-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/00/2e/d53fa4befbf2cfa713304affc7ca780ce4fc1fd8710527771b58311a3229/click-8.1.7-py3-none-any.whl",
+    "sha256": "ae74fb96c20a0277a1d615f1e4d73c8414f5a98db8b799a7931d1582f3390c28",
+    "eligible": 13,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "commons-codec-1.16.1.jar",
+    "url": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.16.1/commons-codec-1.16.1.jar",
+    "sha256": "ec87bfb55f22cbd1b21e2190eeda28b2b312ed2a431ee49fbdcc01812d04a5e4",
+    "eligible": 50,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "commons-compress-1.26.1.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.26.1/commons-compress-1.26.1.jar",
+    "sha256": "27bb5d40f37c3bb7205b4a0540247df057715e9f6cbbd97d626ab8b50318bb04",
+    "eligible": 162,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "commons-csv-1.10.0.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-csv/1.10.0/commons-csv-1.10.0.jar",
+    "sha256": "2d06e6a07a636baf777ad8e659256f2119109dde23551c9b80c5422d424b808c",
+    "eligible": 8,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "commons-io-2.15.1.jar",
+    "url": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar",
+    "sha256": "a58af12ee1b68cfd2ebb0c27caef164f084381a00ec81a48cc275fd7ea54e154",
+    "eligible": 83,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "gson-2.10.1.jar",
+    "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+    "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+    "eligible": 33,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "hamcrest-2.2.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar",
+    "sha256": "5e62846a89f05cd78cd9c1a553f340d002458380c320455dd1f8fc5497a8a1c1",
+    "eligible": 9,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "idna-3.7-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/e5/3e/741d8c82801c347547f8a2a06aa57dbb1992be9e948df2ea0eda2c8b79e8/idna-3.7-py3-none-any.whl",
+    "sha256": "82fee1fc78add43492d3a1898bfa6d8a904cc97d8427f683ed8e798d07761aa0",
+    "eligible": 3,
+    "selected": 3
+  },
+  {
+    "split": "primary",
+    "archive": "itsdangerous-2.2.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/04/96/92447566d16df59b2a776c0fb82dbc4d9e07cd95062562af01e408583fc4/itsdangerous-2.2.0-py3-none-any.whl",
+    "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef",
+    "eligible": 3,
+    "selected": 3
+  },
+  {
+    "split": "primary",
+    "archive": "junit-jupiter-api-5.10.2.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar",
+    "sha256": "afff77c186cd317275803872fa5133aa801fd6ac40bd91c78a6cf8009b4b17cc",
+    "eligible": 28,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "opentest4j-1.3.0.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
+    "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b",
+    "eligible": 2,
+    "selected": 2
+  },
+  {
+    "split": "primary",
+    "archive": "packaging-24.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/49/df/1fceb2f8900f8639e278b056416d49134fb8d84c5942ffaa01ad34782422/packaging-24.0-py3-none-any.whl",
+    "sha256": "2ddfb553fdf02fb784c234c7ba6ccc288296ceabec964ad2eae3777778130bc5",
+    "eligible": 10,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "pyparsing-3.1.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/9d/ea/6d76df31432a0e6fdf81681a895f009a4bb47b3c39036db3e1b528191d52/pyparsing-3.1.2-py3-none-any.whl",
+    "sha256": "f9db75911801ed778fe61bb643079ff86601aca99fcae6345aa67292038fb742",
+    "eligible": 11,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "reactive-streams-1.0.4.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar",
+    "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28",
+    "eligible": 1,
+    "selected": 1
+  },
+  {
+    "split": "primary",
+    "archive": "requests-2.31.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/70/8e/0e2d847013cb52cd35b38c009bb167a1a26b2ce6cd6965bf26b47bc0bf44/requests-2.31.0-py3-none-any.whl",
+    "sha256": "58cd2187c01e70e6e26505bca751777aa9f2ee0b7f4300988b709f44e013003f",
+    "eligible": 11,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "six-1.16.0-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl",
+    "sha256": "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254",
+    "eligible": 1,
+    "selected": 1
+  },
+  {
+    "split": "primary",
+    "archive": "slf4j-api-2.0.12.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.12/slf4j-api-2.0.12.jar",
+    "sha256": "a79502b8abdfbd722846a27691226a4088682d6d35654f9b80e2a9ccacf7ed47",
+    "eligible": 9,
+    "selected": 4
+  },
+  {
+    "split": "primary",
+    "archive": "slf4j-nop-2.0.12.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-nop/2.0.12/slf4j-nop-2.0.12.jar",
+    "sha256": "828d622a52538efd2a460552d8cc345a7a19a9fd686390ced8040e30462897f2",
+    "eligible": 0,
+    "selected": 0
+  },
+  {
+    "split": "primary",
+    "archive": "urllib3-2.2.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/a2/73/a68704750a7679d0b6d3ad7aa8d4da8e14e151ae82e6fee774e6e0d05ec8/urllib3-2.2.1-py3-none-any.whl",
+    "sha256": "450b20ec296a467077128bff42b73080516e71b56ff59a60a02bef2232c4fa9d",
+    "eligible": 26,
+    "selected": 4
+  }
+]

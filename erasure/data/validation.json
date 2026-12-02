@@ -1,0 +1,71 @@
+{
+  "small_gap_cases": 194,
+  "exhaustive_assignments": 571904,
+  "redacted_cases_checked": 86,
+  "restart_phases_checked": 3558,
+  "certified_bytes_checked_including_prefix": 802674,
+  "python_members": 35,
+  "eligible_nonblank_lines": 11630,
+  "certified_lines": 3210,
+  "members_with_certified_lines": 27,
+  "primary": {
+    "post": 489679,
+    "certified": 308960,
+    "cold": 119950,
+    "warm": 308960,
+    "variable": 38940,
+    "unresolved": 141779,
+    "verified_basis": 13739,
+    "rows": 75,
+    "positive_denominators": 75,
+    "positive_certificates": 75,
+    "positive_ambiguity": 75,
+    "history_gain_rows": 72,
+    "crc_gain_rows": 0,
+    "routes": {
+      "final-dynamic": 75
+    },
+    "median_member_fraction": 0.5367810206519884,
+    "nullity_range": [
+      31,
+      394
+    ]
+  },
+  "development": {
+    "post": 114115,
+    "certified": 19483,
+    "cold": 4663,
+    "warm": 19483,
+    "variable": 3782,
+    "unresolved": 90850,
+    "verified_basis": 1917,
+    "rows": 11,
+    "positive_denominators": 11,
+    "positive_certificates": 8,
+    "positive_ambiguity": 10,
+    "history_gain_rows": 8,
+    "crc_gain_rows": 0,
+    "routes": {
+      "final-dynamic": 8,
+      "prefix-only": 3
+    },
+    "median_member_fraction": 0.28761061946902655,
+    "nullity_range": [
+      59,
+      266
+    ]
+  },
+  "workbook": {
+    "url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2023/state/totals/NST-EST2023-POP.xlsx",
+    "sha256": "aec49456a006a06bdaba1ec90f032e0412617da40cdda26709074fbc6bb528e6",
+    "member": "xl/worksheets/sheet1.xml",
+    "sectors": 7,
+    "numeric_element_exposures": 904,
+    "certified_element_exposures": 0,
+    "variable_numeric_text_exposures": 602,
+    "variable_integer_exposures_with_markup_fixed": 353,
+    "distinct_variable_integer_addresses": 225,
+    "xml_checked_basis": 306,
+    "distinct_certified_addresses": 0
+  }
+}

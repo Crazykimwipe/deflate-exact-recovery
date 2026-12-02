@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={What Survives a Missing ZIP Sector? Certified Bytes and Ambiguous Spreadsheet Values},pdfauthor={Naoki Yoshida}}
+\definecolor{fixedcol}{HTML}{265675}
+\definecolor{uncertaincol}{HTML}{E0E4E7}
+\definecolor{varcol}{HTML}{CC7948}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\crc}{\operatorname{CRC}}
+\newcommand{\F}{\mathbb F_2}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\begin{document}
+{\raggedright
+{\LARGE\bfseries What Survives a Missing ZIP Sector?\par}
+\vspace{3pt}
+{\large Certified Bytes and Ambiguous Spreadsheet Values\par}
+\vspace{9pt}
+Naoki Yoshida \hfill {\small Preprint v1.0.0 \quad 2 December 2026}\par}
+\begin{abstract}
+A single unreadable sector in a ZIP file can leave some later bytes recoverable and others impossible to identify. We give a reader that certifies a byte only when every legal completion gives it the same value at the same output offset. When the active final Huffman table survives, the end of the compressed member and the original expanded length anchor each possible restart to the known prefix. In 75 software-package members with a 512-byte erasure, this procedure certified 63.09\% of the subsequent output. A separate experiment shows how much information even a well-formed document can lose. In one copy of a U.S.\ Census Bureau workbook, 209 of 233 subsequent numeric cells each admitted different integers with the same ZIP checksum and the same worksheet markup.
+\end{abstract}
+
+\section{What the surviving bytes establish}
+An examiner who recovers a line of source code needs to know where it belongs. An examiner who recovers a spreadsheet value also needs to know whether another integer fits the surviving record. Both questions arise when a disk image identifies the unreadable sector and preserves the ZIP directory and the compressed bytes on either side. We use the surviving bytes to certify values, then independently measure which positions still admit more than one value.
+
+Let the raw DEFLATE payload be $L\,u\,R$, with $k$ missing whole bytes $u$, trusted compressed boundaries, original expanded size $N$ and ZIP CRC-32 $c$. A legal filling must form one RFC~1951 stream terminating in the last physical byte, inflate to exactly $N$ bytes without a preset dictionary, and satisfy the checksum. Unused bits in the last byte are unrestricted. Write $\mathcal X$ for the set of resulting plaintexts. A position is fixed if $\mathcal X$ is nonempty and $\{x_i:x\in\mathcal X\}$ is a singleton. It is variable if two elements disagree. The solver receives $L,k,R,N,c$ alone. Historical public checksums of the distribution serve the scorer alone.
+
+The reader emits disjoint spans with absolute offsets and actual byte values. A conditional certificate means that the claim holds for every legal filling, assuming at least one exists. This premise describes an erasure of a previously valid entry. The stored-block route can establish existence or inconsistency itself. A separate scorer uses a held-out original to prove attainable disagreement. That scorer establishes an information limit for the study rather than supplying a missing input to the reader.
+
+The experiments count only output after the missing material. They address a position-known contiguous erasure in one member. Sector size and alignment are an experimental model. Different physical placements, multiple holes, incorrect directory fields, signed external manifests, and external copies change the inference problem.
+
+\newpage
+\section{Right alignment with an intact decoding table}
+Decode the known prefix up to the last completely read token. Let $p$ be the length of its emitted output. If the active block is final, fixed or dynamic, and both codebooks are determined before the erasure, every completion must finish this same block. A copy token uses at most 15 literal/length bits, 5 extra length bits, 15 distance bits and 13 extra distance bits \cite{rfc}. The bound of 48 already underlies Brown's restart search \cite{brown13}.
+
+\begin{theorem}[Absolute-coordinate certificate]\label{t:phase}
+Suppose the active final table is known at the gap and $|R|\ge3$ bytes. Try each suffix offset $q\in\{0,\ldots,47\}$ that lies inside $R$. Decode complete tokens from $q$ to a legal end-of-block in the last byte. If those tokens emit $t_q$ bytes, set $s_q=N-t_q$. Retain phases with $s_q\ge p$ and legal distances at these absolute output positions. For each retained phase initialize $[0,p)$ with the known prefix, $[p,s_q)$ with independent unknown bytes, and emit the decoded suffix symbolically. Intersect these branches with the CRC and take their common byte values. Every byte so reported is correct for all legal fillings.
+\end{theorem}
+
+\begin{proof}
+In a genuine completion the end code cannot finish in the erased interval while there are three intact bytes left. An end code crossing the right edge consumes at most 14 bits to its right and must finish in the last physical byte, also impossible. If an emitting token crosses that edge, at most 47 bits of the token remain. Otherwise the edge is a boundary. In both cases the next token boundary (possibly the start of the end code) belongs to the tested offsets. Its remaining syntax and total emission are fixed. Subtraction from the trusted $N$ places it at $s_q$, and every distance has the required history there. The construction permits the true missing output as one assignment of its unknowns. A literal writes a constant and a copy repeatedly reads a previous position, including positions just emitted by an overlapping copy. Induction on emitted bytes preserves the true output in the model. CRC filtering preserves that output as well. Agreement over this superset implies agreement over $\mathcal X$. If no branch survives, $\mathcal X$ is empty.
+\end{proof}
+
+For example, suppose the known prefix ends at byte 100 and a candidate suffix starts at byte 108, using zero-based, half-open coordinates. Its first copy at distance 17 reads byte 91 of the intact prefix. A copy at distance 4 would read unknown byte 104. Other phases must agree before either value can be reported.
+
+When phases reach the same compressed token boundary, the remaining emitted length is the same. They therefore reach that boundary at the same absolute output position, even if their dictionaries still disagree. The implementation shares parsed suffix tokens and caches remaining lengths. For a copy of length $\ell$ and distance $d$, the history needed at its start is $\max(d,h-\ell,0)$, where $h$ is the subsequent requirement. A literal uses $d=0$ in this recurrence. At each branch, matching absolute indices can bring known bytes from before the hole back into the dictionary immediately.
+
+The missing interval may also alter a block header or hide the transition to a different table. An attractive downstream parse gives insufficient evidence that every filling follows it. These placements receive their provable prefix and remain in every coverage denominator. A short final suffix receives the same conservative treatment. We do not select a phase by language score or by how well it matches the original.
+
+\newpage
+\section{Checksum projection and attainable disagreement}
+For fixed token instructions, each output byte is constant or is a copy of one root byte. Denote the variable bits by $v$. The corresponding plaintext is $x_0+Av$ over $\F$. At fixed $N$ the CRC is affine, so imposing the historical CRC is the system
+\[
+                 H v = c+\crc(x_0), \qquad H=C_N A ,
+\]
+where $C_N$ is the linear part of the length-$N$ CRC. Occurrences of the same root contribute by XOR to each column. Treating repeated copies as separate variables can discard determinacy.
+
+\begin{proposition}[Exact stored-body projection]\label{t:stored}
+If the entire gap lies in the body of a stored block with known length, the system above describes exactly all legal fillings once the remaining syntax and size have been checked. In a consistent branch, an output bit with coefficient row $a$ is fixed exactly when $a$ annihilates $\ker H$. The same test gives the exact projection of each relaxed branch of Theorem~\ref{t:phase}.
+\end{proposition}
+\begin{proof}
+Every stored value is legal independently, and no stored byte determines the next token boundary or a later copy distance. Known instructions in all later blocks therefore give the stated affine representation, including cross-block and overlapping copies. A particular solution $v_0$ generates exactly $v_0+\ker H$. A linear output bit is constant on this coset precisely under the stated condition. A byte is fixed if all eight bit rows are constant. For the final Huffman route the equation is exact within the branch relaxation. Some middle strings may have no corresponding compressed filling.
+\end{proof}
+
+Two disjoint runs of four consecutive free bytes in the middle that occur nowhere else in the output supply a fast path. Up to bit ordering, the CRC influence of each four-byte run is multiplication by a power of $x$ modulo the degree-32 generator, whose constant term is one \cite{crc}. One run can satisfy the checksum while any chosen root is prescribed, since one of the runs avoids that root. No additional byte becomes fixed from CRC in this case.
+
+\begin{theorem}[Lower bound on actual ambiguity]\label{t:loss}
+Fix one legal completion for scoring. At $m$ separate literal emissions wholly inside the hole choose one alternative literal with the same code width in the same table. Direct stored byte variations can also be used. Preserve all token lengths and copy distances. If the $m$ resulting CRC difference columns have rank $r$, the observation admits at least $2^{m-r}$ distinct plaintexts. An output byte descended from root $j$ takes two values whenever some vector in the kernel has its $j$th coordinate set.
+\end{theorem}
+\begin{proof}
+A choice affects only the designated physical interval and leaves every subsequent token at its original boundary. The groups of descendant output positions partition by literal or stored root. The change to the plaintext is thus the XOR of the disjoint root contributions, and CRC differences add. Every element of the kernel is a legal same-CRC filling. Different choices already differ at a chosen root's own output occurrence, proving injectivity. A basis for the kernel detects its coordinate support. The baseline and a basis member with bit $j$ set witness disagreement at every descendant of $j$.
+\end{proof}
+
+The implementation visits each distinct suffix token start once for syntax. With $Q\le48$ surviving phases, symbolic output propagation takes $O(QN)$ time. At most 32 syndrome pivots are retained. Exact CRC projection uses eight influence columns per root byte, while the two-run test avoids building the matrix when it cannot change a byte value.
+
+\newpage
+\section{Fixed software-release evaluation}
+The primary set contains 12 pinned PyPI wheels and 12 pinned Maven JARs from an earlier artifact \cite{previous}. Members must be unencrypted method 8, occupy 1,536--65,536 compressed bytes, expand to at most 131,072 bytes, and contain a whole 512-byte archive-aligned sector leaving 128 bytes on either side. We selected at most four members per release by a hash of the name. A separate name-and-index hash chooses one eligible sector. Of 494 eligible members we selected 75 from 22 releases. Two releases had none. All 75 had an intact active final dynamic table. This last property was observed after selection. Four earlier development archives are tabulated separately.
+
+The scorer locates the first output-producing token starting at or after the right edge on an independently traced original. All bytes emitted from that point to EOF form the denominator. The cold dictionary control tries the same admissible phases and discards every pre-restart dictionary value. Known prefix bytes themselves receive no credit.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Members & Post-gap & Cold fixed & Certified & Proven variable\\
+\midrule
+PyPI wheels &39&381,757&74,465&242,968&26,846\\
+Maven JARs &36&107,922&45,485&65,992&12,094\\
+Primary total &75&489,679&119,950&308,960&38,940\\
+Development &11&114,115&4,663&19,483&3,782\\
+\bottomrule
+\end{tabular}
+\end{center}
+The aligned prefix dictionary added 189,010 fixed bytes, improving 72 primary cases. CRC added zero fixed bytes over the aligned dictionary on this sample. The primary pooled fraction was 63.09\%, compared with 24.50\% for the cold control. The median member fraction was 53.68\%. The 38,940 witnessed variable bytes leave 141,779 unresolved. The true proportion of fixed post-gap bytes in this cohort is therefore at least 63.09\% and at most 92.05\%. These are deterministic bounds on a selected sample. Per-member kernel nullities ranged from 31 to 394.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.96\linewidth,height=5.2cm,ybar stacked,bar width=2.00mm,
+xmin=.4,xmax=75.6,ymin=0,ymax=100,enlarge x limits=false,
+xtick={1,15,30,45,60,75},ytick={0,25,50,75,100},tick label style={font=\scriptsize},
+ylabel={Post-gap bytes (\%)},xlabel={Members ordered by certified fraction},
+label style={font=\small}, legend columns=3,legend style={at={(.5,1.02)},anchor=south,draw=none,font=\scriptsize},axis lines*=left]
+\addplot[draw=none,fill=fixedcol] table[x=idx,y=fixed]{data/figure.tsv};
+\addplot[draw=none,fill=uncertaincol] table[x=idx,y=unresolved]{data/figure.tsv};
+\addplot[draw=none,fill=varcol] table[x=idx,y=variable]{data/figure.tsv};
+\legend{Certified value,Unresolved,Witnessed variation}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+For a source-code reader, the length of each uninterrupted span also matters. The median longest certified post-gap span was 86 bytes. An exploratory scan of the 35 selected Python members found 3,210 of 11,630 nonblank post-gap lines with both bounding newline bytes certified, across 27 members. A zero-filled ordinary 7-Zip 22.01 extraction returned an error in all 75 cases. It emitted 111,253 bytes at post-gap indices, of which 20,300 matched by direct position. It returned the correct original on every intact control.
+
+\newpage
+\section{A worksheet that remains numerically ambiguous}
+We used the U.S.\ Census Bureau's independently published vintage-2023 population workbook \cite{census}. Its first worksheet has 19,172 uncompressed bytes, 4,110 compressed bytes and 289 canonical unsigned-integer cell elements. We erased each of its seven eligible archive-aligned sectors in turn. This exploratory application contributes no rows to the software-release study. Within each trial, the denominator counts complete numeric cell elements whose opening tag starts in the evaluated suffix.
+
+The worksheet contains nine DEFLATE blocks. Every tested gap starts before the final block. The reader certified no complete subsequent numeric cell in any of the seven trials. To test whether the observation determines the integers, we separately examined alternative completions while holding every byte outside the digits of canonical integer cells fixed. This fixes the XML markup, cell addresses, styles and all other members of the archive. We checked every basis filling with stock zlib, verified the length and CRC, and parsed the resulting worksheet with a separate XML library to check the addresses and integer values.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Archive sector & Post-gap numeric cells & Proved variable & Free dimensions & Post-gap bytes\\
+\midrule
+7 & 283 & 0 & 0 & 16,996\\
+8 & 233 & 209 & 146 & 14,371\\
+9 & 180 & 91 & 82 & 11,499\\
+10 & 124 & 40 & 48 & 8,545\\
+11 & 69 & 5 & 25 & 5,620\\
+12 & 15 & 8 & 5 & 2,759\\
+13 & 0 & 0 & 0 & 389\\
+\midrule
+Across placements & 904 & 353 & & 60,179\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second placement, sector 8, at least $2^{146}$ distinct worksheet plaintexts meet the constraints. Each of the 209 reported cell addresses has at least two feasible integer values. Different cells can use different witnesses. The variations at different addresses may be coupled. Across all seven placements there were 353 such cell--sector observations at 225 distinct addresses. An unrestricted byte-family witness reached a digit of 602 cell--sector observations. Such a witness can change the surrounding XML. Only the more restrictive family justifies the numeric-value claim.
+
+The workbook is a public reference copy subjected to controlled erasure. Its published statistics are not in dispute. The experiment concerns what the remaining bytes of a local archival copy can establish. External population totals, independent copies or authenticated digests could supply constraints unavailable to this reader. We tested worksheet XML and decimal syntax. Additional validation could impose cross-cell demographic equations or apply application-specific semantic checks.
+
+\newpage
+\section{Independent checks and limits}
+We enumerated all 571,904 compressed fillings across 194 small cases, including eight two-byte erasures. A stock raw zlib decoder checked exact physical end, output length and CRC. An independently written bit-serial reader covers the extended-distance alphabet case that stock zlib rejects. Tests exercise stored, fixed and dynamic blocks, header and short-tail placements, overlapping and cross-block copies, inconsistent CRCs and three published checksum-collision pairs. For conservative routes every reported value had to agree with every feasible plaintext. For stored routes the full set of fixed coordinates had to agree. Four cases had no feasible filling, and three contained multiple distinct plaintexts. A separate five-stored-byte control checked all 256 compatible plaintexts via an independent four-byte CRC inverse. Eighty small binary systems were compared with exhaustive nullspace enumeration.
+
+A second implementation decoded redacted inputs with the older bit-serial Huffman reader and independent byte-at-a-time copy propagation. It verified all 3,558 surviving phases and 802,674 reported bytes including prefixes across the 86 software cases, without reading originals or using CRC. For the ambiguity bound, stock zlib checked every one of the 13,739 primary kernel basis fillings against its full predicted plaintext. The score-side original and all input hashes remained outside the recovery process. The sets of certified and witnessed-variable coordinates were disjoint in every entry.
+
+Three development placements fell outside the final-table or stored-body rule. All were retained. Development coverage fell to 17.07\%. One two-block Java member alone accounted for 66,032 unresolved post-gap bytes. The primary sample omits very small, very large and encrypted entries, and caps each package at four eligible members. It supplies neither a prevalence estimate for storage failures nor a recovery rate for ZIP archives in general. A practical extension would need to cover possible hidden transitions between dynamic blocks, with counterexamples and a proof covering every feasible table.
+
+\section{Relation to previous recovery methods}
+Brown propagates co-indexed unknown history and searches all 48 intra-block restart positions, with statistical history alignment \cite{brown11,brown13}. The \emph{pugz} work identifies correct suffixes when the effects of unknown history disappear at a correct block boundary, and \emph{rapidgzip} resolves offset-bearing markers in parallel decompression \cite{pugz,rapid}. Barral et al.\ report consensus among checksum-compatible candidates for damaged zlib fragments \cite{barral}. CRC inversion for freely chosen plaintext bits also predates this work \cite{crc}. The contribution pursued here is the combination of absolute end alignment for an entire erasure, all-phase certification using the known pre-gap dictionary, and an independently constructive bound on information lost from a real worksheet. The cold control isolates one component. ZipRec was not benchmarked head to head.
+
+\section{Reproducibility}
+The accompanying archive contains the manuscript and its source, the recovery reader, the selection manifest, entry-level counts, an arithmetic check of the reported bounds, and a script that replays a selected case from the original published distribution. The worksheet table reports all seven placements. Replaying the reader checks the certified spans. The independent witness counts are reported as measurements. The 60\,s time limit was fixed before measuring the software cohort. All cases finished within it. The reader uses only the Python standard library. The earlier artifact supplies the independently written token tracer and the original archive manifests. OpenAI Codex assisted with software, validation and manuscript preparation.
+
+\newpage
+\begin{thebibliography}{9}\small
+\bibitem{rfc} P. Deutsch. \emph{DEFLATE Compressed Data Format Specification version 1.3}. RFC 1951, 1996. \url{https://www.rfc-editor.org/rfc/rfc1951}
+\bibitem{brown11} R. D. Brown. Reconstructing corrupt DEFLATEd files. DFRWS USA, 2011. \href{https://dfrws.org/sites/default/files/session-files/2011_USA_paper-reconstructing_corrupt_deflated_files.pdf}{Author's paper}.
+\bibitem{brown13} R. D. Brown. Improved recovery and reconstruction of DEFLATEd files. DFRWS USA, 2013. \href{https://dfrws.org/presentation/improved-recovery-and-reconstruction-of-deflated-files/}{Conference record}.
+\bibitem{pugz} M. Kerbiriou and R. Chikhi. Parallel decompression of gzip-compressed files and random access to DNA sequences. 2019. \url{https://arxiv.org/abs/1905.07224}
+\bibitem{rapid} M. Knespel and H. Brunst. Rapidgzip: Parallel Decompression and Seeking in Gzip Files Using Cache Prefetching. HPDC, 2023. \url{https://arxiv.org/abs/2308.08955}
+\bibitem{barral} H. Barral et al. A forensic analysis of the Google Home: repairing compressed data without error correction. \emph{Forensic Science International: Digital Investigation}, 2022. \url{https://arxiv.org/abs/2210.00856}
+\bibitem{crc} M. Stigge, H. Pl\"otz, W. M\"uller and J.-P. Redlich. Reversing CRC---Theory and Practice. Humboldt-Universit\"at zu Berlin, SAR-PR-2006-05, 2006. \href{https://sar.informatik.hu-berlin.de/research/publications/SAR-PR-2006-05/SAR-PR-2006-05_.pdf}{Technical report}.
+\bibitem{previous} N. Yoshida. ZIP/DEFLATE exact-recovery research artifact, 2026. \url{https://doi.org/10.5281/zenodo.24725090}. The source-archive manifests and reference token tracer are pinned to Git commit \texttt{b31a5d8fe8fa4e04c84ee0c1b923f5585d5a6c34}.
+\bibitem{census} U.S. Census Bureau, Population Division. \emph{Annual Estimates of the Resident Population for the United States, Regions, States, District of Columbia, and Puerto Rico}, vintage 2023. \href{https://www2.census.gov/programs-surveys/popest/tables/2020-2023/state/totals/NST-EST2023-POP.xlsx}{Original workbook, NST-EST2023-POP.xlsx}.
+\end{thebibliography}
+\end{document}

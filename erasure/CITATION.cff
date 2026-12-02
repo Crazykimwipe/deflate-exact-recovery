@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the sector-erasure preprint and identify the version used."
+title: "What Survives a Missing ZIP Sector? Certified Bytes and Ambiguous Spreadsheet Values"
+type: software
+version: "1.0.0"
+date-released: 2026-12-02
+authors:
+  - family-names: Yoshida
+    given-names: Naoki
+    orcid: "https://orcid.org/0009-0004-1743-1701"
+preferred-citation:
+  type: unpublished
+  title: "What Survives a Missing ZIP Sector? Certified Bytes and Ambiguous Spreadsheet Values"
+  authors:
+    - family-names: Yoshida
+      given-names: Naoki
+      orcid: "https://orcid.org/0009-0004-1743-1701"
+  year: 2026
+  url: "https://github.com/Crazykimwipe/deflate-exact-recovery/blob/paper-2026-12-02-r2/erasure/paper.pdf"

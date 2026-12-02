@@ -1,4 +1,8 @@
-# Can a ZIP file correct two bit errors without growing?
+# What can you recover from a damaged ZIP?
+
+A read error erased 512 bytes from a copy of a U.S. population workbook. Of 233 numeric cells after the gap, 209 admitted more than one integer with the same checksum and worksheet markup. In a separate test on software packages, a reader certified 3,210 complete lines of Python source after the missing sectors. The article explains which bytes an examiner can take as evidence and includes a reader for ordinary damaged archives. [Read the sector-erasure study](erasure/README.md) · [Paper (PDF)](erasure/paper.pdf) · [日本語](erasure/README.ja.md)
+
+## Can a ZIP file correct two bit errors without growing?
 
 **A Word document can stop opening because just two bits in its ZIP directory changed.** In our 38,116-byte DOCX example, preparing the intact file for recovery changed 22 unused bits and added zero bytes. After we damaged two directory signatures, Python could no longer open the file. The recovery tool restored the prepared document byte for byte, and both 7-Zip and Info-ZIP verified it. [Replay the DOCX experiment](validation/representation-demo.json) [DOI 10.5281/zenodo.24725090](https://doi.org/10.5281/zenodo.24725090)
 

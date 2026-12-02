@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the research manuscript and identify the software commit used."
+message: "Please cite the manuscript used. The sector-erasure preprint has its citation in erasure/CITATION.cff. Identify the software commit for a replay."
 title: "ZIP recovery and whole-file two-bit correction"
 version: paper-2026-12-02
 type: software
@@ -18,6 +18,15 @@ preferred-citation:
   doi: 10.5281/zenodo.24725090
   year: 2026
   url: "https://github.com/Crazykimwipe/deflate-exact-recovery/blob/paper-2026-12-02/paper/paper.pdf"
+references:
+  - type: unpublished
+    title: "What Survives a Missing ZIP Sector? Certified Bytes and Ambiguous Spreadsheet Values"
+    authors:
+      - family-names: Yoshida
+        given-names: Naoki
+        orcid: "https://orcid.org/0009-0004-1743-1701"
+    year: 2026
+    url: "https://github.com/Crazykimwipe/deflate-exact-recovery/blob/paper-2026-12-02-r2/erasure/paper.pdf"
 keywords:
   - DEFLATE
   - data recovery
