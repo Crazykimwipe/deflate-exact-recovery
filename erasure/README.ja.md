@@ -43,4 +43,4 @@ python verify_results.py
 
 最初のコマンドは `requests/adapters.py` の欠損後16,799バイトのうち7,114バイトを確定し、元ファイルと照合します。二つ目は公表した各行から集計表を再計算します。復元器に渡すのは、欠損前後の圧縮データ、欠損の長さ、展開サイズ、CRCです。原本を使うのは採点側だけです。
 
-Naoki Yoshida · プレプリント v1.0.0 · 2026年12月2日。[ORCID](https://orcid.org/0009-0004-1743-1701)
+Naoki Yoshida · プレプリント v1.0.0 · 2026年12月2日。[Zenodoの論文と引用情報](https://doi.org/10.5281/zenodo.24745596) · [ORCID](https://orcid.org/0009-0004-1743-1701)

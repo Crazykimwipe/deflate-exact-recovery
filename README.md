@@ -1,6 +1,6 @@
 # What can you recover from a damaged ZIP?
 
-A read error erased 512 bytes from a copy of a U.S. population workbook. Of 233 numeric cells after the gap, 209 admitted more than one integer with the same checksum and worksheet markup. In a separate test on software packages, a reader certified 3,210 complete lines of Python source after the missing sectors. The article explains which bytes an examiner can take as evidence and includes a reader for ordinary damaged archives. [Read the sector-erasure study](erasure/README.md) · [Paper (PDF)](erasure/paper.pdf) · [日本語](erasure/README.ja.md)
+We simulated the loss of 512 bytes from a copy of a U.S. population workbook. Of 233 numeric cells after the gap, 209 admitted more than one integer with the same checksum and worksheet markup. In a separate test on software packages, a reader certified 3,210 complete lines of Python source after the missing sectors. The article explains which bytes an examiner can take as evidence and includes a reader you can try on a damaged archive. [Read the study](erasure/README.md) · [Paper and data on Zenodo](https://doi.org/10.5281/zenodo.24745596) · [日本語](erasure/README.ja.md)
 
 ## Can a ZIP file correct two bit errors without growing?
 

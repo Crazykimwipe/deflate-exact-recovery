@@ -43,4 +43,4 @@ python verify_results.py
 
 The first command certifies 7,114 of 16,799 post-gap bytes in `requests/adapters.py` and compares them with the intact distribution. The second recomputes the published totals from the exported rows. Only the scorer sees the original plaintext. The recovery algorithm receives the two intact compressed pieces, the gap length, the expanded size and the historical CRC.
 
-Naoki Yoshida · Preprint v1.0.0 · 2 December 2026. [ORCID](https://orcid.org/0009-0004-1743-1701)
+Naoki Yoshida · Preprint v1.0.0 · 2 December 2026. [Cite this version on Zenodo](https://doi.org/10.5281/zenodo.24745596) · [ORCID](https://orcid.org/0009-0004-1743-1701)
