@@ -1,14 +1,16 @@
 cff-version: 1.2.0
 message: "Please cite this software and identify the version used."
-title: "Exact plaintext recovery for two-bit corruption in ZIP DEFLATE entries"
+title: "How many bit errors can a ZIP checksum certify? Tools and data for compressed-domain CRC-32 errors in DEFLATE"
 type: software
 authors:
   - family-names: Yoshida
     given-names: Naoki
 repository-code: "https://github.com/Crazykimwipe/deflate-exact-recovery"
-version: "0.1.0"
+version: "0.2.0"
 keywords:
   - DEFLATE
   - data recovery
   - CRC-32
   - list decoding
+  - undetected errors
+  - checksum
