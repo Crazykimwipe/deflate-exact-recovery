@@ -5,3 +5,5 @@ flipscan/flipscan
 paper/*.aux
 paper/*.log
 paper/*.out
+examples/undetected/l7xlmss-*-flipped.*
+examples/undetected/l7xlmss-*-decoded

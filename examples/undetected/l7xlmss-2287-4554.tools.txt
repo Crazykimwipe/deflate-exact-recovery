@@ -1,0 +1,141 @@
+{
+ "source": "experiments/dmin/inputs/l7xlmss.fd",
+ "member": "l7xlmss.fd",
+ "size": 1671,
+ "compressed": 580,
+ "crc32": "4ad51922",
+ "sha256_original": "4becea09c0ca3fdbe3342e9ecfa8e39ef268ecc592993872f571b39ad2bef509",
+ "sha256_decoded": "4e44d26dbc6a62546f33d9d51f73926ffbae63f2d93b232a42535d257ab2750a",
+ "flipped_payload_bits": [
+  2287,
+  4554
+ ],
+ "zip_byte_offsets": [
+  325,
+  609
+ ],
+ "zip_bit_in_byte": [
+  7,
+  2
+ ],
+ "changed_output_bytes": 45,
+ "changed_ranges": [
+  [
+   429,
+   431
+  ],
+  [
+   461,
+   463
+  ],
+  [
+   631,
+   633
+  ],
+  [
+   695,
+   697
+  ],
+  [
+   923,
+   925
+  ],
+  [
+   984,
+   986
+  ],
+  [
+   1048,
+   1050
+  ],
+  [
+   1114,
+   1116
+  ],
+  [
+   1215,
+   1217
+  ],
+  [
+   1278,
+   1280
+  ],
+  [
+   1342,
+   1344
+  ],
+  [
+   1440,
+   1442
+  ],
+  [
+   1502,
+   1504
+  ],
+  [
+   1565,
+   1567
+  ],
+  [
+   1648,
+   1650
+  ]
+ ],
+ "excerpts": [
+  {
+   "offset": 429,
+   "original": " for Latin Modern]\n\\DeclareFontFamily{L7x}{",
+   "decoded": " for Latin Modern]\n\\.n5lareFontFamily{L7x}{"
+  },
+  {
+   "offset": 461,
+   "original": "amily{L7x}{lmss}{}\n\\DeclareFontShape{L7x}{l",
+   "decoded": "amily{L7x}{lmss}{}\n\\.n5lareFontShape{L7x}{l"
+  },
+  {
+   "offset": 631,
+   "original": "x-lmss17\n      }{}\n\\DeclareFontShape{L7x}{l",
+   "decoded": "x-lmss17\n      }{}\n\\.n5lareFontShape{L7x}{l"
+  },
+  {
+   "offset": 695,
+   "original": ">ssub*lmss/m/sl}{}\n\\DeclareFontShape{L7x}{l",
+   "decoded": ">ssub*lmss/m/sl}{}\n\\.n5lareFontShape{L7x}{l"
+  },
+  {
+   "offset": 923,
+   "original": "refore substituted\n\\DeclareFontShape{L7x}{l",
+   "decoded": "refore substituted\n\\.n5lareFontShape{L7x}{l"
+  },
+  {
+   "offset": 984,
+   "original": "<->sub*lmr/m/sc}{}\n\\DeclareFontShape{L7x}{l",
+   "decoded": "<->sub*lmr/m/sc}{}\n\\.n5lareFontShape{L7x}{l"
+  }
+ ]
+}
+## l7xlmss-2287-4554   original sha256 4becea09c0ca3fdbe3342e9ecfa8e39ef268ecc592993872f571b39ad2bef509
+### Info-ZIP: unzip -t
+Archive:  examples/undetected/l7xlmss-2287-4554-flipped.zip
+    testing: l7xlmss.fd               OK
+No errors detected in compressed data of examples/undetected/l7xlmss-2287-4554-flipped.zip.
+exit 0
+### Info-ZIP: unzip -p | sha256sum
+4e44d26dbc6a62546f33d9d51f73926ffbae63f2d93b232a42535d257ab2750a  -
+### Python: python3 -m zipfile -t
+Done testing
+exit 0
+### GNU gzip -t (same DEFLATE stream in a gzip member)
+examples/undetected/l7xlmss-2287-4554-flipped.gz:	 OK
+exit 0
+### GNU gzip -dc | sha256sum
+4e44d26dbc6a62546f33d9d51f73926ffbae63f2d93b232a42535d257ab2750a  -
+### bsdtar (libarchive) -xO | sha256sum
+bsdtar not installed
+### versions
+UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.
+Python 3.10.12
+gzip 1.10
+### Windows tar.exe (bsdtar)
+4e44d26dbc6a62546f33d9d51f73926ffbae63f2d93b232a42535d257ab2750a *-
+bsdtar 3.8.9 - libarchive 3.8.9 zlib/1.2.13.1-motley liblzma/5.8.3 bz2lib/1.0.8 libzstd/1.5.7 cng/2.0 libb2/bundled 
