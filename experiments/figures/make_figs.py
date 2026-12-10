@@ -3,6 +3,7 @@
 usage: python experiments/figures/make_figs.py   (writes paper/fig-*.pdf and .png)
 """
 import collections
+import gzip
 import json
 import math
 import os
@@ -27,9 +28,14 @@ plt.rcParams.update({
 
 def rows(path):
     p = os.path.join(ROOT, path)
-    if not os.path.exists(p):
+    if os.path.exists(p):
+        f = open(p)
+    elif os.path.exists(p + ".gz"):  # large corpus files are committed gzipped
+        f = gzip.open(p + ".gz", "rt")
+    else:
         return []
-    return [r for r in (json.loads(l) for l in open(p)) if "error" not in r]
+    with f:
+        return [r for r in (json.loads(l) for l in f) if "error" not in r]
 
 
 def save(fig, name):
@@ -195,6 +201,16 @@ def numbers():
         se = sum(r["expected_complex_pairs"] for r in small)
         so = sum(r["observed_undetected_pairs"] for r in small)
         put("SmallZ", f"{abs(so - se) / math.sqrt(se):.1f}")
+    h = rows("experiments/collide/texlive-small-L19.jsonl")
+    if h:
+        he = sum(r["expected_complex_pairs"] for r in h)
+        ho = sum(r["observed_undetected_pairs"] for r in h)
+        put("HuntStreams", f"{len(h):,}")
+        put("HuntExp", f"{he:.1f}")
+        put("HuntObs", f"{ho}")
+        put("HuntZ", f"{(ho - he) / math.sqrt(he):+.1f}")
+        put("HuntSingle", f"{sum(r['single_flip_undetected'] for r in h)}")
+        put("HuntMin", f"{min(r['compressed'] for r in h if r['observed_undetected_pairs']):,}")
     a = rows("experiments/ambiguity/sweep.jsonl")
     if a:
         put("AmbTrials", f"{len(a)}")

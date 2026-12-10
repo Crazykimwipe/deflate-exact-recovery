@@ -1,14 +1,16 @@
 """Summarize a corpus JSONL from corpus.py: predicted vs observed undetectable
 2-bit errors, split by pair kind, with the smallest witnesses.
 
-usage: python3 experiments/collide/summarize.py experiments/collide/texlive-tex-L6.jsonl
+usage: python3 experiments/collide/summarize.py experiments/collide/texlive-tex-L6.jsonl.gz
 """
 import collections
+import gzip
 import json
 import math
 import sys
 
-rows = [r for r in (json.loads(l) for l in open(sys.argv[1])) if "error" not in r]
+_open = gzip.open if sys.argv[1].endswith(".gz") else open
+rows = [r for r in (json.loads(l) for l in _open(sys.argv[1], "rt")) if "error" not in r]
 kinds = collections.Counter()
 exp_c = exp_n = exp_r = 0.0
 obs = single = 0

@@ -7,3 +7,7 @@ paper/*.log
 paper/*.out
 examples/undetected/l7xlmss-*-flipped.*
 examples/undetected/l7xlmss-*-decoded
+experiments/collide/texlive-*.jsonl
+paper/*.fdb_latexmk
+paper/*.fls
+experiments/figures/latexmk.log

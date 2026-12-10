@@ -1,0 +1,197 @@
+43106 jobs over 21553 distinct files
+[0/43106] 0s {'files': 1, 'B': 1104, 'exp': 1.659453846514225e-05, 'obs': 0, 'single': 0}
+[500/43106] 4s {'files': 501, 'B': 4215368, 'exp': 1.178405009675771, 'obs': 0, 'single': 0}
+HIT /root/corpus/tex/csplain/fonts/cpalatin.tex L9 comp=600 obs=1 exp=0.001 single=0
+[1000/43106] 8s {'files': 1001, 'B': 7964960, 'exp': 2.19726775563322, 'obs': 1, 'single': 0}
+HIT /root/corpus/tex/psizzl/base/output.Psizzl L1 comp=2394 obs=1 exp=0.008 single=0
+[1500/43106] 12s {'files': 1501, 'B': 11661312, 'exp': 3.189204798080027, 'obs': 2, 'single': 0}
+[2000/43106] 16s {'files': 2001, 'B': 14463096, 'exp': 3.925283531891182, 'obs': 2, 'single': 0}
+[2500/43106] 20s {'files': 2501, 'B': 17938920, 'exp': 4.677667679032311, 'obs': 2, 'single': 0}
+[3000/43106] 24s {'files': 3001, 'B': 22292632, 'exp': 5.919035479659215, 'obs': 2, 'single': 0}
+HIT /root/corpus/tex/context/base/mkiv/mtx-context-compare.tex L1 comp=1489 obs=1 exp=0.003 single=0
+[3500/43106] 28s {'files': 3501, 'B': 26952960, 'exp': 7.17345342063345, 'obs': 3, 'single': 0}
+HIT /root/corpus/tex/context/base/mkiv/pack-obj.mkiv L9 comp=1818 obs=1 exp=0.005 single=0
+[4000/43106] 32s {'files': 4001, 'B': 31294912, 'exp': 8.230648222845048, 'obs': 4, 'single': 0}
+HIT /root/corpus/tex/context/base/mkxl/math-twk.mkxl L1 comp=1230 obs=1 exp=0.002 single=0
+[4500/43106] 36s {'files': 4501, 'B': 35738448, 'exp': 9.39013174106367, 'obs': 5, 'single': 0}
+[5000/43106] 41s {'files': 5001, 'B': 40407832, 'exp': 10.598474658792838, 'obs': 5, 'single': 0}
+HIT /root/corpus/tex/context/base/mkii/xtag-cml.mkii L1 comp=1921 obs=1 exp=0.005 single=0
+HIT /root/corpus/tex/context/third/simpleslides/s-simpleslides-HorizontalStripes.tex L1 comp=1878 obs=1 exp=0.006 single=0
+HIT /root/corpus/tex/context/third/simpleslides/s-simpleslides-ThickStripes.tex L9 comp=1495 obs=1 exp=0.003 single=0
+[5500/43106] 45s {'files': 5501, 'B': 44968744, 'exp': 11.877518967259675, 'obs': 8, 'single': 0}
+HIT /root/corpus/tex/context/patterns/mkii/lang-hr.pat L9 comp=3487 obs=1 exp=0.024 single=0
+HIT /root/corpus/tex/lambda/antomega/uni1f00.def L1 comp=1935 obs=1 exp=0.005 single=0
+[6000/43106] 49s {'files': 6001, 'B': 49152056, 'exp': 13.138082367833704, 'obs': 10, 'single': 0}
+HIT /root/corpus/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfshading.pgfsys-luatex.def L1 comp=2681 obs=1 exp=0.012 single=0
+HIT /root/corpus/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfshading.pgfsys-dvipdfmx.def L1 comp=2698 obs=1 exp=0.012 single=0
+HIT /root/corpus/tex/generic/pgfornament/vectorian/vectorian10.pgf L1 comp=2869 obs=1 exp=0.021 single=0
+HIT /root/corpus/tex/generic/pgfornament/vectorian/vectorian128.pgf L1 comp=2955 obs=1 exp=0.016 single=0
+[6500/43106] 53s {'files': 6501, 'B': 53775904, 'exp': 14.91765690362081, 'obs': 14, 'single': 0}
+[7000/43106] 57s {'files': 7001, 'B': 58155248, 'exp': 16.394951603375375, 'obs': 14, 'single': 0}
+[7500/43106] 60s {'files': 7501, 'B': 61339208, 'exp': 17.00234287441708, 'obs': 14, 'single': 0}
+HIT /root/corpus/tex/generic/pstricks/pst-code-circle_ellipse.tex L1 comp=1657 obs=1 exp=0.004 single=0
+HIT /root/corpus/tex/generic/pst-geo/data/citycapitals.dat L1 comp=2995 obs=1 exp=0.021 single=0
+[8000/43106] 64s {'files': 8001, 'B': 65594768, 'exp': 18.198720265878364, 'obs': 16, 'single': 0}
+HIT /root/corpus/tex/generic/babel/locale/ar/babel-ar-EG.ini L9 comp=2121 obs=1 exp=0.006 single=0
+[8500/43106] 68s {'files': 8501, 'B': 69482728, 'exp': 19.15723639819771, 'obs': 17, 'single': 0}
+[9000/43106] 71s {'files': 9001, 'B': 72749536, 'exp': 19.92519255587831, 'obs': 17, 'single': 0}
+[9500/43106] 75s {'files': 9501, 'B': 76191352, 'exp': 20.798736596480012, 'obs': 17, 'single': 0}
+[10000/43106] 79s {'files': 10001, 'B': 80111392, 'exp': 21.85491184471175, 'obs': 17, 'single': 0}
+HIT /root/corpus/tex/generic/babel-german/ngerman.ldf L1 comp=1177 obs=1 exp=0.002 single=0
+[10500/43106] 83s {'files': 10501, 'B': 83869656, 'exp': 22.821035615634173, 'obs': 18, 'single': 0}
+HIT /root/corpus/tex/generic/hyph-utf8/conversions/conv-utf8-qx.tex L1 comp=1724 obs=1 exp=0.004 single=0
+HIT /root/corpus/tex/generic/hyph-utf8/patterns/txt/hyph-hr.pat.txt L9 comp=3332 obs=1 exp=0.023 single=0
+HIT /root/corpus/tex/generic/eijkhout/DB_process.tex L1 comp=1815 obs=1 exp=0.005 single=0
+[11000/43106] 87s {'files': 11001, 'B': 88472960, 'exp': 24.41813162737526, 'obs': 21, 'single': 0}
+HIT /root/corpus/tex/generic/stringenc/se-iso-8859-8.def L9 comp=1726 obs=1 exp=0.004 single=0
+[11500/43106] 92s {'files': 11501, 'B': 92572512, 'exp': 25.58266739337705, 'obs': 22, 'single': 0}
+HIT /root/corpus/tex/lualatex/combofont/combofont.sty L9 comp=1136 obs=1 exp=0.002 single=0
+[12000/43106] 96s {'files': 12001, 'B': 96443344, 'exp': 26.58226753701456, 'obs': 23, 'single': 0}
+HIT /root/corpus/tex/latex/lm/l7xlmss.fd L9 comp=579 obs=1 exp=0.000 single=0
+[12500/43106] 100s {'files': 12501, 'B': 100151792, 'exp': 27.418641169322655, 'obs': 24, 'single': 0}
+[13000/43106] 104s {'files': 13001, 'B': 104015800, 'exp': 28.308974269311875, 'obs': 24, 'single': 0}
+[13500/43106] 108s {'files': 13501, 'B': 107281664, 'exp': 28.927475285017863, 'obs': 24, 'single': 0}
+HIT /root/corpus/tex/latex/mahjong/tiles/mahjong-6z.pdf L1 comp=3234 obs=1 exp=0.021 single=0
+[14000/43106] 112s {'files': 14001, 'B': 112320616, 'exp': 31.344908880302683, 'obs': 25, 'single': 0}
+[14500/43106] 116s {'files': 14501, 'B': 116440760, 'exp': 32.66442922735587, 'obs': 25, 'single': 0}
+HIT /root/corpus/tex/latex/tensind/tensind.sty L9 comp=2386 obs=1 exp=0.009 single=0
+[15000/43106] 120s {'files': 15001, 'B': 120564088, 'exp': 33.98698079609312, 'obs': 26, 'single': 0}
+HIT /root/corpus/tex/latex/pkuthss/pkuword.pdf L1 comp=5384 obs=1 exp=0.055 single=0
+[15500/43106] 124s {'files': 15501, 'B': 124114184, 'exp': 34.854137824615464, 'obs': 27, 'single': 0}
+HIT /root/corpus/tex/latex/stex/hwexam.sty L1 comp=1872 obs=1 exp=0.006 single=0
+[16000/43106] 128s {'files': 16001, 'B': 126896296, 'exp': 35.484020232921466, 'obs': 28, 'single': 0}
+HIT /root/corpus/tex/latex/els-cas-templates/thumbnails/cas-gplus.jpeg L9 comp=6678 obs=1 exp=0.096 single=0
+[16500/43106] 131s {'files': 16501, 'B': 130567880, 'exp': 36.835829777410254, 'obs': 29, 'single': 0}
+[17000/43106] 134s {'files': 17001, 'B': 134137856, 'exp': 37.659871249925345, 'obs': 29, 'single': 0}
+HIT /root/corpus/tex/latex/cormorantgaramond/TS1CormorantGaramond-TOsF.fd L9 comp=743 obs=1 exp=0.001 single=0
+HIT /root/corpus/tex/latex/datetime2-romanian/datetime2-romanian-utf8.ldf L1 comp=1455 obs=1 exp=0.003 single=0
+[17500/43106] 138s {'files': 17501, 'B': 137439216, 'exp': 38.3571780314669, 'obs': 31, 'single': 0}
+HIT /root/corpus/tex/latex/pas-cv/macro-jupiter.tex L1 comp=1057 obs=1 exp=0.002 single=0
+HIT /root/corpus/tex/latex/pas-cv/macro-orion.tex L1 comp=929 obs=1 exp=0.001 single=0
+[18000/43106] 142s {'files': 18001, 'B': 140357176, 'exp': 38.918750485172495, 'obs': 33, 'single': 0}
+[18500/43106] 145s {'files': 18501, 'B': 143940504, 'exp': 39.7307789165061, 'obs': 33, 'single': 0}
+[19000/43106] 149s {'files': 19001, 'B': 148097928, 'exp': 41.07273679296486, 'obs': 33, 'single': 0}
+HIT /root/corpus/tex/latex/progressbar/progressbar.sty L1 comp=1989 obs=1 exp=0.006 single=0
+HIT /root/corpus/tex/latex/trivfloat/trivfloat.sty L9 comp=2024 obs=1 exp=0.007 single=0
+HIT /root/corpus/tex/latex/biblatex-archaeology/authoryear-archaeology.dbx L9 comp=617 obs=1 exp=0.001 single=0
+[19500/43106] 153s {'files': 19501, 'B': 150691496, 'exp': 41.53096402483061, 'obs': 36, 'single': 0}
+[20000/43106] 156s {'files': 20001, 'B': 152853120, 'exp': 41.84128964249976, 'obs': 36, 'single': 0}
+[20500/43106] 161s {'files': 20501, 'B': 157063696, 'exp': 42.90737242344767, 'obs': 36, 'single': 0}
+[21000/43106] 165s {'files': 21001, 'B': 160950584, 'exp': 45.07145556318574, 'obs': 36, 'single': 0}
+[21500/43106] 169s {'files': 21501, 'B': 165577928, 'exp': 46.806349196936935, 'obs': 36, 'single': 0}
+[22000/43106] 173s {'files': 22001, 'B': 168839200, 'exp': 48.09569614310749, 'obs': 36, 'single': 0}
+HIT /root/corpus/tex/latex/isosafety/isosafety-pdfs/ISO_7010_CV011.pdf L1 comp=4084 obs=1 exp=0.031 single=0
+HIT /root/corpus/tex/latex/isosafety/isosafety-pdfs/ISO_7010_M035.pdf L1 comp=4570 obs=1 exp=0.038 single=0
+[22500/43106] 178s {'files': 22501, 'B': 176278224, 'exp': 52.242834341712296, 'obs': 38, 'single': 0}
+HIT /root/corpus/tex/latex/isosafety/isosafety-pdfs/ISO_7010_M033.pdf L1 comp=5190 obs=1 exp=0.041 single=0
+HIT /root/corpus/tex/latex/isosafety/isosafety-pdfs/ISO_7010_M033.pdf L9 comp=5155 obs=1 exp=0.045 single=0
+HIT /root/corpus/tex/latex/isosafety/isosafety-pdfs/ISO_7010_W018.pdf L9 comp=2312 obs=1 exp=0.010 single=0
+HIT /root/corpus/tex/latex/isosafety/isosafety-pdfs/ISO_7010_W070.pdf L1 comp=1687 obs=1 exp=0.005 single=0
+HIT /root/corpus/tex/latex/mwe/example-image-c.png L9 comp=3859 obs=1 exp=0.038 single=0
+HIT /root/corpus/tex/latex/graphics/dvipdf.def L9 comp=1558 obs=1 exp=0.003 single=0
+[23000/43106] 184s {'files': 23001, 'B': 184659664, 'exp': 58.03004496311769, 'obs': 44, 'single': 0}
+HIT /root/corpus/tex/latex/graphics/pctex32.def L9 comp=1523 obs=1 exp=0.003 single=0
+HIT /root/corpus/tex/latex/graphics/truetex.def L9 comp=1314 obs=1 exp=0.002 single=0
+HIT /root/corpus/tex/latex/graphics/tcidvi.def L9 comp=1648 obs=1 exp=0.004 single=0
+[23500/43106] 187s {'files': 23501, 'B': 187929800, 'exp': 58.76433417014778, 'obs': 47, 'single': 0}
+[24000/43106] 191s {'files': 24001, 'B': 191581760, 'exp': 59.52009100560099, 'obs': 47, 'single': 0}
+HIT /root/corpus/tex/latex/minitoc/bangla.mld L1 comp=710 obs=1 exp=0.001 single=0
+[24500/43106] 195s {'files': 24501, 'B': 194704952, 'exp': 60.14545939769596, 'obs': 48, 'single': 0}
+[25000/43106] 198s {'files': 25001, 'B': 197034256, 'exp': 60.60571398353204, 'obs': 48, 'single': 0}
+HIT /root/corpus/tex/latex/ghsystem/pictures/ghsystem_flame-3-black.pdf L9 comp=5757 obs=1 exp=0.097 single=0
+HIT /root/corpus/tex/latex/ghsystem/pictures/ghsystem_flame-4-2.png L1 comp=6618 obs=1 exp=0.098 single=0
+HIT /root/corpus/tex/latex/ghsystem/pictures/ghsystem_flame-4-3-white.png L9 comp=5499 obs=1 exp=0.078 single=0
+HIT /root/corpus/tex/latex/rccol/rccol.sty L9 comp=1685 obs=1 exp=0.004 single=0
+[25500/43106] 203s {'files': 25501, 'B': 203265296, 'exp': 65.74059349903837, 'obs': 52, 'single': 0}
+HIT /root/corpus/tex/latex/doclicense/images/doclicense-CC-by-nc-80x15.eps L9 comp=2561 obs=1 exp=0.011 single=0
+HIT /root/corpus/tex/latex/doclicense/images/doclicense-CC-by-nc-nd-80x15.eps L1 comp=3118 obs=1 exp=0.018 single=0
+HIT /root/corpus/tex/latex/doclicense/images/doclicense-CC-by-nc-nd-88x31.pdf L1 comp=4737 obs=1 exp=0.038 single=0
+HIT /root/corpus/tex/latex/doclicense/images/doclicense-CC-by-nc-sa-eu-88x31.pdf L1 comp=5463 obs=1 exp=0.049 single=0
+HIT /root/corpus/tex/latex/doclicense/images/doclicense-CC-zero-80x15.pdf L1 comp=3198 obs=1 exp=0.019 single=0
+[26000/43106] 207s {'files': 26001, 'B': 208512616, 'exp': 68.61335647990927, 'obs': 57, 'single': 0}
+HIT /root/corpus/tex/latex/utfsym/usym1F05C.tikz L1 comp=1497 obs=1 exp=0.003 single=0
+HIT /root/corpus/tex/latex/utfsym/usym1F39B.tikz L1 comp=2253 obs=1 exp=0.009 single=0
+HIT /root/corpus/tex/latex/utfsym/usym1F3DA.tikz L1 comp=1265 obs=1 exp=0.002 single=0
+[26500/43106] 211s {'files': 26501, 'B': 213229160, 'exp': 69.7812115745619, 'obs': 60, 'single': 0}
+HIT /root/corpus/tex/latex/utfsym/usym1F441.tikz L9 comp=955 obs=1 exp=0.001 single=0
+HIT /root/corpus/tex/latex/utfsym/usym1F4DD.tikz L9 comp=1000 obs=1 exp=0.001 single=0
+[27000/43106] 215s {'files': 27001, 'B': 217856672, 'exp': 70.94594621262513, 'obs': 62, 'single': 0}
+HIT /root/corpus/tex/latex/utfsym/usym1F6D0.tikz L1 comp=1362 obs=1 exp=0.003 single=0
+[27500/43106] 219s {'files': 27501, 'B': 222023840, 'exp': 71.90325082512572, 'obs': 63, 'single': 0}
+[28000/43106] 223s {'files': 28001, 'B': 224995152, 'exp': 72.40587842348032, 'obs': 63, 'single': 0}
+HIT /root/corpus/tex/latex/utfsym/usym2743.tikz L1 comp=1701 obs=1 exp=0.005 single=0
+HIT /root/corpus/tex/latex/utfsym/usym27BA.tikz L9 comp=711 obs=1 exp=0.001 single=0
+HIT /root/corpus/tex/latex/eqnnumwarn/eqnnumwarn.sty L1 comp=2942 obs=1 exp=0.016 single=0
+[28500/43106] 227s {'files': 28501, 'B': 228278192, 'exp': 73.14404477342032, 'obs': 66, 'single': 0}
+HIT /root/corpus/tex/latex/galois/galois.sty L1 comp=2270 obs=1 exp=0.007 single=0
+[29000/43106] 232s {'files': 29001, 'B': 231759656, 'exp': 74.20896188146435, 'obs': 67, 'single': 0}
+[29500/43106] 235s {'files': 29501, 'B': 234222152, 'exp': 74.54065033956431, 'obs': 67, 'single': 0}
+HIT /root/corpus/tex/latex/biblatex-gb7714-2015/chinese-jmw.cbx L1 comp=2238 obs=1 exp=0.008 single=0
+HIT /root/corpus/tex/latex/hyper/amsldoc.hyp L1 comp=884 obs=1 exp=0.001 single=0
+[30000/43106] 239s {'files': 30001, 'B': 237312112, 'exp': 75.1616317301523, 'obs': 69, 'single': 0}
+[30500/43106] 242s {'files': 30501, 'B': 239143048, 'exp': 75.56724954140373, 'obs': 69, 'single': 0}
+[31000/43106] 246s {'files': 31001, 'B': 243173776, 'exp': 76.357461550273, 'obs': 69, 'single': 0}
+HIT /root/corpus/tex/latex/subeqn/subeqn.sty L1 comp=941 obs=1 exp=0.001 single=0
+[31500/43106] 250s {'files': 31501, 'B': 246541824, 'exp': 77.24865228612907, 'obs': 70, 'single': 0}
+[32000/43106] 254s {'files': 32001, 'B': 249461416, 'exp': 77.72668273118325, 'obs': 70, 'single': 0}
+HIT /root/corpus/tex/latex/nucleardata/elementlist.csv L9 comp=992 obs=1 exp=0.002 single=0
+[32500/43106] 258s {'files': 32501, 'B': 252777688, 'exp': 78.42086580651812, 'obs': 71, 'single': 0}
+HIT /root/corpus/tex/latex/kotex-utf/contrib/dhucsfn.sty L1 comp=2537 obs=1 exp=0.010 single=0
+[33000/43106] 262s {'files': 33001, 'B': 256041840, 'exp': 79.0879421562422, 'obs': 72, 'single': 0}
+[33500/43106] 266s {'files': 33501, 'B': 259106400, 'exp': 79.80101041169837, 'obs': 72, 'single': 0}
+HIT /root/corpus/tex/latex/harnon-cv/harnon-cv.cls L9 comp=1743 obs=1 exp=0.005 single=0
+[34000/43106] 269s {'files': 34001, 'B': 262496576, 'exp': 80.73671592352912, 'obs': 73, 'single': 0}
+[34500/43106] 273s {'files': 34501, 'B': 266090192, 'exp': 81.62838401412591, 'obs': 73, 'single': 0}
+[35000/43106] 277s {'files': 35001, 'B': 269075984, 'exp': 82.19037610245869, 'obs': 73, 'single': 0}
+[35500/43106] 280s {'files': 35501, 'B': 272874112, 'exp': 83.11057329247706, 'obs': 73, 'single': 0}
+[36000/43106] 284s {'files': 36001, 'B': 277298848, 'exp': 84.2748580800835, 'obs': 73, 'single': 0}
+[36500/43106] 288s {'files': 36501, 'B': 280205952, 'exp': 84.94544171588495, 'obs': 73, 'single': 0}
+HIT /root/corpus/tex/latex/arabi/cp1256.def L9 comp=1800 obs=2 exp=0.005 single=0
+[37000/43106] 292s {'files': 37001, 'B': 283547336, 'exp': 85.8357199546881, 'obs': 75, 'single': 0}
+[37500/43106] 295s {'files': 37501, 'B': 287245104, 'exp': 86.76229847758077, 'obs': 75, 'single': 0}
+HIT /root/corpus/tex/latex/panneauxroute/Obligation/PanneauRouteB27b.pdf L1 comp=2167 obs=1 exp=0.009 single=0
+HIT /root/corpus/tex/latex/panneauxroute/Obligation/PanneauRouteB50d.pdf L9 comp=1759 obs=1 exp=0.007 single=0
+HIT /root/corpus/tex/latex/panneauxroute/Services/PanneauRouteCE30a.pdf L1 comp=2068 obs=1 exp=0.008 single=0
+HIT /root/corpus/tex/latex/panneauxroute/Services/PanneauRouteCE6a.pdf L9 comp=1797 obs=1 exp=0.007 single=0
+HIT /root/corpus/tex/latex/panneauxroute/Services/PanneauRouteCE50.pdf L1 comp=6663 obs=1 exp=0.062 single=0
+[38000/43106] 301s {'files': 38001, 'B': 294700248, 'exp': 90.7973225961905, 'obs': 80, 'single': 0}
+HIT /root/corpus/tex/latex/panneauxroute/Indication/PanneauRouteC20a.pdf L1 comp=2275 obs=1 exp=0.009 single=0
+HIT /root/corpus/tex/latex/colophon/colophon.sty L1 comp=1540 obs=1 exp=0.003 single=0
+[38500/43106] 305s {'files': 38501, 'B': 299509648, 'exp': 92.61396431643516, 'obs': 82, 'single': 0}
+[39000/43106] 309s {'files': 39001, 'B': 303204656, 'exp': 93.65215805801563, 'obs': 82, 'single': 0}
+HIT /root/corpus/tex/latex/euromoney/euromoney-2eurosimple.pdf L1 comp=5704 obs=1 exp=0.056 single=0
+HIT /root/corpus/tex/latex/cyrillic/cp866.def L1 comp=1385 obs=1 exp=0.002 single=0
+HIT /root/corpus/tex/latex/cyrillic/koi8-r.def L9 comp=1317 obs=1 exp=0.002 single=0
+[39500/43106] 313s {'files': 39501, 'B': 307619592, 'exp': 94.99849402462132, 'obs': 85, 'single': 0}
+HIT /root/corpus/tex/latex/fnpara/fnpara.sty L1 comp=2826 obs=1 exp=0.014 single=0
+[40000/43106] 319s {'files': 40001, 'B': 313666424, 'exp': 97.16038523381576, 'obs': 86, 'single': 0}
+[40500/43106] 324s {'files': 40501, 'B': 319087440, 'exp': 98.79024209454656, 'obs': 86, 'single': 0}
+[41000/43106] 328s {'files': 41001, 'B': 320620808, 'exp': 98.91939872596413, 'obs': 86, 'single': 0}
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRbic-6C.pdf L9 comp=2637 obs=1 exp=0.014 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRfr-7T.pdf L1 comp=4672 obs=1 exp=0.039 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRfr-9T.pdf L1 comp=6207 obs=1 exp=0.058 single=0
+[41500/43106] 333s {'files': 41501, 'B': 327262664, 'exp': 102.82576076150872, 'obs': 89, 'single': 0}
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv1-3P.pdf L9 comp=5214 obs=1 exp=0.048 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv1-5K.pdf L9 comp=6406 obs=1 exp=0.064 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv1-7K.pdf L1 comp=6746 obs=1 exp=0.069 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv1-AC.pdf L9 comp=4690 obs=1 exp=0.037 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv1-AK.pdf L9 comp=5275 obs=1 exp=0.043 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv2-10C.pdf L9 comp=5721 obs=1 exp=0.053 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv2-5P.pdf L9 comp=3921 obs=1 exp=0.025 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv2-8C.pdf L9 comp=5160 obs=1 exp=0.035 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv2-AP.pdf L1 comp=2089 obs=1 exp=0.008 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv2-8T.pdf L9 comp=4529 obs=1 exp=0.036 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv4-6C.pdf L1 comp=3223 obs=1 exp=0.020 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-PokeRv5-DosNoir.pdf L9 comp=5689 obs=1 exp=0.057 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-TaroTv1-4T.png L1 comp=4357 obs=1 exp=0.042 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-TaroTv1-4T.png L9 comp=4357 obs=1 exp=0.042 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-TaroTv1-5T.png L1 comp=4990 obs=1 exp=0.057 single=0
+HIT /root/corpus/tex/latex/jeuxcartes/CaJ-TaroTv1-5T.png L9 comp=4990 obs=1 exp=0.057 single=0
+[42000/43106] 340s {'files': 42001, 'B': 339920464, 'exp': 113.62976897321641, 'obs': 105, 'single': 0}
+HIT /root/corpus/tex/latex/pdfscreen/button.pdf L9 comp=3902 obs=1 exp=0.036 single=0
+[42500/43106] 344s {'files': 42501, 'B': 345213248, 'exp': 116.20829590177163, 'obs': 106, 'single': 0}
+HIT /root/corpus/tex/xelatex/bidi/beamerouterthemesmoothtree-xetex-bidi.def L9 comp=1584 obs=1 exp=0.003 single=0
+HIT /root/corpus/tex/xelatex/bidi/extarticle-xetex-bidi.def L1 comp=2653 obs=1 exp=0.012 single=0
+[43000/43106] 349s {'files': 43001, 'B': 350581776, 'exp': 117.74513167492114, 'obs': 108, 'single': 0}
+HIT /root/corpus/tex/xelatex/bidi/titletoc-xetex-bidi.def L1 comp=1546 obs=1 exp=0.004 single=0
+DONE {'files': 43106, 'B': 351686912, 'exp': 118.06997040635906, 'obs': 109, 'single': 0} 350s
