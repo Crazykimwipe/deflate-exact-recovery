@@ -1,0 +1,1927 @@
+{
+ "env": {
+  "python": "3.10.12",
+  "zlib_runtime": "1.2.11",
+  "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "cpus": 12
+ },
+ "rows": [
+  {
+   "file": "bench/originals/lean",
+   "level": 1,
+   "N": 3572,
+   "compressed": 1321,
+   "B": 10568,
+   "q": 0.42401589704769116,
+   "q_same": 0.0018925056775170325,
+   "q_model": 0.392221801665405,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 649,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 3411,
+     "valid": 1431,
+     "same": 0,
+     "model": 1236
+    },
+    "length_code": {
+     "bits": 1968,
+     "valid": 34,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 76,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 1737,
+     "valid": 353,
+     "same": 2,
+     "model": 235
+    },
+    "dist_extra": {
+     "bits": 2707,
+     "valid": 2663,
+     "same": 11,
+     "model": 2674
+    },
+    "eob": {
+     "bits": 10,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 7,
+     "valid": 0,
+     "same": 7,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/lean",
+   "level": 6,
+   "N": 3572,
+   "compressed": 1214,
+   "B": 9712,
+   "q": 0.42195222405271826,
+   "q_same": 0.0007207578253706755,
+   "q_model": 0.38447281713344317,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 665,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 3224,
+     "valid": 1458,
+     "same": 0,
+     "model": 1286
+    },
+    "length_code": {
+     "bits": 1869,
+     "valid": 55,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 102,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 1527,
+     "valid": 296,
+     "same": 0,
+     "model": 158
+    },
+    "dist_extra": {
+     "bits": 2306,
+     "valid": 2289,
+     "same": 1,
+     "model": 2290
+    },
+    "eob": {
+     "bits": 10,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 6,
+     "valid": 0,
+     "same": 6,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/lean",
+   "level": 9,
+   "N": 3572,
+   "compressed": 1214,
+   "B": 9712,
+   "q": 0.42195222405271826,
+   "q_same": 0.0007207578253706755,
+   "q_model": 0.38447281713344317,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 665,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 3224,
+     "valid": 1458,
+     "same": 0,
+     "model": 1286
+    },
+    "length_code": {
+     "bits": 1869,
+     "valid": 55,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 102,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 1527,
+     "valid": 296,
+     "same": 0,
+     "model": 158
+    },
+    "dist_extra": {
+     "bits": 2306,
+     "valid": 2289,
+     "same": 1,
+     "model": 2290
+    },
+    "eob": {
+     "bits": 10,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 6,
+     "valid": 0,
+     "same": 6,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/paper",
+   "level": 1,
+   "N": 21165,
+   "compressed": 9183,
+   "B": 73464,
+   "q": 0.5383725362082108,
+   "q_same": 0.0003130785146466296,
+   "q_model": 0.504832298813024,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 571,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 19350,
+     "valid": 9346,
+     "same": 0,
+     "model": 8123
+    },
+    "length_code": {
+     "bits": 12241,
+     "valid": 279,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 368,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 13649,
+     "valid": 2893,
+     "same": 4,
+     "model": 1917
+    },
+    "dist_extra": {
+     "bits": 27264,
+     "valid": 27033,
+     "same": 14,
+     "model": 27047
+    },
+    "eob": {
+     "bits": 13,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 5,
+     "valid": 0,
+     "same": 5,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/paper",
+   "level": 6,
+   "N": 21165,
+   "compressed": 8192,
+   "B": 65536,
+   "q": 0.515380859375,
+   "q_same": 7.62939453125e-05,
+   "q_model": 0.47711181640625,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 551,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 21102,
+     "valid": 10355,
+     "same": 0,
+     "model": 8998
+    },
+    "length_code": {
+     "bits": 11370,
+     "valid": 218,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 507,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 10923,
+     "valid": 2241,
+     "same": 0,
+     "model": 1305
+    },
+    "dist_extra": {
+     "bits": 21066,
+     "valid": 20962,
+     "same": 3,
+     "model": 20965
+    },
+    "eob": {
+     "bits": 12,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 2,
+     "valid": 0,
+     "same": 2,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/paper",
+   "level": 9,
+   "N": 21165,
+   "compressed": 8192,
+   "B": 65536,
+   "q": 0.515380859375,
+   "q_same": 7.62939453125e-05,
+   "q_model": 0.47711181640625,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 551,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 21102,
+     "valid": 10355,
+     "same": 0,
+     "model": 8998
+    },
+    "length_code": {
+     "bits": 11370,
+     "valid": 218,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 507,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 10923,
+     "valid": 2241,
+     "same": 0,
+     "model": 1305
+    },
+    "dist_extra": {
+     "bits": 21066,
+     "valid": 20962,
+     "same": 3,
+     "model": 20965
+    },
+    "eob": {
+     "bits": 12,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 2,
+     "valid": 0,
+     "same": 2,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/python",
+   "level": 1,
+   "N": 6116,
+   "compressed": 2340,
+   "B": 18720,
+   "q": 0.4546474358974359,
+   "q_same": 0.004006410256410256,
+   "q_model": 0.41794871794871796,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 524,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 5736,
+     "valid": 2512,
+     "same": 0,
+     "model": 2150
+    },
+    "length_code": {
+     "bits": 3553,
+     "valid": 94,
+     "same": 1,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 140,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 3345,
+     "valid": 674,
+     "same": 10,
+     "model": 384
+    },
+    "dist_extra": {
+     "bits": 5403,
+     "valid": 5231,
+     "same": 59,
+     "model": 5290
+    },
+    "eob": {
+     "bits": 11,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 5,
+     "valid": 0,
+     "same": 5,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/python",
+   "level": 6,
+   "N": 6116,
+   "compressed": 2134,
+   "B": 17072,
+   "q": 0.44253748828491096,
+   "q_same": 0.00017572633552014996,
+   "q_model": 0.39901593252108714,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 520,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 5914,
+     "valid": 2506,
+     "same": 0,
+     "model": 2148
+    },
+    "length_code": {
+     "bits": 3290,
+     "valid": 136,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 180,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 2776,
+     "valid": 612,
+     "same": 0,
+     "model": 360
+    },
+    "dist_extra": {
+     "bits": 4378,
+     "valid": 4301,
+     "same": 3,
+     "model": 4304
+    },
+    "eob": {
+     "bits": 11,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/python",
+   "level": 9,
+   "N": 6116,
+   "compressed": 2131,
+   "B": 17048,
+   "q": 0.44456827780384794,
+   "q_same": 0.0003519474425152511,
+   "q_model": 0.4009267949319568,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 520,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 5915,
+     "valid": 2508,
+     "same": 0,
+     "model": 2150
+    },
+    "length_code": {
+     "bits": 3273,
+     "valid": 135,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 181,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 2748,
+     "valid": 617,
+     "same": 0,
+     "model": 363
+    },
+    "dist_extra": {
+     "bits": 4394,
+     "valid": 4319,
+     "same": 3,
+     "model": 4322
+    },
+    "eob": {
+     "bits": 11,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 3,
+     "valid": 0,
+     "same": 3,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/ranks",
+   "level": 1,
+   "N": 233,
+   "compressed": 122,
+   "B": 976,
+   "q": 0.4692622950819672,
+   "q_same": 0.0010245901639344263,
+   "q_model": 0.3165983606557377,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 162,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 577,
+     "valid": 341,
+     "same": 0,
+     "model": 220
+    },
+    "length_code": {
+     "bits": 69,
+     "valid": 11,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 71,
+     "valid": 20,
+     "same": 0,
+     "model": 3
+    },
+    "dist_extra": {
+     "bits": 88,
+     "valid": 86,
+     "same": 0,
+     "model": 86
+    },
+    "eob": {
+     "bits": 5,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 1,
+     "valid": 0,
+     "same": 1,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/ranks",
+   "level": 6,
+   "N": 233,
+   "compressed": 122,
+   "B": 976,
+   "q": 0.4692622950819672,
+   "q_same": 0.0010245901639344263,
+   "q_model": 0.3165983606557377,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 162,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 577,
+     "valid": 341,
+     "same": 0,
+     "model": 220
+    },
+    "length_code": {
+     "bits": 69,
+     "valid": 11,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 71,
+     "valid": 20,
+     "same": 0,
+     "model": 3
+    },
+    "dist_extra": {
+     "bits": 88,
+     "valid": 86,
+     "same": 0,
+     "model": 86
+    },
+    "eob": {
+     "bits": 5,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 1,
+     "valid": 0,
+     "same": 1,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/ranks",
+   "level": 9,
+   "N": 233,
+   "compressed": 122,
+   "B": 976,
+   "q": 0.4692622950819672,
+   "q_same": 0.0010245901639344263,
+   "q_model": 0.3165983606557377,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 162,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 577,
+     "valid": 341,
+     "same": 0,
+     "model": 220
+    },
+    "length_code": {
+     "bits": 69,
+     "valid": 11,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 71,
+     "valid": 20,
+     "same": 0,
+     "model": 3
+    },
+    "dist_extra": {
+     "bits": 88,
+     "valid": 86,
+     "same": 0,
+     "model": 86
+    },
+    "eob": {
+     "bits": 5,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 1,
+     "valid": 0,
+     "same": 1,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/sensor",
+   "level": 1,
+   "N": 3240,
+   "compressed": 1022,
+   "B": 8176,
+   "q": 0.5061154598825832,
+   "q_same": 0.000611545988258317,
+   "q_model": 0.4768835616438356,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 265,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 1160,
+     "valid": 315,
+     "same": 0,
+     "model": 281
+    },
+    "length_code": {
+     "bits": 1619,
+     "valid": 109,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 1,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 1769,
+     "valid": 397,
+     "same": 0,
+     "model": 300
+    },
+    "dist_extra": {
+     "bits": 3346,
+     "valid": 3317,
+     "same": 1,
+     "model": 3318
+    },
+    "eob": {
+     "bits": 9,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 4,
+     "valid": 0,
+     "same": 4,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/sensor",
+   "level": 6,
+   "N": 3240,
+   "compressed": 865,
+   "B": 6920,
+   "q": 0.4741329479768786,
+   "q_same": 0.00028901734104046245,
+   "q_model": 0.44739884393063584,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 279,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 1805,
+     "valid": 670,
+     "same": 0,
+     "model": 597
+    },
+    "length_code": {
+     "bits": 1079,
+     "valid": 19,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 160,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 1171,
+     "valid": 213,
+     "same": 0,
+     "model": 119
+    },
+    "dist_extra": {
+     "bits": 2413,
+     "valid": 2379,
+     "same": 1,
+     "model": 2380
+    },
+    "eob": {
+     "bits": 9,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 1,
+     "valid": 0,
+     "same": 1,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/sensor",
+   "level": 9,
+   "N": 3240,
+   "compressed": 852,
+   "B": 6816,
+   "q": 0.4652288732394366,
+   "q_same": 0.00014671361502347418,
+   "q_model": 0.44366197183098594,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 269,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 1715,
+     "valid": 621,
+     "same": 0,
+     "model": 570
+    },
+    "length_code": {
+     "bits": 1150,
+     "valid": 27,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 161,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 1220,
+     "valid": 266,
+     "same": 0,
+     "model": 196
+    },
+    "dist_extra": {
+     "bits": 2289,
+     "valid": 2257,
+     "same": 1,
+     "model": 2258
+    },
+    "eob": {
+     "bits": 9,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/square",
+   "level": 1,
+   "N": 891,
+   "compressed": 305,
+   "B": 2440,
+   "q": 0.4389344262295082,
+   "q_same": 0.0020491803278688526,
+   "q_model": 0.43278688524590164,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 193,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 395,
+     "valid": 137,
+     "same": 0,
+     "model": 134
+    },
+    "length_code": {
+     "bits": 487,
+     "valid": 5,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 471,
+     "valid": 76,
+     "same": 4,
+     "model": 69
+    },
+    "dist_extra": {
+     "bits": 883,
+     "valid": 853,
+     "same": 0,
+     "model": 853
+    },
+    "eob": {
+     "bits": 7,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 1,
+     "valid": 0,
+     "same": 1,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/square",
+   "level": 6,
+   "N": 891,
+   "compressed": 283,
+   "B": 2264,
+   "q": 0.4178445229681979,
+   "q_same": 0.0030918727915194345,
+   "q_model": 0.4045936395759717,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 214,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 474,
+     "valid": 198,
+     "same": 0,
+     "model": 190
+    },
+    "length_code": {
+     "bits": 482,
+     "valid": 8,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 2,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 368,
+     "valid": 50,
+     "same": 0,
+     "model": 36
+    },
+    "dist_extra": {
+     "bits": 707,
+     "valid": 690,
+     "same": 0,
+     "model": 690
+    },
+    "eob": {
+     "bits": 7,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 7,
+     "valid": 0,
+     "same": 7,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "bench/originals/square",
+   "level": 9,
+   "N": 891,
+   "compressed": 283,
+   "B": 2264,
+   "q": 0.4178445229681979,
+   "q_same": 0.0030918727915194345,
+   "q_model": 0.4045936395759717,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 214,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 474,
+     "valid": 198,
+     "same": 0,
+     "model": 190
+    },
+    "length_code": {
+     "bits": 482,
+     "valid": 8,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 2,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 368,
+     "valid": 50,
+     "same": 0,
+     "model": 36
+    },
+    "dist_extra": {
+     "bits": 707,
+     "valid": 690,
+     "same": 0,
+     "model": 690
+    },
+    "eob": {
+     "bits": 7,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 7,
+     "valid": 0,
+     "same": 7,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "packers/originals/pdf",
+   "level": 1,
+   "N": 328757,
+   "compressed": 323528,
+   "B": 2588224,
+   "q": 0.985864438317549,
+   "q_same": 8.113671768749536e-06,
+   "q_model": 0.9747212760564773,
+   "roles": {
+    "flags": {
+     "bits": 60,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 5520,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "stored_header": {
+     "bits": 210,
+     "valid": 0,
+     "same": 18,
+     "model": 0
+    },
+    "stored_data": {
+     "bits": 789520,
+     "valid": 789520,
+     "same": 0,
+     "model": 789520
+    },
+    "literal": {
+     "bits": 1771881,
+     "valid": 1749916,
+     "same": 0,
+     "model": 1723951
+    },
+    "length_code": {
+     "bits": 8581,
+     "valid": 2411,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 353,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 3016,
+     "valid": 914,
+     "same": 0,
+     "model": 447
+    },
+    "dist_extra": {
+     "bits": 8903,
+     "valid": 8877,
+     "same": 2,
+     "model": 8879
+    },
+    "eob": {
+     "bits": 179,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 1,
+     "valid": 0,
+     "same": 1,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 6,
+    "fixed": 0,
+    "dynamic": 14
+   }
+  },
+  {
+   "file": "packers/originals/pdf",
+   "level": 6,
+   "N": 328757,
+   "compressed": 323175,
+   "B": 2585400,
+   "q": 0.9879148294267811,
+   "q_same": 1.199040767386091e-05,
+   "q_model": 0.9784559449214821,
+   "roles": {
+    "flags": {
+     "bits": 60,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 5172,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "stored_header": {
+     "bits": 217,
+     "valid": 0,
+     "same": 25,
+     "model": 0
+    },
+    "stored_data": {
+     "bits": 787200,
+     "valid": 787200,
+     "same": 0,
+     "model": 787200
+    },
+    "literal": {
+     "bits": 1781547,
+     "valid": 1762258,
+     "same": 0,
+     "model": 1738407
+    },
+    "length_code": {
+     "bits": 5000,
+     "valid": 398,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 386,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 1596,
+     "valid": 284,
+     "same": 0,
+     "model": 78
+    },
+    "dist_extra": {
+     "bits": 4038,
+     "valid": 4015,
+     "same": 0,
+     "model": 4015
+    },
+    "eob": {
+     "bits": 178,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 6,
+     "valid": 0,
+     "same": 6,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 6,
+    "fixed": 0,
+    "dynamic": 14
+   }
+  },
+  {
+   "file": "packers/originals/pdf",
+   "level": 9,
+   "N": 328757,
+   "compressed": 323163,
+   "B": 2585304,
+   "q": 0.9878853705405631,
+   "q_same": 1.0443646085721447e-05,
+   "q_model": 0.9784721642019661,
+   "roles": {
+    "flags": {
+     "bits": 60,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 5177,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "stored_header": {
+     "bits": 217,
+     "valid": 0,
+     "same": 25,
+     "model": 0
+    },
+    "stored_data": {
+     "bits": 787200,
+     "valid": 787200,
+     "same": 0,
+     "model": 787200
+    },
+    "literal": {
+     "bits": 1781569,
+     "valid": 1762146,
+     "same": 0,
+     "model": 1738404
+    },
+    "length_code": {
+     "bits": 4963,
+     "valid": 392,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 380,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 1570,
+     "valid": 280,
+     "same": 0,
+     "model": 78
+    },
+    "dist_extra": {
+     "bits": 3989,
+     "valid": 3966,
+     "same": 0,
+     "model": 3966
+    },
+    "eob": {
+     "bits": 177,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 2,
+     "valid": 0,
+     "same": 2,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 6,
+    "fixed": 0,
+    "dynamic": 14
+   }
+  },
+  {
+   "file": "experiments/dmin/inputs/_pydecimal.py",
+   "level": 1,
+   "N": 228676,
+   "compressed": 60682,
+   "B": 485456,
+   "q": 0.5038314491941597,
+   "q_same": 0.003203173923074388,
+   "q_model": 0.4903966579875416,
+   "roles": {
+    "flags": {
+     "bits": 6,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 1253,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 62460,
+     "valid": 25403,
+     "same": 0,
+     "model": 22781
+    },
+    "length_code": {
+     "bits": 99775,
+     "valid": 1007,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 8008,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 108502,
+     "valid": 14388,
+     "same": 127,
+     "model": 10068
+    },
+    "dist_extra": {
+     "bits": 205423,
+     "valid": 203790,
+     "same": 1427,
+     "model": 205217
+    },
+    "eob": {
+     "bits": 28,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 1,
+     "valid": 0,
+     "same": 1,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 2
+   }
+  },
+  {
+   "file": "experiments/dmin/inputs/_pydecimal.py",
+   "level": 6,
+   "N": 228676,
+   "compressed": 48650,
+   "B": 389200,
+   "q": 0.4904881808838643,
+   "q_same": 0.0002209660842754368,
+   "q_model": 0.46868705035971225,
+   "roles": {
+    "flags": {
+     "bits": 6,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 1213,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 76148,
+     "valid": 34407,
+     "same": 0,
+     "model": 30529
+    },
+    "length_code": {
+     "bits": 79882,
+     "valid": 609,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 10103,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 75309,
+     "valid": 9577,
+     "same": 12,
+     "model": 5507
+    },
+    "dist_extra": {
+     "bits": 146510,
+     "valid": 146305,
+     "same": 72,
+     "model": 146377
+    },
+    "eob": {
+     "bits": 27,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 2,
+     "valid": 0,
+     "same": 2,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 2
+   }
+  },
+  {
+   "file": "experiments/dmin/inputs/_pydecimal.py",
+   "level": 9,
+   "N": 228676,
+   "compressed": 48063,
+   "B": 384504,
+   "q": 0.49447079874331606,
+   "q_same": 0.00019245573518090838,
+   "q_model": 0.47253344568587063,
+   "roles": {
+    "flags": {
+     "bits": 6,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 1169,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 77141,
+     "valid": 34495,
+     "same": 0,
+     "model": 30886
+    },
+    "length_code": {
+     "bits": 78786,
+     "valid": 543,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 10118,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 72580,
+     "valid": 10617,
+     "same": 3,
+     "model": 6269
+    },
+    "dist_extra": {
+     "bits": 144671,
+     "valid": 144471,
+     "same": 65,
+     "model": 144536
+    },
+    "eob": {
+     "bits": 27,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 6,
+     "valid": 0,
+     "same": 6,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 2
+   }
+  },
+  {
+   "file": "experiments/dmin/inputs/l7xlmss.fd",
+   "level": 1,
+   "N": 1671,
+   "compressed": 601,
+   "B": 4808,
+   "q": 0.40744592346089853,
+   "q_same": 0.0012479201331114808,
+   "q_model": 0.3500415973377704,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 479,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 2271,
+     "valid": 1149,
+     "same": 0,
+     "model": 930
+    },
+    "length_code": {
+     "bits": 737,
+     "valid": 14,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 66,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 490,
+     "valid": 67,
+     "same": 0,
+     "model": 22
+    },
+    "dist_extra": {
+     "bits": 749,
+     "valid": 729,
+     "same": 2,
+     "model": 731
+    },
+    "eob": {
+     "bits": 9,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 4,
+     "valid": 0,
+     "same": 4,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "experiments/dmin/inputs/l7xlmss.fd",
+   "level": 6,
+   "N": 1671,
+   "compressed": 580,
+   "B": 4640,
+   "q": 0.41185344827586207,
+   "q_same": 0.0004310344827586207,
+   "q_model": 0.35,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 482,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 2258,
+     "valid": 1174,
+     "same": 0,
+     "model": 945
+    },
+    "length_code": {
+     "bits": 701,
+     "valid": 18,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 68,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 457,
+     "valid": 72,
+     "same": 0,
+     "model": 31
+    },
+    "dist_extra": {
+     "bits": 661,
+     "valid": 647,
+     "same": 1,
+     "model": 648
+    },
+    "eob": {
+     "bits": 9,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 1,
+     "valid": 0,
+     "same": 1,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  },
+  {
+   "file": "experiments/dmin/inputs/l7xlmss.fd",
+   "level": 9,
+   "N": 1671,
+   "compressed": 579,
+   "B": 4632,
+   "q": 0.4114853195164076,
+   "q_same": 0.0004317789291882556,
+   "q_model": 0.34974093264248707,
+   "roles": {
+    "flags": {
+     "bits": 3,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dyn_header": {
+     "bits": 482,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "literal": {
+     "bits": 2263,
+     "valid": 1176,
+     "same": 0,
+     "model": 947
+    },
+    "length_code": {
+     "bits": 696,
+     "valid": 17,
+     "same": 0,
+     "model": 0
+    },
+    "length_extra": {
+     "bits": 68,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "dist_code": {
+     "bits": 455,
+     "valid": 72,
+     "same": 0,
+     "model": 31
+    },
+    "dist_extra": {
+     "bits": 655,
+     "valid": 641,
+     "same": 1,
+     "model": 642
+    },
+    "eob": {
+     "bits": 9,
+     "valid": 0,
+     "same": 0,
+     "model": 0
+    },
+    "final_pad": {
+     "bits": 1,
+     "valid": 0,
+     "same": 1,
+     "model": 0
+    }
+   },
+   "block_types": {
+    "stored": 0,
+    "fixed": 0,
+    "dynamic": 1
+   }
+  }
+ ]
+}

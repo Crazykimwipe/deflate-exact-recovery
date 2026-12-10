@@ -1,0 +1,25 @@
+24 rows to finish
+bench/originals/sensor 150 77 lower 3 upper None unique 0.05
+bench/originals/sensor 200 91 lower 3 upper None unique 0.05
+bench/originals/sensor 100 61 lower 3 upper None unique 0.02
+bench/originals/sensor 300 117 lower 3 upper None unique 0.07
+bench/originals/paper 100 83 lower 3 upper None unique 1.53
+bench/originals/sensor 400 142 lower 3 upper None unique 0.08
+experiments/dmin/inputs/_pydecimal.py 100 95 lower 3 upper None unique 0.07
+bench/originals/paper 150 109 lower 3 upper None unique 0.06
+bench/originals/sensor 600 195 lower 3 upper None unique 0.12
+bench/originals/paper 200 137 lower 3 upper None unique 0.12
+experiments/dmin/inputs/_pydecimal.py 150 127 lower 3 upper None unique 0.11
+experiments/dmin/inputs/_pydecimal.py 200 154 lower 3 upper None unique 0.16
+bench/originals/sensor 800 244 lower 3 upper None unique 0.27
+bench/originals/paper 6400 2843 lower 3 upper 3 unique 69.03
+experiments/dmin/inputs/_pydecimal.py 9600 3526 lower 3 upper 3 unique 118.24
+bench/originals/paper 9600 4030 lower 3 upper 3 unique 156.19
+experiments/dmin/inputs/_pydecimal.py 12800 4333 lower 3 upper 3 unique 208.99
+bench/originals/paper 12800 5080 lower 3 upper 3 unique 308.61
+experiments/dmin/inputs/_pydecimal.py 19200 6171 lower 3 upper 3 unique 722.05
+bench/originals/paper 19200 7415 lower 3 upper 3 unique 796.75
+experiments/dmin/inputs/_pydecimal.py 25600 7589 lower 2 upper 3 incomplete 900.01
+experiments/dmin/inputs/_pydecimal.py 38400 10340 lower 2 upper 3 incomplete 900.07
+experiments/dmin/inputs/_pydecimal.py 51200 12365 lower 2 upper 3 incomplete 900.04
+experiments/dmin/inputs/_pydecimal.py 76800 17817 lower 2 upper 3 incomplete 900.01
