@@ -251,6 +251,9 @@ static inline uint32_t multmodp(uint32_t a, uint32_t b) {
     return p;
 }
 static const uint32_t* CRCT = nullptr;
+static bool ADLER = false;           // checksum of candidates: Adler-32 instead of CRC-32
+static const uint32_t AMOD = 65521;
+static inline int64_t amod(int64_t x) { x %= AMOD; return x < 0 ? x + AMOD : x; }
 
 // ---------------------------------------------------------------- base parse
 enum : uint8_t { K_HEADER = 0, K_TOKEN, K_STORED, K_ERRTOK, K_END };
@@ -286,6 +289,7 @@ struct Base {
     int64_t struct_end = 0;
     int64_t N = 0;                 // base output length
     std::vector<uint32_t> W;
+    std::vector<uint32_t> WA, WB;  // Adler-32 subtree weights (mod 65521)
     std::vector<uint8_t> copied;   // byte has a copy descendant
     uint32_t crc = 0;
 
@@ -378,6 +382,56 @@ struct Base {
         }
     }
 
+    // Analytic "immediate" model: a flip is immediately valid when the
+    // changed token keeps its width and output count. Literal code bits:
+    // the flipped codeword is a literal of the same length. Distance code
+    // bits: same length, same number of extra bits, distance within history.
+    // Distance extra bits: new distance within history. Stored data: always.
+    uint64_t imm[R_COUNT] = {}, rbits[R_COUNT] = {};
+    void model() {
+        for (size_t i = 0; i + 1 < items.size(); ++i) {
+            const Item& it = items[i];
+            const int64_t len = items[i + 1].start - it.start;
+            if (it.kind == K_STORED) { rbits[R_STDATA] += 8 * uint64_t(it.count); imm[R_STDATA] += 8 * uint64_t(it.count); continue; }
+            if (it.kind == K_HEADER) {
+                rbits[R_FLAGS] += 3;
+                rbits[blocks[it.block].type == 0 ? R_STHDR : R_DYNHDR] += uint64_t(std::max<int64_t>(0, len - 3));
+                continue;
+            }
+            if (it.kind != K_TOKEN) continue;
+            const Block& b = blocks[it.block];
+            const Tables& T = b.type == 1 ? FIXED : *tables[b.tables];
+            const uint8_t rc = it.count == 1 ? R_LIT : it.count == 0 ? R_EOB : R_LENC;
+            rbits[rc] += it.wc;
+            if (it.count == 1) {
+                for (int m = 0; m < it.wc; ++m) {
+                    FBits fb{raw.data(), bits, it.start + m, -1};
+                    const uint16_t e = T.lit.lut[fb.peek(it.start, T.lit.width)];
+                    if ((e >> 9) == it.wc && (e & 511) < 256) imm[R_LIT]++;
+                }
+            }
+            if (it.count < 3) continue;
+            rbits[R_LENX] += it.wle;
+            rbits[R_DISTC] += it.wdc;
+            rbits[R_DISTX] += it.wde;
+            const int64_t ds = it.start + it.wc + it.wle;
+            FBits in{raw.data(), bits, -1, -1};
+            const int d0 = T.dist.lut[in.peek(ds, T.dist.width)] & 511;
+            const int extra = int(in.peek(ds + it.wdc, it.wde));
+            (void)extra;
+            for (int m = 0; m < it.wdc; ++m) {
+                FBits fb{raw.data(), bits, ds + m, -1};
+                const uint16_t e = T.dist.lut[fb.peek(ds, T.dist.width)];
+                const int l1 = e >> 9, d1 = e & 511;
+                if (!l1 || d1 > 29 || l1 + DEXT[d1] != it.wdc + it.wde) continue;
+                const int dist = DBASE[d1] + int(fb.peek(ds + l1, DEXT[d1]));
+                if (dist <= it.off) imm[R_DISTC]++;
+            }
+            for (int m = 0; m < it.wde; ++m)
+                if (DBASE[d0] + ((it.value - DBASE[d0]) ^ (1 << m)) <= it.off) imm[R_DISTX]++;
+        }
+    }
+
     void weights() {
         W.assign(size_t(N), 0);
         copied.assign(size_t(N), 0);
@@ -405,6 +459,32 @@ struct Base {
             p += n; left -= n;
         }
         crc = c;
+        if (ADLER) {
+            WA.assign(size_t(N), 1);
+            WB.assign(size_t(N), 0);
+            for (int64_t k = 0; k < N; ++k) WB[k] = uint32_t((N - k) % AMOD);
+            for (int64_t i = int64_t(items.size()) - 1; i >= 0; --i) {
+                const Item& it = items[i];
+                if (it.kind != K_TOKEN || it.count < 3 || it.value > it.off) continue;
+                for (int64_t k = it.off + it.count - 1; k >= it.off; --k) {
+                    WA[k - it.value] = uint32_t((WA[k - it.value] + WA[k]) % AMOD);
+                    WB[k - it.value] = uint32_t((WB[k - it.value] + WB[k]) % AMOD);
+                }
+            }
+            crc = adler_of(out.data(), N);
+        }
+    }
+    static uint32_t adler_of(const uint8_t* p, int64_t n, uint32_t a = 1) {
+        while (n > 0) {
+            uInt m = uInt(std::min<int64_t>(n, 1 << 30));
+            a = uint32_t(adler32(a, p, m)); p += m; n -= m;
+        }
+        return a;
+    }
+    // Candidate Adler-32 after integer changes: sum of E * weights.
+    uint32_t adler_add(int64_t dA, int64_t dB) const {
+        int64_t A = amod(int64_t(crc & 0xffff) + dA), Bv = amod(int64_t(crc >> 16) + dB);
+        return uint32_t(Bv << 16 | A);
     }
 };
 
@@ -493,6 +573,7 @@ struct Scanner {
         const int64_t L = int64_t(ts.reg.size());
         delta = 0; weight = 0; desc = false;
         int64_t first = -1, last = -1;
+        int64_t dA = 0, dB = 0;
         for (int64_t v = t; v < u; ++v) {
             const Item& it = B.items[v];
             const int64_t n = it.kind == K_TOKEN ? it.count : it.kind == K_STORED ? it.count : 0;
@@ -500,22 +581,28 @@ struct Scanner {
                 const int64_t j = it.off + k;
                 const uint8_t d = ts.reg[j - a] ^ B.out[j];
                 uint8_t e = d;
+                int64_t ei = int64_t(ts.reg[j - a]) - int64_t(B.out[j]);
                 if (it.kind == K_TOKEN && it.count >= 3 && it.value <= it.off) {
                     const int64_t p = j - it.value;
-                    if (p >= a) e ^= ts.reg[p - a] ^ B.out[p];
+                    if (p >= a) {
+                        e ^= ts.reg[p - a] ^ B.out[p];
+                        ei -= int64_t(ts.reg[p - a]) - int64_t(B.out[p]);
+                    }
                 }
+                if (ADLER && ei) { dA += ei * int64_t(B.WA[j]); dB += ei * int64_t(B.WB[j]); }
                 if (d) {
                     if (first < 0) first = j;
                     last = j;
                     weight = uint16_t(std::min<int>(65535, weight + __builtin_popcount(d)));
                     if (B.copied[j]) desc = true;
                 }
-                if (e) delta ^= multmodp(CRCT[e], B.W[j]);
+                if (e && !ADLER) delta ^= multmodp(CRCT[e], B.W[j]);
             }
         }
         (void)L;
         span = first < 0 ? 0 : uint32_t(last - first + 1);
         firstpos = first < 0 ? a : first;
+        if (ADLER) delta = B.adler_add(dA % int64_t(AMOD), dB % int64_t(AMOD)) ^ B.crc;
     }
 
     void scan_bit(int64_t f, TS& ts) const {
@@ -543,7 +630,12 @@ struct Scanner {
             uint8_t c = classify_resync(t + 1, 0);
             r.cls = c; r.flags = 1; r.rlen = 1; r.span = 1; r.dweight = 1;
             if (B.copied[j]) r.flags |= 2;
-            if (c == C_VALID) r.crc = B.crc ^ multmodp(CRCT[d], B.W[j]);
+            if (c == C_VALID) {
+                if (ADLER) {
+                    const int64_t ei = int64_t(B.out[j] ^ d) - int64_t(B.out[j]);
+                    r.crc = B.adler_add(ei * int64_t(B.WA[j]), ei * int64_t(B.WB[j]));
+                } else r.crc = B.crc ^ multmodp(CRCT[d], B.W[j]);
+            }
             finish(ts, r, c == C_VALID);
             return;
         }
@@ -684,6 +776,7 @@ struct Scanner {
             c = uint32_t(crc32(c, p, n)); p += n; left -= n;
         }
         c = uint32_t(crc32(c, ts.reg.data(), uInt(ts.reg.size())));
+        if (ADLER) c = Base::adler_of(ts.reg.data(), int64_t(ts.reg.size()), Base::adler_of(B.out.data(), a));
         bool same = off == B.N && std::equal(ts.reg.begin(), ts.reg.end(), B.out.begin() + a);
         r.cls = same ? C_SAME : C_VALID;
         r.crc = c;
@@ -797,6 +890,7 @@ int main(int argc, char** argv) {
         else if (a == "--records") recfile = argv[++i];
         else if (a == "--classes") clsfile = argv[++i];
         else if (a == "--all-resync") all_resync = true;
+        else if (a == "--adler") ADLER = true;
         else if (a == "--range") { lo = std::atoll(argv[++i]); hi = std::atoll(argv[++i]); }
         else { std::fprintf(stderr, "unknown option %s\n", a.c_str()); return 2; }
     }
@@ -807,6 +901,7 @@ int main(int argc, char** argv) {
     B.raw.resize(B.raw.size() + 8, 0);
     B.parse();
     B.weights();
+    B.model();
     const int64_t N = want >= 0 ? want : B.N;
     if (hi < 0 || hi > B.bits) hi = B.bits;
     const uint32_t target = want_crc >= 0 ? uint32_t(want_crc) : B.crc;
@@ -856,14 +951,20 @@ int main(int argc, char** argv) {
         std::fclose(fp);
     }
     // JSON summary
-    std::printf("{\"bytes\":%" PRId64 ",\"bits\":%" PRId64 ",\"base_output\":%" PRId64
+    std::printf("{\"checksum\":\"%s\",\"bytes\":%" PRId64 ",\"bits\":%" PRId64 ",\"base_output\":%" PRId64
                 ",\"required_output\":%" PRId64 ",\"base_status\":\"%s\",\"base_crc\":%u,"
                 "\"blocks\":%zu,\"items\":%zu,\"first_bad_item\":%" PRId64 ",\"records\":%zu,",
-                B.bytes, B.bits, B.N, N, CLS[B.status], B.crc, B.blocks.size(), B.items.size(),
+                ADLER ? "adler32" : "crc32", B.bytes, B.bits, B.N, N, CLS[B.status], B.crc, B.blocks.size(), B.items.size(),
                 B.first_bad == INT64_MAX ? int64_t(-1) : B.first_bad, nrec);
     int bt[3] = {0, 0, 0};
     for (auto& b : B.blocks) bt[b.type]++;
     std::printf("\"block_types\":{\"stored\":%d,\"fixed\":%d,\"dynamic\":%d},", bt[0], bt[1], bt[2]);
+    std::printf("\"model_immediate\":{");
+    for (int r = 0, f0 = 1; r < R_COUNT; ++r) if (B.rbits[r]) {
+        std::printf("%s\"%s\":[%" PRIu64 ",%" PRIu64 "]", f0 ? "" : ",", ROLE[r], B.imm[r], B.rbits[r]);
+        f0 = 0;
+    }
+    std::printf("},");
     std::printf("\"counts\":{");
     bool firstr = true;
     for (int r = 0; r < R_COUNT; ++r) {

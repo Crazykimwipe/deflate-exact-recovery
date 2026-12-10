@@ -6,7 +6,7 @@ verdict is compared with flipscan's: the coarse class (syntax error, trailing
 data, wrong length, valid), whether the output equals the base, and the CRC-32
 of every valid output.
 
-usage: python3 flipscan/verify_brute.py [--quick]
+usage: python3 flipscan/verify_brute.py [--quick] [--adler]
 """
 import os
 import random
@@ -21,8 +21,12 @@ COARSE = {"error": "syntax", "trunc": "syntax", "trail": "trail", "length": "len
           "valid": "valid", "same": "valid"}
 
 
+ADLER = "--adler" in sys.argv
+CHECK = zlib.adler32 if ADLER else zlib.crc32
+
+
 def check(name, raw, n, base_out=None):
-    summary, recs, cl = fsio.run(raw, size=n, classes=True)
+    summary, recs, cl = fsio.run(raw, size=n, classes=True, extra=["--adler"] if ADLER else [])
     byb = {r[0]: fsio.rec_dict(r) for r in recs}
     bad = 0
     nvalid = 0
@@ -39,10 +43,10 @@ def check(name, raw, n, base_out=None):
             nvalid += 1
             same = base_out is not None and out == base_out
             r = byb.get(i)
-            if r is None or r["crc"] != zlib.crc32(out) or (base_out is not None and (r["cls"] == "same") != same):
+            if r is None or r["crc"] != CHECK(out) or (base_out is not None and (r["cls"] == "same") != same):
                 bad += 1
                 if bad <= 5:
-                    print(f"  CRC/SAME MISMATCH {name} bit {i}: rec={r} zlib_crc={zlib.crc32(out)} same={same}")
+                    print(f"  CRC/SAME MISMATCH {name} bit {i}: rec={r} zlib_check={CHECK(out)} same={same}")
     print(f"{name:28s} bytes={len(raw):6d} blocks={summary['block_types']} valid={nvalid:6d} "
           f"bad={bad}", flush=True)
     return bad
