@@ -8,7 +8,7 @@ import json
 import math
 import sys
 
-rows = [json.loads(l) for l in open(sys.argv[1])]
+rows = [r for r in (json.loads(l) for l in open(sys.argv[1])) if "error" not in r]
 kinds = collections.Counter()
 exp_c = exp_n = exp_r = 0.0
 obs = single = 0

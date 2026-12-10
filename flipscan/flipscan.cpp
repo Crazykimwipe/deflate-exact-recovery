@@ -250,6 +250,17 @@ static inline uint32_t multmodp(uint32_t a, uint32_t b) {
     }
     return p;
 }
+
+// x^(8k) mod P in zlib's reflected representation (x^0 = 1 << 31).
+static uint32_t xpow8(uint64_t k) {
+    uint32_t r = 1u << 31, b = 1u << 23;  // b = x^8
+    while (k) {
+        if (k & 1) r = multmodp(r, b);
+        b = multmodp(b, b);
+        k >>= 1;
+    }
+    return r;
+}
 static const uint32_t* CRCT = nullptr;
 static bool ADLER = false;           // checksum of candidates: Adler-32 instead of CRC-32
 static const uint32_t AMOD = 65521;
@@ -500,6 +511,7 @@ struct Rec {
     uint16_t dweight;  // popcount of region difference (capped)
     uint16_t ntok;     // modified tokens decoded before resync
     uint8_t cls, role, flags, pad;  // flags: 1 resynced, 2 changed byte has copy descendants
+    uint32_t shape;    // span == 1: W[a] * x^(8a), the copy pattern of the changed byte (0 otherwise)
 };
 #pragma pack(pop)
 
@@ -630,6 +642,7 @@ struct Scanner {
             uint8_t c = classify_resync(t + 1, 0);
             r.cls = c; r.flags = 1; r.rlen = 1; r.span = 1; r.dweight = 1;
             if (B.copied[j]) r.flags |= 2;
+            if (c == C_VALID && !ADLER) r.shape = multmodp(B.W[j], xpow8(uint64_t(j)));
             if (c == C_VALID) {
                 if (ADLER) {
                     const int64_t ei = int64_t(B.out[j] ^ d) - int64_t(B.out[j]);
@@ -742,6 +755,7 @@ struct Scanner {
                 region_delta(ts, t, resync_u, a, delta, span, w, desc, fp);
                 r.a = uint64_t(fp);
                 r.span = span; r.dweight = w;
+                if (span == 1 && !ADLER) r.shape = multmodp(B.W[fp], xpow8(uint64_t(fp)));
                 if (desc) r.flags |= 2;
                 r.crc = B.crc ^ delta;
                 r.cls = span == 0 ? C_SAME : C_VALID;

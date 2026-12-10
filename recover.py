@@ -191,6 +191,9 @@ def recover(s, radius, seconds, audit):
             import join
             res = join.analyze(out, s.raw, s.crc)
             rep["undetectable_2bit_errors"] = [[p["i"], p["j"]] for p in res["pairs"]]
+            rep["undetectable_2bit_detail"] = [{"bits": [p["i"], p["j"]], "changed_bytes": p.get("changed_bytes"),
+                                                "first": p.get("first_changed"), "last": p.get("last_changed")}
+                                               for p in res["pairs"]]
             rep["undetectable_note"] = ("verified non-interacting pairs from the single-flip join; "
                                         "each listed pair passes inflate, length and CRC-32 checks")
         rep["seconds"] = round(time.time() - t0, 3)
@@ -293,6 +296,9 @@ def main():
                 line += f"  q={rep['q']}  E2={e['E2']:.3g} E3={e['E3']:.3g}"
                 if "undetectable_2bit_errors" in rep:
                     line += f"  undetectable 2-bit errors found: {len(rep['undetectable_2bit_errors'])}"
+                    for p in rep["undetectable_2bit_detail"][:5]:
+                        line += (f"\n    flip payload bits {p['bits']}: still passes size and CRC-32, "
+                                 f"{p['changed_bytes']} bytes differ (offsets {p['first']}..{p['last']})")
             elif rep["status"] != "skipped":
                 line += f"  received={rep['received_state']} certified radius={rep['certified_radius']}"
                 line += f"  candidates={len(rep['candidates'])}"

@@ -10,7 +10,7 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 BIN = os.path.join(HERE, "flipscan.exe" if os.name == "nt" else "flipscan")
 
-REC = struct.Struct("<QQqIIIHHBBBB")
+REC = struct.Struct("<QQqIIIHHBBBBI")
 CLS = ["valid", "same", "error", "trunc", "trail", "length"]
 ROLE = ["flags", "dyn_header", "stored_header", "stored_data", "literal", "length_code",
         "length_extra", "dist_code", "dist_extra", "eob", "final_pad", "beyond_end", "error_token"]
@@ -56,9 +56,9 @@ def run(raw, size=None, threads=None, records=True, classes=False, all_resync=Fa
 
 
 def rec_dict(r):
-    bit, a, dlen, crc, rlen, span, w, ntok, cls, role, flags, _ = r
+    bit, a, dlen, crc, rlen, span, w, ntok, cls, role, flags, _, shape = r
     return dict(bit=bit, a=a, dlen=dlen, crc=crc, rlen=rlen, span=span, weight=w, ntok=ntok,
-                cls=CLS[cls], role=ROLE[role], resync=bool(flags & 1), desc=bool(flags & 2))
+                cls=CLS[cls], role=ROLE[role], resync=bool(flags & 1), desc=bool(flags & 2), shape=shape)
 
 
 def reference(buf, n):
@@ -95,7 +95,7 @@ def np_records(blob_or_recs):
     import numpy as np
     dt = np.dtype([("bit", "<u8"), ("a", "<u8"), ("dlen", "<i8"), ("crc", "<u4"), ("rlen", "<u4"),
                    ("span", "<u4"), ("weight", "<u2"), ("ntok", "<u2"), ("cls", "u1"), ("role", "u1"),
-                   ("flags", "u1"), ("pad", "u1")])
+                   ("flags", "u1"), ("pad", "u1"), ("shape", "<u4")])
     assert dt.itemsize == REC.size
     return np.frombuffer(blob_or_recs, dtype=dt)
 

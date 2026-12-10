@@ -1,85 +1,119 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=24mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,graphicx}
 \usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
 \newcommand{\repo}{\url{https://github.com/Crazykimwipe/deflate-exact-recovery}}
-\title{Exact plaintext recovery from two bit flips in a ZIP DEFLATE entry}
+\newcommand{\CRC}{\operatorname{CRC}}
+\input{numbers.tex}
+\title{How many bit errors can a ZIP checksum certify?}
 \author{Naoki Yoshida\\\small Independent researcher}
-\date{December 1, 2026}
+\date{December 11, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Given a corrupted DEFLATE payload, trusted entry boundaries, sizes and the original ZIP CRC-32, we ask whether every admissible repair yields the same plaintext. We implement bounded-distance list decoding for up to two unknown bit flips, including received streams that fail to inflate. A suffix-length index rules out pairs of token edits and a CRC computation accounts for interactions between edits through LZ77 copies. On 21 controlled inputs with an eight-second wall-clock budget, the search classified 20 cases and unpruned enumeration classified ten. On a 1,214-byte compressed source file, both completed and returned the same unique plaintext in 0.22 and 90.34 seconds, respectively. A 174-byte archive admits two distinct plaintexts at distance two from the received payload. Two further examples illustrate the limits of the acceleration.
+ZIP and gzip protect a DEFLATE stream with a CRC-32 of the \emph{decompressed} bytes. The guarantees usually quoted for that CRC (every error of weight at most three caught in messages up to 91,607 bits, every burst of up to 32 bits caught at any length) concern errors in the protected bytes. We ask how they translate to bit errors in the compressed stream, measured by the minimum number $d_{\min}$ of compressed-bit flips that yield a different plaintext with the same length and CRC. With an exact single-flip scanner and a complete radius-2 decider we find that between 41\% and 99\% of single flips leave a stream that decompresses to the right length, so that only the CRC can detect them. In natural files, three flips that defeat CRC-32 exist at 431 compressed bytes and in every prefix we tested from 815 bytes. Two flips suffice in every prefix from 23.5~KB. The smallest natural example we found is a 698-byte ZIP of a 1,671-byte \LaTeX{} file, in which two flips change 45 bytes and the archive still passes \texttt{unzip -t}, Python's \texttt{zipfile}, GNU \texttt{gzip -t} and bsdtar. Over \CorpusFiles{} TeX Live files, \CorpusObs{} replayed undetectable 2-bit errors match a random-CRC count once one exactly solvable class is removed. Pairs of single-byte changes cannot cancel unless the changed bytes are at least 145,212 bytes apart, a consequence of the primitivity of the CRC-32 polynomial. The same law predicts how often a CRC-matched repair is wrong. The probability that a radius-2 repair is unique follows $e^{-E_2}$ without fitted parameters, falling from 1 at 2~KB to 0 at 48~KB. Under Adler-32 (zlib, PNG) undetectable 2-bit errors already appear at 188 compressed bytes. We derive the checksum width needed to certify radius $k$ and release the tools.
 \end{abstract}
 
-\section{The recovery question}
-Let $r$ be the $B$ received payload bits, in wire order, and let $N,c$ denote the original output length and CRC-32 recorded in the ZIP directory. For $k\le2$ define
-\[
- P_k=\{x:\ D(r\oplus e)=x,\; |e|_0\le k,\; |x|=N,\;
-                       \operatorname{CRC}(x)=c\}.
-\]
-Here $D$ inflates a raw method-8 stream from empty history. The final block must end in the final payload byte. Unused bits of that byte and ignored stored-block alignment bits may vary. We assume correct metadata, no encryption and no insertions or deletions. The compressor and settings are unknown. A unique element of $P_k$ identifies the original content whenever the true damage lies within the radius. A candidate and a matching CRC alone do not establish that property.
+\section{Three common beliefs}
+Practitioners often assume three things about a ZIP entry whose CRC-32 matches. (i) A bit error in compressed data is catastrophic and is detected anyway. (ii) CRC-32 detects every 2-bit error, since its Hamming distance is at least 3 for any message length that fits in a ZIP. (iii) A repair that restores the CRC restores the file. Each belief has a reasonable basis. Errors in Huffman-coded data often derail the decoder. Koopman's tables give the IEEE~802.3 polynomial Hamming distance~4 up to 91,607 data bits~\cite{koopman}. A 32-bit check rarely matches by chance. The beliefs fail because the check and the error live in different domains. One compressed flip can rewrite one byte or a thousand. The CRC sees only the result.
 
-Brown recovered portions of damaged DEFLATE streams by resynchronization and reconstruction~\cite{brown}. Weinberg's ZIP repair program searches edits and can iterate after partial repairs~\cite{weinberg}. Boussard et al.\ enumerate CRC-compatible error patterns when the CRC covers the transmitted data~\cite{boussard}. The ZIP CRC covers the \emph{expanded} bytes. A single compressed edit can affect many of those bytes or prevent a complete expansion. Our comparison concerns complete plaintext classification under this particular error model.
+We measure this gap on natural files and explain it. Section~\ref{sec:model} fixes the model. Section~\ref{sec:linear} proves the linear structure of CRC changes caused by compressed flips, including an exact exclusion for single-byte changes. Section~\ref{sec:count} gives a counting law and tests it on a corpus. Sections~\ref{sec:dmin} and~\ref{sec:repair} report $d_{\min}$ and the ambiguity of repair. Section~\ref{sec:formats} compares checksum designs, and Section~\ref{sec:tools} describes the tools.
 
-\newpage
-\section{Covering the two-edit search}
-Our reference algorithm enumerates the empty mask, every singleton and every unordered pair, with a fresh inflater per mask. Equal outputs are identified by byte comparison. Two different outputs suffice for ambiguity. A singleton or empty set requires coverage of the entire ball. A deadline reached earlier gives an incomplete result.
+\section{Model}\label{sec:model}
+Let $x\in\mathbb F_2^B$ be a raw DEFLATE stream~\cite{rfc} as stored in a ZIP method-8 entry, and $y=D(x)$ its output of $N$ bytes, with $c=\CRC(y)$. $D$ follows zlib's inflate. Code-length sets may be incomplete only when every used length is 1, and reserved symbols and too-distant copies are rejected. A stream is \emph{valid} if it reaches the final end-of-block inside its last byte and emits exactly $N$ bytes. The remaining bits of that last byte are free. An error $e\neq0$ is \emph{undetected} if $x\oplus e$ is valid, $\CRC(D(x\oplus e))=c$ and $D(x\oplus e)\ne y$. It is \emph{benign} if $D(x\oplus e)=y$.
+\begin{definition} $d_{\min}(x)=\min\{|e|: e \text{ undetected}\}$. A flip $i$ is \emph{valid} if $x\oplus e_i$ is valid with output $\neq y$. Let $n$ be the number of valid flips and $q=n/B$.\end{definition}
+A ZIP reader that checks the size and the CRC accepts $x\oplus e$ exactly when $e$ is undetected or benign. All experiments use Python's \texttt{zipfile} defaults (zlib level~6, raw DEFLATE, \texttt{memLevel}~8), Python's \texttt{gzip} module at level~6 produces the identical stream. Every reported witness is replayed with zlib and recomputed with \texttt{zlib.crc32}.
 
-The optimized search partitions by the first three block flags. For a nonfinal first block it uses bounded enumeration. A fatal error, output overrun or premature final block reproduced using only a prefix excludes edits exclusively after that prefix. For a final stored block, $N$ determines both length fields. Remaining data-bit contributions to the fixed-length output CRC can be matched by XOR. For a final dynamic block, each branch either retains the parsed header or changes its next edited bit inside the header, recomputing the tables and boundary after each change. A header failure can be repaired only by editing its inspected prefix. The implementation supports declarations of 31 or 32 distance-code lengths, while rejecting actual use of reserved distance symbols~\cite{rfc}.
+\section{Linear structure}\label{sec:linear}
+\begin{lemma}[Parsing ignores values]\label{lem:parse}
+The token sequence, block boundaries, emitted lengths and copy distances of $D(z)$ are functions of $z$ alone. Byte values never influence them. The only output-dependent check, ``distance within history'', depends on the output length.
+\end{lemma}
+\begin{proof} DEFLATE codes are prefix codes chosen by header bits. Copies take length and distance from code and extra bits. Nothing in RFC~1951 branches on decoded byte values.\end{proof}
+Hence if the parse of $x\oplus e_i$ rejoins the parse of $x$ at an original token or block boundary with the same output offset, every later token is identical. Such a flip changes only the bytes $R$ written by the re-parsed region and the copies descending from them. Build the \emph{copy forest} of $y$, in which each copied byte has its source as parent. In the reflected representation let $W_k=\sum_{j\in T(k)} x^{8(N-1-j)}$, where $T(k)$ is the subtree of $k$ restricted to bytes outside $R$ plus $k$ itself.
+\begin{lemma}[CRC change]\label{lem:delta} For a same-length flip as above,
+\[\CRC(y')\oplus\CRC(y)=\Big(\textstyle\bigoplus_{k\in R}E_k(x)\,W_k\Big)\,x^{32}\bmod P,\]
+where $E_k=(y_k\oplus y'_k)\oplus(y_{p(k)}\oplus y'_{p(k)})$ if $k$ is a copy whose parent $p(k)$ lies in $R$, and $E_k=y_k\oplus y'_k$ otherwise.\end{lemma}
+\begin{proof} For equal lengths the CRC is affine with linear part $\Delta\mapsto\bigoplus_j\Delta_j(x)\,x^{8(N-1-j)}x^{32}$. Bytes after $R$ that copy a changed byte inherit its change. Summing $\Delta_j$ over the forest and regrouping by the in-region node where each change originates telescopes to the $E_k$.\end{proof}
+Lemma~\ref{lem:delta} lets the scanner of Section~\ref{sec:tools} compute the CRC of every valid same-length flip in time proportional to the changed region. Flips that change one byte $k$ that has no copy descendants are \emph{simple}. For them $W_k=x^{8(N-1-k)}$.
+\begin{theorem}[Single-byte pairs]\label{thm:simple}
+Let flips $i,j$ be simple, change bytes $a<b$ by $u,w\in\mathbb F_2^8\setminus\{0\}$, and re-parse disjoint regions. Then $x\oplus e_i\oplus e_j$ is valid with output $y$ changed at $a$ and $b$. It is undetected iff $u(x)\equiv w(x)\,x^{-8(b-a)}\pmod P$. For each $(u,w)$ exactly one residue $s\bmod (2^{32}-1)$ of $b-a$ satisfies this, and over all 65,280 ordered pairs $u\neq w$ the least such $s$ is $145{,}212$ (at $u=\mathtt{F8}$, $w=\mathtt{A9}$). For $u=w$, $s\equiv0$. For one-bit $u,w$ the least $s$ is $2^{29}-1$.
+\end{theorem}
+\begin{proof} Validity follows from Lemma~\ref{lem:parse}, since both regions keep their offsets and lengths. By Lemma~\ref{lem:delta} the CRC changes add, and cancel iff $u(x)x^{8(N-1-a)}\equiv w(x)x^{8(N-1-b)}$. The polynomial $P=\mathtt{0x104C11DB7}$ is primitive, so $x$ has order $2^{32}-1$. Write $u=x^{\alpha},w=x^{\beta}$. The condition is $8s\equiv\alpha-\beta\pmod{2^{32}-1}$, and 8 is invertible modulo the odd modulus. The minima come from computing all discrete logarithms by Pohlig--Hellman ($2^{32}-1=3\cdot5\cdot17\cdot257\cdot65537$), checked against \texttt{zlib.crc32} (\texttt{experiments/theory/crc\_bytepairs.py}).\end{proof}
+So no pair of simple flips is undetected in an entry with fewer than 145,213 output bytes. This is the compressed-domain trace of the burst guarantee, and it is why a random-CRC model over \emph{all} pairs overcounts by orders of magnitude (Section~\ref{sec:count}).
 
-\paragraph{Length index.}
-Fix the Huffman tables. A normal literal or copy at bit position $p$ determines its next position, emitted length and any copy distance independently of the byte values in history. Its successor is strictly larger. The resulting forest terminates at an end marker, error or end of input. Let $H(p)$ sum the emitted lengths to the terminal node. Independently record whether that terminal is a correctly placed end marker, and the least existing history needed for the suffix copies.
+\section{A counting law and a corpus test}\label{sec:count}
+Model the CRCs of valid flips that are not both simple as independent and uniform. Let $n_s$ be the number of simple valid flips. The expected number of undetected pairs among non-interacting flips is
+\[E_2=\frac{\binom n2-\binom{n_s}2}{2^{32}}+S,\]
+where $S$ counts the simple pairs of Theorem~\ref{thm:simple} exactly. For weight $k$ the analogous heuristic is $E_k\approx (qB)^k/(k!\,2^{32})$. The validity of a $k$-flip error is approximated by independence of its single flips, which is exact for non-interacting flips by Lemma~\ref{lem:parse}.
 
-Suppose the first edited token ends at $v$ with $h$ bytes produced. For a later edit at token $u$ on the normal continuation from $v$, let $S$ be the length from the edited token at $u$ to a valid final marker. A necessary condition is
-\[
-                    S-H(u)=N-h-H(v).
-\]
-Indeed $H(v)-H(u)$ counts exactly the bytes between the two edits, even if the unmodified path would eventually fail. A lookup by this difference and a depth-first interval test enumerate the matching ancestors. At any intermediate $p$ the available history is $h+H(v)-H(p)$. A copy reaching farther back precludes a later edit beyond $p$, while an edit at $p$ itself remains eligible.
+We scanned \CorpusFiles{} distinct files (\CorpusMB{}~MB compressed) of a TeX~Live tree. Each file was compressed at level~6 and every pair of valid flips with equal combined CRC was joined and replayed. We observed \CorpusObs{} undetected 2-bit errors in \CorpusHitFiles{} files. The simple+simple class contributed \CorpusObsSS{}, all in the \CorpusSSFiles{} files with $N\ge\CorpusSSMinN$ bytes, as Theorem~\ref{thm:simple} requires. The other \CorpusObsComplex{} compare with a prediction of \CorpusExpComplex{} (ratio \CorpusRatio). A random model over all pairs would predict \CorpusExpNaive. No single flip was undetected; the model expects \CorpusEOne{} among \CorpusFlips{} valid flips. Figure~\ref{fig:corpus} shows agreement across five decades of size. Below 4~KB the model predicts \SmallExp{} and we observe \SmallObs{}. The deficit is \SmallZ{} Poisson standard deviations, and we do not yet explain it.
+\begin{figure}[t]\centering
+\includegraphics[width=.49\linewidth]{fig-corpus.pdf}\hfill
+\includegraphics[width=.49\linewidth]{fig-dmin.pdf}
+\caption{Left: undetected 2-bit errors per size bin, observed (replayed) against the random-CRC model with simple pairs removed. Right: $d_{\min}$ of prefixes of three natural files. Dots are exact values, bars are bounds, and the diamond is the 580-byte corpus witness.}\label{fig:corpus}
+\end{figure}
 
-The first edited bit must occur in the bits inspected by a token along the received prefix, including the first failing token. After that bit is flipped, a second edit in the newly inspected token is enumerated directly, even if that intermediate token is invalid. Edits on its continuation are covered by the index. This partition uses the edited token width, so a changed code length cannot hide a second edit. Unused padding has a representative with the same plaintext and no greater weight.
+\paragraph{What sets $q$.} The density $q$ ranges from 0.41 to 0.54 on source text and data files and is 0.99 on a PDF dominated by stored blocks and incompressible streams (\texttt{experiments/theory/roles.json}). Most valid flips keep the decoded token: a literal code flipped into another literal of the same length, a distance extra bit or code giving a distance still inside the history, or any stored-data bit. Counting these from the token list alone gives a lower bound on $q$ of 0.32--0.98 against measured 0.41--0.99. Distance-extra bits are valid in more than 99\% of cases. Literal bits are valid in about half of cases on text and 99\% on the PDF. Length codes are valid in about 2\%.
 
-\newpage
-\section{Two edits interacting through copy history}
-When the received stream expands to the correct length, consider single edits whose parse rejoins at both an original bit boundary and the original output length. Each byte emitted in such a region is a literal or a reference to a byte before the region. Overlapping copies can be expanded into this representation because every copy source is earlier than its output. In the baseline expansion, give each copied byte its direct source as parent. The fixed-length CRC is affine. Propagating each positional bit's CRC contribution backward to parents gives weights that include all unchanged copy descendants.
+\section{The minimum distance}\label{sec:dmin}
+For prefixes of three natural files (a \LaTeX{} paper, a sensor CSV and CPython's \texttt{\_pydecimal.py}) we computed upper bounds on $d_{\min}$ from replayed witnesses of weight 2 to 4, found by joins on single-flip CRCs. Lower bounds come from the complete radius-2 decider of our earlier work, run on the intact stream. A ``unique'' answer there certifies $d_{\min}\ge3$. The results are in Figure~\ref{fig:corpus}. The decider certified $d_{\min}\ge3$ for every prefix up to 7,415 compressed bytes. The smallest 3-bit witness is at 431 bytes, and from 815 bytes up to 7,415 bytes every prefix has $d_{\min}=3$ exactly. Prefixes of 23,492 bytes and more have $d_{\min}=2$. Between 7.6 and 17.8~KB the decider stopped after 900~s, leaving $2\le d_{\min}\le3$. The random model puts $E_4=1$, $E_3=1$ and $E_2=1$ at \ThrFour, \ThrThree{} and \ThrTwo{} compressed bytes ($q=0.47$). The first observed 4-, 3- and 2-bit witnesses appear at 188, 431 and 23,492 bytes. For comparison, CRC-32 has distance~4 on the plaintext up to 91,607 bits~\cite{koopman}. The 1,671-byte file of the abstract has $d_{\min}=2$ at 580 compressed bytes, where $E_2\approx4\times10^{-4}$. It was the only hit among 2,373 corpus files of that size class, consistent with chance.
 
-For disjoint edited regions $A,B$ in this order, write $\Delta_A(s)$ for the byte change at history position $s$ caused by $A$ alone, taking it to be zero for constant literals. Let $o_j,n_j$ be the sources or constants for byte $j$ of $B$ before and after its edit. The correction to the XOR of the single-edit effects inside $B$ is
-\[
-                        I_j=\Delta_A(o_j)\oplus\Delta_A(n_j).
-\]
-To see this, XOR the four expansions (baseline, $A$, $B$, both) at that byte. The two pairs evaluate the same source expression on histories differing by $\Delta_A$. After $B$, all four paths follow the same tokens. To inject $I$ using the descendant weights, subtract by XOR the already inherited $I$ of any parent inside $B$. The resulting weighted sum is exactly the additional CRC difference. A reverse index of sources finds every $B$ that can interact with a changed byte. Other disjoint pairs can be matched using their two individual CRC differences.
+\section{Is a CRC-matched repair correct?}\label{sec:repair}
+Damage one natural stream with one or two random flips, chosen so that the result still inflates to $N$ bytes. Only the CRC then detects the error. Then list every repair within two flips that restores length and CRC. For each received stream we joined the single-flip CRCs of the received stream against the target syndrome and replayed every candidate. Over \AmbTrials{} damaged streams of 1.9--323~KB we found \AmbWrongTotal{} wrong repairs against \AmbEtotal{} predicted by $E_2$ for the received stream. The rate of a unique correct answer follows $e^{-E_2}$ with no fitted parameter (Figure~\ref{fig:repair}). It is near 1 below 4~KB, 0.60 at 17.8~KB, and 0 from 48.6~KB, where 4.2 wrong repairs are expected and 4.1--4.4 were found. On the 323~KB PDF every damaged stream had 700--800 CRC-valid repairs within distance two. A repair search that stops at the first CRC match is therefore wrong with high probability beyond about 25~KB. The join covers non-interacting pairs only. It missed the true error \AmbMissed{} times, and in \AmbUniqueWrong{} of these it returned exactly one candidate, which was wrong. Uniqueness needs a complete search~\cite{boussard}.
+\begin{figure}[t]\centering
+\includegraphics[width=.49\linewidth]{fig-scurve.pdf}\hfill
+\includegraphics[width=.49\linewidth]{fig-wrong.pdf}
+\caption{Radius-2 repair of streams damaged by one or two flips (\texttt{\_pydecimal.py} prefixes, 30 streams per point per weight, and a PDF). Left: fraction of streams whose candidate set is the truth alone. Right: mean number of wrong candidates.}\label{fig:repair}
+\end{figure}
 
-A 22-byte fixed-Huffman example gives four 120-byte outputs for edits at positions 70 and 166. The XOR of their four CRCs is \texttt{ca85eb3f}. Dropping the interaction term would discard the unique repair. The file and a check of all four expansions accompany the implementation.
+\section{Checksum design}\label{sec:formats}
+To certify radius $k$ for a stream of $B$ bits with at most $\varepsilon$ expected spurious repairs, the random model asks for a check of width
+\[w\ \ge\ \log_2\frac{(qB)^k}{k!}+\log_2\frac1\varepsilon .\]
+At $q=0.5$ and $\varepsilon=1$, CRC-32 covers radius~2 up to about 23~KB compressed and radius~3 up to about 0.8~KB. A 64-bit check covers radius~2 up to about 1.5~GB. Structure can beat this bound or fall short of it. Theorem~\ref{thm:simple} helps a linear CRC. Adler-32 is weaker: on the same streams (\texttt{experiments/checksums}) it admits replayed undetected 2-bit errors from \AdlerFirst{} compressed bytes, with \AdlerTotal{} in total against \CrcTotal{} for CRC-32. Its sums modulo 65521 are linear in the integer byte changes, so far fewer than $2^{32}$ outcomes are reachable for short inputs~\cite{maxino}.
 
-\paragraph{Coverage and cost.}
-The implementation limits local regions to 24 tokens and 512 output bytes. Overlapping edits and edits outside the index return to the length search or unpruned candidate verification. If the baseline token path has the wrong end or length, two edits on distinct tokens each preserving token width and output count cannot correct that defect. All surviving masks are checked by full decoding, length and CRC. These partitions, together with the direct within-token cases and the generic fallback, cover every admissible plaintext upon normal termination. An explicit pair of distinct outputs suffices for early termination. Worst-case search can still require $1+B(B+1)/2$ candidate inflations. Large or multiblock inputs can therefore remain unresolved within a practical budget.
-
-\paragraph{Ambiguity witness.}
-In the distributed 174-byte ZIP, the 74-byte received payload has a reserved first block type. Flipping bit positions $(2,10)$ or $(2,34)$ (zero-based, least significant bit first within each byte) gives different 105-byte contents, both with CRC \texttt{cfec2b9b}. The two repaired archives and the generator allow independent verification with an ordinary ZIP reader.
-
-\newpage
-\section{Evaluation and limitations}
-Each process received the same damaged archive and entry name. The scorer retained the originals and compared all recovered bytes. The 21-case comparison included five real source or data files with two corruption strata (uniform positions, or header plus interior), a sensor CSV and controls. Runs used one CPU process on an Intel i5-12400 under WSL2 with Python 3.10.12 and zlib 1.2.11. The eight-second external wall limit included startup. Each cell is one run. Data, generator seeds, peak process memory, baseline revision and per-case timings are archived with the code.
-
-\begin{center}\small
-\begin{tabular}{lrrrr}\toprule
-Eight-second primary comparison & Unique & Ambiguous & Empty & Incomplete\\\midrule
-Indexed search &18&1&1&1\\
-Unpruned C++ enumeration &8&1&1&11\\\bottomrule\end{tabular}
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llll@{}}\toprule
+Format & Check & Computed over & Note\\\midrule
+ZIP, gzip~\cite{gzip} & CRC-32 & decompressed & this paper\\
+zlib~\cite{zlib} & Adler-32 & decompressed & undetected 2-bit errors from 188~B (measured)\\
+PNG~\cite{png} & CRC-32 per chunk & compressed data & all 2-bit errors detected\textsuperscript{a}\\
+zstd~\cite{zstd} & XXH64, low 32 bits (optional) & decompressed & nonlinear, $w=32$\\
+xz~\cite{xz} & CRC-64 by default & decompressed & $w=64$\\\bottomrule
+\end{tabular}\\[2pt]
+\textsuperscript{a}\,for chunks of at most $2^{32}-33$ bits, because the polynomial is primitive.
 \end{center}
-Weinberg's default tool returned a full candidate or identified an intact entry in seven cases, a partial result in seven, no recovery in six, and timed out once. Its full outputs included one of the two ambiguous alternatives. On the uniformly corrupted Lean source, unpruned enumeration verified all 47,166,329 masks in 90.34 seconds in an extended run. Indexed search took 0.2165 seconds. On an 8,192-byte compressed TeX file the primary run timed out, and an extended run certified uniqueness in 11.74 seconds.
+PNG detects every 1- and 2-bit error in compressed IDAT data because its chunk CRC covers the compressed bytes. ZIP and gzip lack such a check. For other formats the table states only what the specifications say. We measured $q$ for DEFLATE alone.
 
-In a separate producer test, two real files compressed with 7-Zip 22.01 yielded unique originals in 2.15 and 0.28 seconds; Weinberg's tool recovered neither. Another corruption of a 2,134-byte Python payload remained incomplete after 60 seconds. A 323,175-byte multiblock compressed PDF remained incomplete after eight seconds. A separate fixed-seed series used one sensor file and one random bit in each half of its payload: 80 of 100 cases finished within four seconds, and all remaining 20 finished on a fresh twenty-second budget. This series measures variation in damage locations on a single file. It does not estimate a population recovery rate.
+\section{Tools}\label{sec:tools}
+\textbf{flipscan} (C++) classifies every single flip of a multi-block stream as valid, same output, decoder error, truncated, trailing data or wrong length, by bit role. It reports the CRC-32 or Adler-32 of every valid output. One base parse records token starts, copy-forest weights and suffix slack. Each flip is decoded only until it rejoins the base parse (Lemma~\ref{lem:parse}), and Lemma~\ref{lem:delta} gives its CRC. On every single flip of 214 streams (all block types, levels, strategies and corrupted bases) it agreed with zlib with zero mismatches for both checksums. A 2.59-Mbit PDF stream takes under one second on 12 threads, against 620~s for a 12-process Python loop over zlib. A 100~MB prefix of the TeX Live tree (22.5~MB, 180~Mbit compressed) is scanned in 44~s on a 12-thread desktop CPU, and the time grows linearly from 1 to 100~MB. \textbf{recover.py} reads every ZIP entry or a gzip member. For an intact entry it reports $q$, $E_1$--$E_4$ and, on request, every undetected 2-bit error. For a damaged one it answers \emph{unique}, \emph{ambiguous} (with all candidates and their diffs), \emph{none} or \emph{incomplete}. Radius~1 is exhaustive. Radius~2 is complete for single-block payloads up to 128~KiB through the earlier indexed decider, and gives witnesses only otherwise. An optional ranking by recompressed size and UTF-8 validity is labelled heuristic. The earlier decider certified 20 of 21 controlled cases within eight seconds where plain enumeration certified ten; details are in the repository.
 
-A Python mask enumerator and the indexed engine agreed on 202 differential cases. Further checks compared classifications and witnesses with the reachable plaintexts for 2,042 small length--CRC targets. The reference and optimized paths use zlib for ordinary final inflation, so differential testing chiefly checks search coverage. The software, data, two ambiguity witnesses and build instructions are at \repo.
+\section{Related work and limits}
+Stone et al.\ measured checksum failures on real data and found them more frequent than uniform models predict~\cite{stone98,stone00}. Koopman tabulated CRC Hamming distances by message length~\cite{koopman}, and Maxino and Koopman compared Adler and Fletcher checksums with CRCs~\cite{maxino}. Boussard et al.\ list every CRC-compatible error pattern when the CRC covers the received bits~\cite{boussard}. Brown~\cite{brown} and Weinberg~\cite{weinberg} repair damaged DEFLATE data. We did not find a prior measurement of undetected compressed-domain errors under ZIP's CRC, or an exact rule like Theorem~\ref{thm:simple}, but our search was limited to the sources in \texttt{background/prior-art}. Our error model is random bit flips at a known count. Real storage faults come in bursts and sectors, and the corpus is one software distribution at one compression level. The counting law is a heuristic validated empirically, not proved, and it underpredicts below 4~KB.
 
-\paragraph{Acknowledgments.} OpenAI Codex assisted in developing the algorithms, arguments, software, experiments and manuscript.
+All code, data and witnesses are at \repo. Each figure is drawn from committed measurement files by the script \path{experiments/figures/make_figs.py}.
 
-\begin{thebibliography}{9}\small
-\bibitem{rfc} P. Deutsch. DEFLATE Compressed Data Format Specification version 1.3. RFC 1951, 1996. \href{https://doi.org/10.17487/RFC1951}{doi:10.17487/RFC1951}.
-\bibitem{brown} R. D. Brown. Improved recovery and reconstruction of DEFLATEd files. Digital Investigation 10, S21--S29, 2013. \href{https://doi.org/10.1016/j.diin.2013.06.003}{doi:10.1016/j.diin.2013.06.003}.
-\bibitem{weinberg} A. Weinberg. \emph{zip-repair}, revision \texttt{cbe5e70}. \href{https://github.com/arnon-weinberg/zip-repair/tree/cbe5e70944a089947921e79c57a105298cb8c7e6}{Source and documentation}.
-\bibitem{boussard} V. Boussard, S. Coulombe, F.-X. Coudoux and P. Corlay. Table-free multiple bit-error correction using the CRC syndrome. IEEE Access 8, 102357--102372, 2020. \href{https://doi.org/10.1109/ACCESS.2020.2998950}{doi:10.1109/ACCESS.2020.2998950}.
+\paragraph{Acknowledgments.} OpenAI Codex assisted with the radius-2 decider and the first manuscript. Claude (Anthropic) assisted with the scanner, experiments and this revision.
+
+\begin{thebibliography}{99}\small
+\bibitem{rfc} P. Deutsch. DEFLATE compressed data format specification version 1.3. RFC 1951, 1996.
+\bibitem{zlib} P. Deutsch, J.-L. Gailly. ZLIB compressed data format specification version 3.3. RFC 1950, 1996.
+\bibitem{gzip} P. Deutsch. GZIP file format specification version 4.3. RFC 1952, 1996.
+\bibitem{png} W3C. Portable Network Graphics (PNG) Specification (Second Edition), 2003, \S5.3.
+\bibitem{zstd} Y. Collet, M. Kucherawy. Zstandard compression and the `application/zstd' media type. RFC 8878, 2021.
+\bibitem{xz} The .xz file format, version 1.2.1, Tukaani project, 2024.
+\bibitem{koopman} P. Koopman. 32-bit cyclic redundancy codes for Internet applications. Proc.\ DSN 2002, 459--468.
+\bibitem{maxino} T. C. Maxino, P. J. Koopman. The effectiveness of checksums for embedded control networks. IEEE TDSC 6(1), 59--72, 2009.
+\bibitem{stone98} J. Stone, M. Greenwald, C. Partridge, J. Hughes. Performance of checksums and CRCs over real data. IEEE/ACM ToN 6(5), 529--543, 1998.
+\bibitem{stone00} J. Stone, C. Partridge. When the CRC and TCP checksum disagree. ACM SIGCOMM 2000, 309--319. doi:10.1145/347059.347561.
+\bibitem{boussard} V. Boussard, S. Coulombe, F.-X. Coudoux, P. Corlay. Table-free multiple bit-error correction using the CRC syndrome. IEEE Access 8, 102357--102372, 2020.
+\bibitem{brown} R. D. Brown. Improved recovery and reconstruction of DEFLATEd files. Digital Investigation 10, S21--S29, 2013.
+\bibitem{weinberg} A. Weinberg. \emph{zip-repair}, revision \texttt{cbe5e70}.
 \end{thebibliography}
 \end{document}
