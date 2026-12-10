@@ -8,7 +8,7 @@ import tempfile
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BIN = os.path.join(HERE, "flipscan")
+BIN = os.path.join(HERE, "flipscan.exe" if os.name == "nt" else "flipscan")
 
 REC = struct.Struct("<QQqIIIHHBBBB")
 CLS = ["valid", "same", "error", "trunc", "trail", "length"]
@@ -108,6 +108,8 @@ def run_np(raw, size=None, threads=None, extra=()):
             f.write(raw)
         rec = os.path.join(d, "rec")
         cmd = [BIN, src, "--records", rec]
+        if threads is None:
+            threads = os.environ.get("FLIPSCAN_THREADS")
         if size is not None:
             cmd += ["--size", str(size)]
         if threads:

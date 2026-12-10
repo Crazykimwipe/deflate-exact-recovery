@@ -1,0 +1,26 @@
+## pydecimal-28810-62652   original sha256 8b8d83314c282428810d5111dc76fad3b4f773ab535f425c1cd951483f735c50
+### Info-ZIP: unzip -t
+Archive:  examples/undetected/pydecimal-28810-62652-flipped.zip
+    testing: _pydecimal.py            OK
+No errors detected in compressed data of examples/undetected/pydecimal-28810-62652-flipped.zip.
+exit 0
+### Info-ZIP: unzip -p | sha256sum
+dad44b3625cd93ed93e4381d1337f373ab0c03560551d7064b9952464368472b  -
+### Python: python3 -m zipfile -t
+Done testing
+exit 0
+### GNU gzip -t (same DEFLATE stream in a gzip member)
+examples/undetected/pydecimal-28810-62652-flipped.gz:	 OK
+exit 0
+### GNU gzip -dc | sha256sum
+dad44b3625cd93ed93e4381d1337f373ab0c03560551d7064b9952464368472b  -
+### bsdtar (libarchive) -xO | sha256sum
+bsdtar not installed
+### versions
+UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.
+Python 3.10.12
+gzip 1.10
+### Windows 11 tar.exe (libarchive) -xOf | sha256sum
+dad44b3625cd93ed93e4381d1337f373ab0c03560551d7064b9952464368472b *-
+exit 0
+bsdtar 3.8.9 - libarchive 3.8.9 zlib/1.2.13.1-motley liblzma/5.8.3 bz2lib/1.0.8 libzstd/1.5.7 cng/2.0 libb2/bundled 
