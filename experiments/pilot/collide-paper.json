@@ -1,0 +1,1 @@
+{"file": "bench/originals/paper", "N": 21165, "compressed": 8192, "B": 65536, "A1": 33781, "A1_crc_zero": 5, "candidate_groups": 0, "pairs": [], "expected_collisions": 0.13284803845454007, "seconds": 1.1}
