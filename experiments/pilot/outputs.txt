@@ -20,3 +20,8 @@ paper 8192 p1=0.524 p2=0.267 p3=0.143 p4=0.075 p6=0.023 p8=0.007
 
 $ python3 experiments/pilot/collide.py bench/originals/paper   -> collide-paper.json
 $ python3 experiments/pilot/collide.py packers/originals/pdf   -> collide-pdf.json (see file)
+
+# 2026-12-11 rerun on Naoki-Desktop: Windows Python 3.13.14, zlib 1.3.1, 12 processes.
+$ python experiments/pilot/collide.py packers/originals/pdf   -> collide-pdf.json
+# A1 = 2,554,186 of B = 2,585,400 (q = 0.988); naive expectation A1^2/2^33 = 759.5;
+# 29 equal-CRC groups, all 29 pairs verified: valid, original CRC, different output. 619.8 s.

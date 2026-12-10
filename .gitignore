@@ -1,5 +1,7 @@
-__pycache__/
 *.pyc
+__pycache__/
+flipscan/*.log
+flipscan/flipscan
 paper/*.aux
 paper/*.log
 paper/*.out

@@ -2,7 +2,7 @@
 record CRC delta and output digest. Pairs with equal delta and different output are
 candidates for an UNDETECTABLE 2-bit error (x^e_i^e_j inflates to N bytes with the original CRC).
 Each candidate is verified by a full inflate of the double flip."""
-import sys, zlib, hashlib, time, json
+import sys, os, zlib, hashlib, time, json
 from multiprocessing import Pool
 R = None; N = 0; C0 = 0
 def init(r, n, c0):
@@ -27,7 +27,7 @@ def main(path, level):
     co = zlib.compressobj(level, zlib.DEFLATED, -15); r = co.compress(data) + co.flush()
     B = len(r) * 8; c0 = zlib.crc32(data); t = time.time()
     chunks = [(s, min(B, s + 4096)) for s in range(0, B, 4096)]
-    with Pool(4, init, (r, n, c0)) as p:
+    with Pool(int(os.environ.get("NPROC", os.cpu_count())), init, (r, n, c0)) as p:
         rows = [x for part in p.imap_unordered(work, chunks) for x in part]
     by = {}
     for i, d, h in rows: by.setdefault(d, []).append((i, h))
